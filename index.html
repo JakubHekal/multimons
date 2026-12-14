@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Multimons — Vícerozměrná analýza dat</title>
+  <link rel="icon" type="image/png" href="assets/sprites/datminek1.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar" class="hidden">
+    <div id="badge-row" title="Získané odznaky"></div>
+    <div class="topbar-actions">
+      <button id="btn-dex" class="icon-btn" title="Multidex" aria-label="Multidex"><img src="assets/icons/book.png" alt=""></button>
+      <button id="btn-mute" class="icon-btn" title="Zvuk" aria-label="Zvuk"><img src="assets/icons/sound_on.png" alt=""></button>
+      <button id="btn-reset" class="icon-btn" title="Smazat postup" aria-label="Smazat postup"><img src="assets/icons/trash.png" alt=""></button>
+    </div>
+  </header>
+
+  <main id="stage">
+
+    <!-- TITLE -->
+    <section id="screen-title" class="screen active">
+      <div class="title-card">
+        <img class="title-sprite" src="assets/sprites/datminek1.png" alt="Datmínek">
+        <h1 class="logo">MULTIMONS</h1>
+        <p class="subtitle">Vícerozměrná analýza dat · MPC-VMM 26/27Z</p>
+        <p class="tagline">Poraz tvé učitele. Zvládni zkoušku.</p>
+        <button id="btn-start" class="btn big">Vstoupit do světa VMM</button>
+        <p class="credit-line">Připraveno ze studijních materiálů MPC-VMM</p>
+      </div>
+    </section>
+
+    <!-- INTRO (one-time) -->
+    <section id="screen-intro" class="screen">
+      <div class="card intro-card">
+        <h2>Vítej, trenére dat!</h2>
+        <img class="intro-sprite" src="assets/sprites/datminek1.png" alt="Datmínek">
+        <p>Dostáváš <strong>Datmínka</strong>, tvého studijního společníka.</p>
+        <ul class="intro-rules">
+          <li>Učitelé vysílají tvory — každý tvor ti položí otázku.</li>
+          <li><strong>Správná odpověď</strong> = Datmínek zaútočí. Rychlejší odpověď = větší poškození.</li>
+          <li><strong>Chyba nebo čas</strong> = dostaneš zásah.</li>
+          <li>Poškozený tvor padá. Poraz celý tým a získej odznak!</li>
+        </ul>
+        <button id="btn-intro-ok" class="btn big">Jdeme na to!</button>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="screen-map" class="screen">
+      <div class="map-top">
+        <h2 class="screen-title">Trenérská mapa Brna</h2>
+        <div id="map-hero" class="map-hero"></div>
+      </div>
+      <div id="map-stage" class="map-stage">
+        <div id="map-wrap" class="map-wrap">
+          <img class="map-bg" src="assets/map/brno_map.png" alt="Mapa Brna">
+          <div id="map-nodes"></div>
+        </div>
+      </div>
+      <div id="map-panel" class="map-panel card"></div>
+    </section>
+
+    <!-- BATTLE -->
+    <section id="screen-battle" class="screen">
+      <div id="battle-scene" class="battle-scene theme-lab">
+        <div class="enemy-side">
+          <div class="enemy-plate plate">
+            <div class="plate-head">
+              <span id="enemy-name" class="creature-name"></span>
+              <span class="lv-tag">Lv.<b id="enemy-lv">?</b></span>
+            </div>
+            <div id="enemy-topic" class="plate-topic"></div>
+            <div class="hp-row">
+              <span class="hp-label">HP</span>
+              <div class="hp-wrap enemy"><div id="enemy-hp-fill" class="hp-fill enemy-fill"></div></div>
+            </div>
+            <div class="plate-foot">
+              <span id="enemy-hp-text" class="hp-text"></span>
+              <div id="team-dots" class="team-dots"></div>
+            </div>
+          </div>
+          <div class="enemy-stage">
+            <div class="platform platform-enemy"></div>
+            <img id="enemy-trainer" class="trainer-sprite" src="assets/trainers/aleksandrenko.png" alt="">
+            <img id="enemy-creature" class="creature-sprite enemy-sprite" src="assets/sprites/korelacka.png" alt="">
+          </div>
+        </div>
+        <div class="player-side">
+          <div class="player-stage">
+            <div class="platform platform-player"></div>
+            <img id="player-creature" class="creature-sprite player-sprite" src="assets/sprites/back_datminek1.png" alt="">
+          </div>
+          <div class="player-plate plate">
+            <div class="plate-head">
+              <span id="player-name" class="creature-name"></span>
+              <span class="lv-tag">Lv.<b id="player-lv">?</b></span>
+            </div>
+            <div class="hp-row">
+              <span class="hp-label">HP</span>
+              <div class="hp-wrap player"><div id="player-hp-fill" class="hp-fill player-fill"></div></div>
+            </div>
+            <div class="plate-foot">
+              <span id="player-hp-text" class="hp-text"></span>
+            </div>
+          </div>
+        </div>
+        <div id="dmg-layer" class="dmg-layer"></div>
+      </div>
+
+      <div id="question-card" class="question-card">
+        <div class="timer-wrap"><div id="timer-fill" class="timer-fill"></div></div>
+        <div id="q-weak" class="q-weak hidden"><img src="assets/icons/weak.png" alt=""><span>Slabé místo — opakování na opravu</span></div>
+        <p id="question-text" class="question-text"></p>
+        <div id="answer-grid" class="answer-grid"></div>
+        <div id="why-toast" class="why-toast hidden"></div>
+        <div class="battle-foot">
+          <span class="key-hint">Klávesy 1–4 odpovídají</span>
+          <span class="foot-actions">
+            <button id="btn-hint" class="btn hint hidden"><img class="btn-icon" src="assets/icons/bulb.png" alt="">Nápověda</button>
+            <button id="btn-flee" class="btn flee">Utéct</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- END (victory/defeat) -->
+    <section id="screen-end" class="screen">
+      <div id="end-card" class="card end-card"></div>
+    </section>
+
+    <!-- MULTIDEX -->
+    <section id="screen-dex" class="screen">
+      <h2 class="screen-title">Multidex</h2>
+      <div id="dex-list" class="dex-list"></div>
+      <button id="btn-dex-exit" class="btn wide">Zpět na mapu</button>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/questions/aleksandrenko.js"></script>
+<script src="js/questions/smisek.js"></script>
+<script src="js/questions/plesinger.js"></script>
+<script src="js/questions/filipenska.js"></script>
+<script src="js/questions/plots.js"></script>
+<script src="js/questions/index.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

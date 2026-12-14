@@ -1,0 +1,1007 @@
+// MULTIMONS — engine: screens, battle, trénink, dex, audio, debug. UTF-8.
+"use strict";
+
+/* ================= save ================= */
+const SAVE_KEY = "multimons-save";
+const defaultSave = () => ({
+  badges: [], evolution: 0,
+  stats: { battles: 0, correct: 0, total: 0, bestStreak: 0 },
+  wrong: {}, dex: {}, visited: [], seen: [], muted: false, introSeen: false,
+});
+function loadSave() {
+  try { return Object.assign(defaultSave(), JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")); }
+  catch { return defaultSave(); }
+}
+function store() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
+let save = loadSave();
+
+const $ = (id) => document.getElementById(id);
+const screens = ["title", "intro", "map", "battle", "end", "dex"];
+let currentScreen = "title";
+
+function go(name) {
+  currentScreen = name;
+  screens.forEach((s) => $("screen-" + s).classList.toggle("active", s === name));
+  $("topbar").classList.toggle("hidden", name === "title");
+  renderTopbar();
+  if (name === "map") renderMap();
+  Music.forScreen(name);
+}
+
+/* ================= topbar ================= */
+function renderTopbar() {
+  const row = $("badge-row");
+  row.innerHTML = `<span class="badge-label">Odznaky <b>${save.badges.length}/4</b></span>`;
+  TRAINERS.forEach((t) => {
+    const earned = save.badges.includes(t.id);
+    const d = document.createElement("span");
+    d.className = "badge-slot" + (earned ? " earned" : "");
+    d.style.setProperty("--accent", t.accent);
+    d.title = earned ? t.name + " — odznak získán" : t.name + " — zatím neporažen";
+    d.setAttribute("aria-label", d.title);
+    d.innerHTML = `<img src="assets/icons/badge.png" alt="">`;
+    row.appendChild(d);
+  });
+  const mb = $("btn-mute");
+  mb.innerHTML = `<img src="assets/icons/${save.muted ? "sound_off" : "sound_on"}.png" alt="">`;
+  mb.setAttribute("aria-pressed", save.muted ? "true" : "false");
+  mb.title = save.muted ? "Zvuk vypnut — klikni pro zapnutí" : "Zvuk zapnut — klikni pro vypnutí";
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ================= audio ================= */
+const Music = {
+  current: null, started: false,
+  forScreen(name) {
+    if (name === "battle") this.play("battle", true);
+    else if (name === "end" && battle && battle.result === "win") this.play("victory", false);
+    else this.play("title", true);
+  },
+  stop() {
+    if (this.current) { this.current.pause(); this.current = null; }
+  },
+  play(track, loop) {
+    this.stop();
+    if (save.muted || !this.started) return;
+    const a = new Audio("assets/audio/" + track + ".wav");
+    a.loop = loop;
+    a.volume = 0.35;
+    this.current = a;
+    a.play().then(() => { if (this.current !== a) a.pause(); }).catch(() => {});
+  },
+  start() {
+    if (this.started) return;
+    this.started = true;
+    Sfx.init();
+    if (!save.muted) this.forScreen(currentScreen);
+  },
+};
+const Sfx = {
+  ctx: null,
+  init() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} } },
+  beep(freq, dur, type = "square", vol = 0.12, when = 0) {
+    if (!this.ctx || save.muted) return;
+    const t = this.ctx.currentTime + when;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + dur);
+  },
+  click() { this.beep(600, 0.06); },
+  correct() { this.beep(660, 0.09); this.beep(880, 0.14, "square", 0.12, 0.09); },
+  wrong() { this.beep(160, 0.28, "sawtooth", 0.1); },
+  ko() { [520, 400, 300, 200].forEach((f, i) => this.beep(f, 0.12, "square", 0.12, i * 0.1)); },
+  heal() { this.beep(700, 0.1, "triangle"); this.beep(1050, 0.15, "triangle", 0.12, 0.1); },
+  evolve() { [440, 550, 660, 880].forEach((f, i) => this.beep(f, 0.16, "triangle", 0.14, i * 0.12)); },
+  start() { [392, 523, 659, 784].forEach((f, i) => this.beep(f, 0.11, "square", 0.11, i * 0.07)); },
+  hit() { this.beep(220, 0.08, "square", 0.13); this.beep(140, 0.12, "sawtooth", 0.09, 0.05); },
+  crit() { this.beep(990, 0.07); this.beep(1320, 0.08, "square", 0.12, 0.06); this.beep(1760, 0.16, "square", 0.12, 0.12); },
+};
+
+/* ================= ledger / weak questions ================= */
+const qId = (cid, idx) => cid + "#" + idx;
+function markAnswer(cid, idx, ok) {
+  const id = qId(cid, idx);
+  const e = save.wrong[id] || { w: 0, c: 0 };
+  if (ok) e.c++; else { e.w++; e.c = 0; }
+  save.wrong[id] = e;
+  save.stats.total++;
+  if (ok) save.stats.correct++;
+  store();
+}
+const isWeak = (cid, idx) => { const e = save.wrong[qId(cid, idx)]; return !!e && e.w > 0 && e.c < 2; };
+function weakCountFor(creatureIds) {
+  let n = 0;
+  creatureIds.forEach((cid) => (QUESTIONS[cid] || []).forEach((_, i) => { if (isWeak(cid, i)) n++; }));
+  return n;
+}
+function allWeak() {
+  const out = [];
+  Object.keys(QUESTIONS).forEach((cid) =>
+    QUESTIONS[cid].forEach((_, i) => { if (isWeak(cid, i)) out.push({ cid, idx: i }); })
+  );
+  return out;
+}
+
+/* ================= map ================= */
+let mapSel = null; // selected place id on the Brno map
+const hasPerk = (id) => (save.visited || []).includes(id);
+
+// The page never scrolls. When the stage is too short for a readable map, the map keeps a
+// comfortable size and can be dragged inside the clipped stage (pointer pan, clamped).
+const mapView = { x: 0, y: 0, w: 0, h: 0, rw: 0, rh: 0, drag: null, moved: false };
+
+function clampPan() {
+  const maxX = Math.max(0, (mapView.w - mapView.rw) / 2);
+  const maxY = Math.max(0, (mapView.h - mapView.rh) / 2);
+  mapView.x = Math.max(-maxX, Math.min(maxX, mapView.x));
+  mapView.y = Math.max(-maxY, Math.min(maxY, mapView.y));
+  $("map-wrap").style.transform = `translate(calc(-50% + ${Math.round(mapView.x)}px), calc(-50% + ${Math.round(mapView.y)}px))`;
+}
+function centerMapOn(p) {
+  if (mapView.h <= mapView.rh && mapView.w <= mapView.rw) { mapView.x = 0; mapView.y = 0; clampPan(); return; }
+  mapView.x = (0.5 - p.x / 100) * mapView.w;
+  mapView.y = (0.5 - p.y / 100) * mapView.h;
+  clampPan();
+}
+function fitMap() {
+  const stage = $("map-stage");
+  const wrap = $("map-wrap");
+  const r = stage.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
+  const target = r.height * 0.9;
+  let w = target >= 260 ? Math.min(r.width, target, 420) : Math.min(r.width, 300);
+  w = Math.floor(w);
+  mapView.w = w; mapView.h = Math.floor(w / 0.9); mapView.rw = r.width; mapView.rh = r.height;
+  wrap.style.width = mapView.w + "px";
+  wrap.style.height = mapView.h + "px";
+  clampPan();
+}
+
+function renderMap() {
+  const evo = EVO[save.evolution];
+  const stops = MAP_PLACES.filter((p) => !p.trainer);
+  const visitedCount = stops.filter((p) => hasPerk(p.id)).length;
+  $("map-hero").innerHTML =
+    `<img src="${evo.back}" alt="${evo.name}">` +
+    `<div><b>${evo.name}</b><span>${save.badges.length}/4 odznaků · ${visitedCount}/${stops.length} zastávek</span></div>`;
+  const nodes = $("map-nodes");
+  nodes.innerHTML = "";
+  const bossLocked = save.badges.length < 3;
+  MAP_PLACES.forEach((p) => {
+    const t = p.trainer ? TRAINERS.find((tr) => tr.id === p.trainer) : null;
+    const locked = !!(t && t.boss && bossLocked);
+    const beaten = !!(t && save.badges.includes(t.id));
+    const weak = t ? weakCountFor(t.team) : 0;
+    const visited = !t && hasPerk(p.id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "map-node" + (t ? " gym" : " landmark") + (locked ? " locked" : "") + (beaten ? " beaten" : "") + (visited ? " visited" : "") + (p.lab === "top" ? " lab-top" : "");
+    b.dataset.id = p.id;
+    b.style.left = p.x + "%";
+    b.style.top = p.y + "%";
+    b.setAttribute("aria-label", p.label + (t ? " — " + t.name : ""));
+    if (t) { b.style.setProperty("--accent", t.accent); if (t.boss) b.classList.add("boss"); }
+    let marks = "";
+    if (beaten) marks += `<img class="node-mark mark-badge" src="assets/icons/badge.png" alt="Odznak">`;
+    if (locked) marks += `<img class="node-mark mark-lock" src="assets/icons/lock.png" alt="Zamčeno">`;
+    if (visited) marks += `<img class="node-mark mark-done" src="assets/icons/check.png" alt="Prozkoumáno">`;
+    if (weak) marks += `<span class="node-weak"><img src="assets/icons/weak.png" alt="">${weak}</span>`;
+    b.innerHTML =
+      `<span class="node-icon"><img src="assets/map/${p.id}.png" alt="">${marks}</span>` +
+      `<span class="node-label">${p.label}</span>`;
+    b.addEventListener("click", () => {
+      if (mapView.moved) return;
+      Sfx.click(); mapSel = p.id; renderMapPanel(); centerMapOn(p);
+    });
+    nodes.appendChild(b);
+  });
+  if (!mapSel || !MAP_PLACES.some((p) => p.id === mapSel)) {
+    // default: next unbeaten unlocked gym, else the boss
+    const next = TRAINERS.find((t) => !save.badges.includes(t.id) && !(t.boss && bossLocked)) || TRAINERS[TRAINERS.length - 1];
+    mapSel = MAP_PLACES.find((p) => p.trainer === next.id).id;
+  }
+  renderMapPanel();
+  fitMap();
+  centerMapOn(MAP_PLACES.find((p) => p.id === mapSel));
+}
+
+function renderMapPanel() {
+  const p = MAP_PLACES.find((x) => x.id === mapSel);
+  const panel = $("map-panel");
+  document.querySelectorAll(".map-node").forEach((n) => n.classList.toggle("selected", n.dataset.id === mapSel));
+  if (!p) { panel.innerHTML = ""; return; }
+  const t = p.trainer ? TRAINERS.find((tr) => tr.id === p.trainer) : null;
+  if (!t) {
+    const visited = hasPerk(p.id);
+    panel.innerHTML =
+      `<div class="place-head"><img class="place-icon" src="assets/map/${p.id}.png" alt=""><div><div class="place-name">${p.label}</div><div class="place-sub">Brno · zastávka s odměnou</div></div></div>` +
+      `<p class="place-quip">${p.quip}</p>` +
+      `<div class="perk-box${visited ? " done" : ""}"><img src="assets/icons/sparkle.png" alt=""><div><b>${p.perk}</b> — ${p.perkText}</div></div>` +
+      (visited
+        ? `<p class="perk-done"><img class="inline-icon" src="assets/icons/check.png" alt="">Prozkoumáno — výhoda je aktivní.</p>`
+        : `<button id="btn-explore" class="btn wide">Prozkoumat zastávku</button>`);
+    if (!visited) $("btn-explore").addEventListener("click", () => {
+      save.visited.push(p.id); store(); Sfx.evolve(); renderMap();
+    });
+    return;
+  }
+  const locked = t.boss && save.badges.length < 3;
+  const beaten = save.badges.includes(t.id);
+  const weak = weakCountFor(t.team);
+  const status = beaten
+    ? `<span class="panel-status done"><img src="assets/icons/badge.png" alt="">Odznak získán</span>`
+    : locked
+      ? `<span class="panel-status locked"><img src="assets/icons/lock.png" alt="">Zamčeno — nejdřív poraz 3 trenéry</span>`
+      : `<span class="panel-status open">Připraven k souboji</span>`;
+  panel.innerHTML =
+    `<div class="panel-gym">` +
+      `<img class="gym-portrait" src="${t.sprite}" alt="">` +
+      `<div class="gym-info">` +
+        `<div class="gym-name">${t.name}</div>` +
+        `<div class="gym-title">${t.title}</div>` +
+        `<p class="gym-quip">${p.label}: ${p.quip}</p>` +
+        `<div class="gym-team">${t.team.map((cid) => `<span class="team-mon"><img src="${CREATURES[cid].sprite}" alt="${CREATURES[cid].name}" title="${CREATURES[cid].name} — ${CREATURES[cid].topic}"><i>${CREATURES[cid].name}</i></span>`).join("")}</div>` +
+        (weak ? `<span class="weak-chip"><img src="assets/icons/weak.png" alt="">${weak} slabá místa — vrací se v soubojích</span>` : "") +
+        status +
+      `</div>` +
+    `</div>` +
+    `<button id="btn-gym-start" class="btn wide${locked ? " btn-locked" : ""}">${beaten ? "Rematch" : locked ? "Zamčeno" : "Vyzvat na souboj!"}</button>`;
+  $("btn-gym-start").addEventListener("click", () => {
+    Sfx.click();
+    if (locked) alert("Nejdřív poraz ostatní tři trenéry!");
+    else startBattle(t.id);
+  });
+}
+
+/* ================= battle engine ================= */
+let battle = null;
+
+// Draw weights: weak questions come back 3x more often until cleared (2 correct in a row),
+// questions seen recently fade out so the same ones do not repeat battle after battle.
+function qWeight(cid, i) {
+  const weak = isWeak(cid, i);
+  let w = weak ? RULES.weakWeight : 1;
+  if (!weak && (save.seen || []).includes(qId(cid, i))) w *= 0.15;
+  return w;
+}
+function markSeen(cid, idx) {
+  const id = qId(cid, idx);
+  save.seen = (save.seen || []).filter((x) => x !== id);
+  save.seen.push(id);
+  if (save.seen.length > 40) save.seen.shift();
+  store();
+}
+function weightedPick(pool, exclude, count) {
+  const avail = pool.map((_, i) => i).filter((i) => !exclude.has(i));
+  const picked = [];
+  while (picked.length < count && avail.length) {
+    let total = 0;
+    const ws = avail.map((i) => {
+      const w = qWeight(pool[i]._cid, i);
+      total += w;
+      return w;
+    });
+    let r = Math.random() * total;
+    let chosen = avail[avail.length - 1];
+    for (let k = 0; k < avail.length; k++) { r -= ws[k]; if (r <= 0) { chosen = avail[k]; break; } }
+    picked.push(chosen);
+    avail.splice(avail.indexOf(chosen), 1);
+  }
+  // shuffle the hand so creature questions never come in bank order
+  for (let i = picked.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [picked[i], picked[j]] = [picked[j], picked[i]]; }
+  return picked;
+}
+// Opening hand for one creature: random weighted pick, but up to 2 weak questions are guaranteed in.
+function drawHand(cid, pool, used) {
+  const picked = weightedPick(pool, used, RULES.drawPerCreature);
+  const weakAvail = pool.map((_, i) => i).filter((i) => !used.has(i) && isWeak(cid, i));
+  const want = Math.min(2, weakAvail.length);
+  let have = picked.filter((i) => isWeak(cid, i)).length;
+  for (const wi of weakAvail) {
+    if (have >= want) break;
+    if (picked.includes(wi)) continue;
+    const pos = picked.map((p, k) => k).reverse().find((k) => !isWeak(cid, picked[k]));
+    if (pos == null) break;
+    picked[pos] = wi;
+    have++;
+  }
+  return picked;
+}
+
+function startBattle(trainerId) {
+  const trainer = TRAINERS.find((t) => t.id === trainerId);
+  const evo = EVO[save.evolution];
+  const maxHp = evo.maxHp + (hasPerk("luzanky") ? 10 : 0);
+  battle = {
+    trainer, result: null,
+    teamIdx: 0,
+    creatureHp: trainer.team.map((cid) => CREATURES[cid].hp),
+    used: trainer.team.map(() => new Set()),
+    queues: [], revengeDone: new Set(),
+    playerHp: maxHp, maxHp,
+    timerSeconds: RULES.timerSeconds + (hasPerk("orloj") ? 3 : 0),
+    hintUsed: !hasPerk("radnice"), freeHitUsed: false,
+    streak: 0, bestStreak: 0, correct: 0, total: 0,
+    missed: new Map(),
+    timer: null, locked: true,
+    clickFrac: 0, clickChoice: -1,
+  };
+  trainer.team.forEach((cid, ti) => {
+    const pool = QUESTIONS[cid].map((q) => Object.assign({ _cid: cid }, q));
+    const picked = drawHand(cid, pool, battle.used[ti]);
+    battle.queues.push(picked);
+    picked.forEach((i) => battle.used[ti].add(i));
+  });
+  // DOM setup
+  const scene = $("battle-scene");
+  scene.className = "battle-scene theme-" + trainer.theme;
+  $("enemy-trainer").src = trainer.sprite;
+  $("enemy-trainer").alt = trainer.name;
+  $("player-creature").src = evo.back;
+  $("player-creature").alt = evo.name;
+  $("player-lv").textContent = 18 + save.evolution * 4;
+  $("player-name").textContent = evo.name;
+  renderTeamDots();
+  activateCreature(true);
+  go("battle");
+  showVsBanner(trainer, evo);
+  syncHintBtn();
+}
+function showVsBanner(trainer, evo) {
+  const scene = $("battle-scene");
+  scene.querySelectorAll(".vs-banner").forEach((n) => n.remove());
+  $("question-card").classList.add("wait-start");
+  const v = document.createElement("div");
+  v.className = "vs-banner";
+  v.innerHTML =
+    `<div class="vs-top"><div class="vs-side vs-player"><img src="${evo.sprite}" alt=""><span>${evo.name}</span></div>` +
+    `<div class="vs-text">VS</div>` +
+    `<div class="vs-side vs-enemy"><img src="${trainer.sprite}" alt=""><span>${trainer.name.split(" ").slice(-1)[0]}</span></div></div>` +
+    `<div class="vs-line"><span class="vs-line-text"></span></div>`;
+  scene.appendChild(v);
+  typeText(v.querySelector(".vs-line-text"), "„" + trainer.intro + "“", 15);
+  Sfx.start();
+  battleFlash("white");
+  const dur = Math.max(1900, trainer.intro.length * 15 + 1100);
+  battle.vsDelay = dur + 250;
+  setTimeout(() => v.classList.add("vs-out"), dur);
+  setTimeout(() => v.remove(), dur + 300);
+}
+function battleFlash(kind) {
+  const scene = $("battle-scene");
+  let f = scene.querySelector(".flash-layer");
+  if (!f) { f = document.createElement("div"); f.className = "flash-layer"; scene.appendChild(f); }
+  f.className = "flash-layer";
+  void f.offsetWidth;
+  f.classList.add("go-" + kind);
+}
+function typeText(el, text, speed = 16) {
+  clearInterval(el._typer);
+  el.textContent = "";
+  let i = 0;
+  el._typer = setInterval(() => {
+    i++;
+    el.textContent = text.slice(0, i);
+    if (i >= text.length) clearInterval(el._typer);
+  }, speed);
+}
+function toast(el, icon) {
+  el.innerHTML = `<img class="toast-icon" src="assets/icons/${icon}.png" alt=""><span class="toast-text"></span>`;
+  return el.querySelector(".toast-text");
+}
+function stopToast(el) {
+  clearInterval(el._typer);
+  const old = el.querySelector(".toast-text");
+  if (old) clearInterval(old._typer);
+}
+
+function renderTeamDots() {
+  const dots = $("team-dots");
+  dots.innerHTML = "";
+  battle.trainer.team.forEach((cid, i) => {
+    const d = document.createElement("div");
+    d.className = "team-dot" + (battle.creatureHp[i] <= 0 ? " ko" : i === battle.teamIdx ? " current" : "");
+    dots.appendChild(d);
+  });
+}
+
+function activateCreature(first) {
+  const cid = battle.trainer.team[battle.teamIdx];
+  const cr = CREATURES[cid];
+  const img = $("enemy-creature");
+  img.src = cr.sprite;
+  img.className = "creature-sprite enter-in";
+  img.alt = cr.name;
+  $("enemy-name").textContent = cr.name;
+  $("enemy-lv").textContent = Math.round(cr.hp / 5);
+  $("enemy-topic").textContent = cr.topic;
+  save.dex[cid] = true; store();
+  renderTeamDots();
+  updateHpBars();
+  setTimeout(() => { img.classList.remove("enter-in"); }, 600);
+  setTimeout(askNext, first ? (battle.vsDelay || 1450) : 800);
+}
+
+function askNext() {
+  if (!battle || battle.result) return;
+  const teamIdx = battle.teamIdx;
+  const cid = battle.trainer.team[teamIdx];
+  if (!battle.queues[teamIdx].length) {
+    const pool = QUESTIONS[cid];
+    if (battle.used[teamIdx].size >= pool.length) {
+      // pool exhausted (should not happen with 10+ pools) — reuse random
+      battle.queues[teamIdx].push(Math.floor(Math.random() * pool.length));
+    } else {
+      const enriched = pool.map((q) => Object.assign({ _cid: cid }, q));
+      const pick = weightedPick(enriched, battle.used[teamIdx], 1);
+      battle.queues[teamIdx].push(pick[0]);
+      battle.used[teamIdx].add(pick[0]);
+    }
+  }
+  const idx = battle.queues[teamIdx].shift();
+  battle.current = { cid, idx };
+  markSeen(cid, idx);
+  renderQuestion(cid, idx);
+}
+
+function qMedia(q) {
+  return q.img ? `<img class="question-img" src="${q.img}" alt="${q.imgAlt || "graf k otázce"}" loading="eager">` : "";
+}
+function renderQuestion(cid, idx) {
+  const q = QUESTIONS[cid][idx];
+  battle.locked = false;
+  $("question-card").classList.remove("wait-start");
+  const weakNow = isWeak(cid, idx);
+  $("q-weak").classList.toggle("hidden", !weakNow);
+  $("question-card").classList.toggle("is-weak", weakNow);
+  $("question-text").textContent = q.q;
+  const oldImg = document.querySelector("#question-card .question-img");
+  if (oldImg) oldImg.remove();
+  if (q.img) {
+    const im = document.createElement("img");
+    im.className = "question-img";
+    im.src = q.img;
+    im.alt = q.imgAlt || "graf k otázce";
+    im.addEventListener("load", fitBattle);
+    $("question-text").after(im);
+  }
+  const grid = $("answer-grid");
+  grid.innerHTML = "";
+  // shuffle option order on every question so the correct answer cannot be memorised by position
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  battle.order = order;
+  order.forEach((oi, i) => {
+    const opt = q.options[oi];
+    const b = document.createElement("button");
+    b.className = "answer-btn move-" + "abcd"[i] + (opt.length > 110 ? " xlong" : opt.length > 60 ? " long" : "");
+    b.dataset.i = i;
+    b.innerHTML = `<span class="move-key">${i + 1}</span><span class="move-label"></span>`;
+    b.querySelector(".move-label").textContent = opt;
+    b.addEventListener("click", () => answer(i));
+    grid.appendChild(b);
+  });
+  const why0 = $("why-toast");
+  stopToast(why0);
+  delete why0.dataset.owner;
+  why0.classList.add("hidden");
+  syncHintBtn();
+  fitBattle();
+  battle.timeLeft = battle.timerSeconds;
+  const fill = $("timer-fill");
+  fill.classList.remove("danger");
+  fill.style.width = "100%";
+  clearInterval(battle.timer);
+  const t0 = Date.now();
+  battle.timer = setInterval(() => {
+    const elapsed = (Date.now() - t0) / 1000;
+    const frac = 1 - elapsed / battle.timerSeconds;
+    battle.timeLeft = Math.max(0, battle.timerSeconds - elapsed);
+    if (frac <= 0.25) fill.classList.add("danger");
+    if (frac <= 0) { fill.style.width = "0%"; answer(-1); return; }
+    fill.style.width = (frac * 100).toFixed(1) + "%";
+  }, 100);
+}
+
+function syncHintBtn() {
+  const show = !!(battle && !battle.result && !battle.hintUsed && currentScreen === "battle");
+  $("btn-hint").classList.toggle("hidden", !show);
+}
+function useHint() {
+  if (!battle || battle.locked || battle.result || battle.hintUsed) return;
+  const q = QUESTIONS[battle.current.cid][battle.current.idx];
+  const order = battle.order || [0, 1, 2, 3];
+  const wrong = order.map((_, i) => i).filter((i) => order[i] !== q.correct);
+  for (let i = wrong.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wrong[i], wrong[j]] = [wrong[j], wrong[i]]; }
+  wrong.slice(0, 2).forEach((i) => {
+    const b = document.querySelector(`#answer-grid .answer-btn[data-i="${i}"]`);
+    if (b) { b.classList.add("eliminated", "dim"); b.disabled = true; }
+  });
+  battle.hintUsed = true;
+  Sfx.evolve();
+  syncHintBtn();
+}
+
+function fitBattle() {
+  const scr = $("screen-battle");
+  if (!scr || currentScreen !== "battle") return;
+  scr.classList.remove("tight");
+  if (scr.scrollHeight > scr.clientHeight + 1) scr.classList.add("tight");
+}
+
+function answer(chosen) {
+  if (!battle || battle.locked || battle.result) return;
+  battle.locked = true;
+  clearInterval(battle.timer);
+  const { cid, idx } = battle.current;
+  const q = QUESTIONS[cid][idx];
+  const order = battle.order || [0, 1, 2, 3];
+  const ok = chosen >= 0 && order[chosen] === q.correct;
+  const correctDisplay = order.indexOf(q.correct);
+  const btns = [...document.querySelectorAll(".answer-btn")];
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctDisplay) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  battle.total++;
+  if (ok) handleCorrect();
+  else handleWrong(cid, idx, q);
+}
+
+function handleCorrect() {
+  battle.correct++;
+  battle.streak++;
+  battle.bestStreak = Math.max(battle.bestStreak, battle.streak);
+  const critStreak = hasPerk("divadlo") ? 2 : 3;
+  const crit = battle.streak >= critStreak || (battle.correct === 1 && hasPerk("joszt"));
+  const base = RULES.baseDamage + (hasPerk("anthropos") ? 3 : 0);
+  const tBonus = RULES.timeBonusMax + (hasPerk("nadrazi") ? 2 : 0);
+  const dmg = base + Math.ceil(battle.clickFrac * tBonus) + (crit ? RULES.streakBonus : 0);
+  const teamIdx = battle.teamIdx;
+  battle.creatureHp[teamIdx] = Math.max(0, battle.creatureHp[teamIdx] - dmg);
+  const wasWeak = isWeak(battle.current.cid, battle.current.idx);
+  markAnswer(battle.current.cid, battle.current.idx, true);
+  const weakLeft = isWeak(battle.current.cid, battle.current.idx);
+  Sfx.correct();
+  // animations
+  const playerSprite = $("player-creature");
+  playerSprite.classList.add("lunge");
+  const enemySprite = $("enemy-creature");
+  setTimeout(() => {
+    enemySprite.classList.add("hit-flash");
+    spawnDmg(enemySprite, dmg, false, crit ? "crit" : "");
+    spawnImpact(enemySprite, crit ? "#ffd24a" : "#e8836f");
+    if (crit) { spawnDmg(enemySprite, "Kritický zásah! +" + RULES.streakBonus, false, "crit-label"); Sfx.crit(); }
+    else Sfx.hit();
+    if (wasWeak && !weakLeft) { spawnDmg(enemySprite, "Slabé místo vyčištěno!", false, "crit-label"); Sfx.evolve(); }
+    else if (wasWeak && weakLeft) spawnDmg(enemySprite, "Ještě 1 správně na vyčištění", false, "crit-label");
+    battleFlash(crit ? "gold" : "white");
+    updateHpBars();
+  }, 200);
+  if (battle.streak >= 2) showCombo(battle.streak);
+  setTimeout(() => { playerSprite.classList.remove("lunge"); enemySprite.classList.remove("hit-flash"); }, 700);
+  setTimeout(afterAnswer, 950);
+}
+function showCombo(n) {
+  const scene = $("battle-scene");
+  scene.querySelectorAll(".combo-pop").forEach((c) => c.remove());
+  const c = document.createElement("div");
+  c.className = "combo-pop" + (n >= 3 ? " hot" : "");
+  c.textContent = "COMBO ×" + n;
+  scene.appendChild(c);
+  setTimeout(() => c.remove(), 1300);
+}
+
+function handleWrong(cid, idx, q) {
+  battle.streak = 0;
+  let hit = battle.trainer.power;
+  if (hasPerk("prehrada") && !battle.freeHitUsed) { hit = Math.ceil(hit / 2); battle.freeHitUsed = true; }
+  battle.playerHp = Math.max(0, battle.playerHp - hit);
+  markAnswer(cid, idx, false);
+  battle.missed.set(qId(cid, idx), { cid, idx, chosen: Math.max(0, battle.clickChoice) });
+  Sfx.wrong();
+  const enemySprite = $("enemy-creature");
+  enemySprite.classList.add("lunge");
+  $("battle-scene").classList.add("shake");
+  const playerSprite = $("player-creature");
+  setTimeout(() => {
+    playerSprite.classList.add("hit-flash");
+    spawnDmg(playerSprite, hit, false, "hurt");
+    if (hit < battle.trainer.power) spawnDmg(playerSprite, "Osvěžení −50 %", false, "crit-label");
+    spawnImpact(playerSprite, "#c94a3a");
+    battleFlash("red");
+    Sfx.hit();
+    updateHpBars();
+  }, 200);
+  setTimeout(() => {
+    enemySprite.classList.remove("lunge");
+    playerSprite.classList.remove("hit-flash");
+    $("battle-scene").classList.remove("shake");
+  }, 600);
+  // why toast
+  const why = $("why-toast");
+  delete why.dataset.owner;
+  why.classList.remove("hidden");
+  typeText(toast(why, "bulb"), q.why, 12);
+  // revenge re-ask once per question per battle
+  const teamIdx = battle.teamIdx;
+  if (!battle.revengeDone.has(qId(cid, idx))) {
+    battle.revengeDone.add(qId(cid, idx));
+    const qArr = battle.queues[teamIdx];
+    const pos = Math.min(qArr.length, 2 + Math.floor(Math.random() * 2));
+    qArr.splice(pos, 0, idx);
+  }
+  setTimeout(afterAnswer, 1900);
+}
+
+function afterAnswer() {
+  if (!battle || battle.result) return;
+  $("why-toast").classList.add("hidden");
+  if (battle.playerHp <= 0) return endBattle("loss");
+  if (battle.creatureHp[battle.teamIdx] <= 0) return koCreature();
+  askNext();
+}
+
+function koCreature() {
+  Sfx.ko();
+  const img = $("enemy-creature");
+  img.classList.add("ko-out");
+  const koHeal = RULES.koHeal + (hasPerk("zelny_trh") ? 8 : 0);
+  battle.playerHp = Math.min(battle.maxHp, battle.playerHp + koHeal);
+  spawnDmg($("player-creature"), "+" + koHeal, true);
+  setTimeout(() => Sfx.heal(), 300);
+  setTimeout(() => {
+    battle.teamIdx++;
+    while (battle.teamIdx < battle.trainer.team.length && battle.creatureHp[battle.teamIdx] <= 0) battle.teamIdx++;
+    if (battle.teamIdx >= battle.trainer.team.length) return endBattle("win");
+    img.classList.remove("ko-out");
+    updateHpBars();
+    activateCreature(false);
+  }, 900);
+}
+
+function updateHpBars() {
+  const teamIdx = battle.teamIdx;
+  const cr = CREATURES[battle.trainer.team[teamIdx]];
+  $("enemy-hp-fill").style.width = Math.max(0, (battle.creatureHp[teamIdx] / cr.hp) * 100) + "%";
+  $("enemy-hp-text").textContent = Math.max(0, battle.creatureHp[teamIdx]) + " / " + cr.hp;
+  $("player-hp-fill").style.width = Math.max(0, (battle.playerHp / battle.maxHp) * 100) + "%";
+  $("player-hp-text").textContent = battle.playerHp + " / " + battle.maxHp;
+  const thresh = (el, hp, max) => {
+    const r = max ? hp / max : 0;
+    el.classList.toggle("low", r <= 0.2);
+    el.classList.toggle("mid", r > 0.2 && r <= 0.5);
+  };
+  thresh($("enemy-hp-fill"), battle.creatureHp[teamIdx], cr.hp);
+  thresh($("player-hp-fill"), battle.playerHp, battle.maxHp);
+}
+
+function spawnDmg(anchor, text, heal, extra) {
+  const layer = $("dmg-layer");
+  const el = document.createElement("div");
+  el.className = "dmg-num" + (heal ? " heal" : "") + (extra ? " " + extra : "");
+  el.textContent = text;
+  const rect = anchor.getBoundingClientRect();
+  const layerRect = layer.getBoundingClientRect();
+  el.style.left = rect.left - layerRect.left + rect.width / 2 - 20 + "px";
+  el.style.top = rect.top - layerRect.top + 10 + "px";
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), extra === "crit-label" ? 1400 : 1000);
+}
+function spawnImpact(anchor, color) {
+  const layer = $("dmg-layer");
+  const rect = anchor.getBoundingClientRect();
+  const layerRect = layer.getBoundingClientRect();
+  const cx = rect.left - layerRect.left + rect.width / 2;
+  const cy = rect.top - layerRect.top + rect.height / 2;
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("div");
+    s.className = "spark";
+    const a = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
+    const d = 30 + Math.random() * 20;
+    s.style.left = cx - 5 + "px";
+    s.style.top = cy - 5 + "px";
+    s.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px");
+    s.style.setProperty("--dy", Math.round(Math.sin(a) * d) + "px");
+    s.style.background = color;
+    layer.appendChild(s);
+    setTimeout(() => s.remove(), 560);
+  }
+}
+/* keyboard 1-4 answers */
+document.addEventListener("keydown", (e) => {
+  if (currentScreen !== "battle" || !battle || battle.locked || battle.result) return;
+  const k = "1234".indexOf(e.key);
+  if (k < 0) return;
+  const btns = [...document.querySelectorAll("#answer-grid .answer-btn")];
+  if (!btns[k] || btns[k].disabled) return;
+  const fill = $("timer-fill");
+  battle.clickFrac = Math.max(0, parseFloat(fill.style.width) / 100 || 0);
+  battle.clickChoice = k;
+  answer(k);
+});
+
+/* battle click bookkeeping — capture time fraction before answer() clears timer */
+document.addEventListener("click", (e) => {
+  if (!battle || battle.locked) return;
+  if (e.target.classList && e.target.classList.contains("answer-btn")) {
+    const fill = $("timer-fill");
+    battle.clickFrac = Math.max(0, parseFloat(fill.style.width) / 100 || 0);
+    const btns = [...document.querySelectorAll(".answer-btn")];
+    battle.clickChoice = btns.indexOf(e.target);
+  }
+}, true);
+
+function endBattle(result) {
+  battle.result = result;
+  clearInterval(battle.timer);
+  save.stats.battles++;
+  save.stats.bestStreak = Math.max(save.stats.bestStreak, battle.bestStreak);
+  const firstWin = result === "win" && !save.badges.includes(battle.trainer.id);
+  if (firstWin) {
+    save.badges.push(battle.trainer.id);
+    if (save.evolution < EVO.length - 1) save.evolution++;
+  }
+  store();
+  renderEnd(result, firstWin);
+  go("end");
+}
+
+/* ================= end screen ================= */
+function renderEnd(result, firstWin) {
+  const t = battle.trainer;
+  const acc = battle.total ? Math.round((battle.correct / battle.total) * 100) : 0;
+  const card = $("end-card");
+  let html = "";
+  if (result === "win") {
+    html += `<img class="end-icon" src="assets/icons/trophy.png" alt=""><div class="end-title">Vítězství!</div>`;
+    html += `<div class="end-sub">Porazil jsi tým: ${t.name}</div>`;
+    if (firstWin && save.evolution > 0) {
+      html += `<img class="intro-sprite evo-glow" src="${EVO[save.evolution].sprite}" alt="">` +
+        `<div class="end-sub"><strong>${EVO[save.evolution - 1].name} se vyvinul v ${EVO[save.evolution].name}!</strong> (max HP nyní ${EVO[save.evolution].maxHp})</div>`;
+      Sfx.evolve();
+    }
+    if (t.boss) {
+      html += `<div class="end-boss"><img class="inline-icon" src="assets/icons/badge.png" alt=""><span class="end-title">Absolvoval jsi MPC-VMM!</span></div>`;
+    }
+    confetti(40);
+  } else {
+    html += `<img class="end-icon" src="assets/icons/sleep.png" alt=""><div class="end-title">Tvůj ${EVO[save.evolution].name} omdlel…</div>`;
+    html += `<div class="end-sub">${t.name} tě porazil. Projdi si chyby a zkus to znovu!</div>`;
+  }
+  html += `<div class="end-stats">
+    <div class="stat-pill">Přesnost<b>${acc} %</b></div>
+    <div class="stat-pill">Správně<b>${battle.correct}/${battle.total}</b></div>
+    <div class="stat-pill">Nejlepší streak<b>${battle.bestStreak}</b></div>
+  </div>`;
+  if (battle.missed.size) {
+    html += `<h3>Chybné odpovědi — projdi si je:</h3><div class="review-list">`;
+    battle.missed.forEach((m) => {
+      const q = QUESTIONS[m.cid][m.idx];
+      html += `<div class="review-item"><div class="rev-q">${esc(q.q)}</div>` +
+        (q.img ? `<img class="review-img" src="${q.img}" alt="">` : "") +
+        `<div class="rev-a"><img class="inline-icon" src="assets/icons/check.png" alt="">${esc(q.options[q.correct])}</div>` +
+        (q.why ? `<div class="rev-why">${esc(q.why)}</div>` : "") + `</div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<p class="muted"><img class="inline-icon" src="assets/icons/sparkle.png" alt="">Bez chyby! Skvělá práce.</p>`;
+  }
+  const weakN = allWeak().length;
+  if (weakN) {
+    html += `<p class="end-weak"><img class="inline-icon" src="assets/icons/weak.png" alt="">Slabá místa: ${weakN}. Vrátí se v dalším souboji — dvě správné odpovědi za sebou je vyčistí.</p>`;
+  }
+  html += `<div class="end-actions">`;
+  if (result === "loss") html += `<button class="btn" id="btn-retry">Rematch</button>`;
+  else if (battle.missed.size || weakN) html += `<button class="btn" id="btn-revise" style="background:var(--blue)">Odveta na chyby</button>`;
+  html += `<button class="btn" id="btn-to-map" style="background:var(--teal)">Na mapu</button></div>`;
+  card.innerHTML = html;
+  $("btn-to-map").addEventListener("click", () => { Sfx.click(); go("map"); });
+  if (result === "loss") $("btn-retry").addEventListener("click", () => { Sfx.click(); startBattle(t.id); });
+  if ($("btn-revise")) $("btn-revise").addEventListener("click", () => { Sfx.click(); startBattle(t.id); });
+}
+
+function confetti(n) {
+  const layer = document.createElement("div");
+  layer.className = "confetti-layer";
+  document.body.appendChild(layer);
+  const colors = ["#e8836f", "#d9a441", "#4fa79b", "#7aa860", "#8b6bb1"];
+  for (let i = 0; i < n; i++) {
+    const bit = document.createElement("div");
+    bit.className = "confetti-bit";
+    bit.style.left = Math.random() * 100 + "vw";
+    bit.style.background = colors[i % colors.length];
+    bit.style.animationDuration = (2 + Math.random() * 2.5) + "s";
+    bit.style.animationDelay = Math.random() * 0.8 + "s";
+    bit.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+    layer.appendChild(bit);
+  }
+  setTimeout(() => layer.remove(), 6000);
+}
+
+/* ================= dex ================= */
+function renderDex() {
+  const list = $("dex-list");
+  list.innerHTML = "";
+  TRAINERS.forEach((t) => {
+    t.team.forEach((cid) => {
+      const cr = CREATURES[cid];
+      const seen = !!save.dex[cid];
+      const row = document.createElement("div");
+      row.className = "dex-row";
+      row.innerHTML =
+        `<img src="${seen ? cr.sprite : "assets/sprites/unknown.png"}" alt="">` +
+        `<div><div class="dex-name">${seen ? cr.name : "???"}</div>` +
+        `<div class="dex-topic">${seen ? cr.topic : "ještě nepotkán"}</div></div>` +
+        `<div class="dex-trainer">${t.name.split(" ").slice(-1)[0]}</div>`;
+      list.appendChild(row);
+    });
+  });
+  go("dex");
+}
+
+/* ================= debug (?debug=1) ================= */
+function runDebug() {
+  const errs = [];
+  const counts = {};
+  TRAINERS.forEach((t) =>
+    t.team.forEach((cid) => {
+      const arr = QUESTIONS[cid];
+      const need = t.boss ? 12 : 10;
+      if (!arr || !arr.length) return errs.push(cid + ": chybí banka otázek");
+      if (arr.length < need) errs.push(cid + ": jen " + arr.length + " otázek (min " + need + ")");
+      counts[cid] = arr.length;
+      arr.forEach((q, i) => {
+        if (!q.q || !q.why) errs.push(cid + "#" + i + ": prázdné q/why");
+        if (q.img && !/^assets\/plots\/[a-z0-9_-]+\.png$/.test(q.img)) errs.push(cid + "#" + i + ": neplatná cesta k obrázku " + q.img);
+        if (!Array.isArray(q.options) || q.options.length !== 4) errs.push(cid + "#" + i + ": nesprávný počet opcí");
+        else {
+          if (new Set(q.options.map((s) => (s || "").toLowerCase().trim())).size < 4) errs.push(cid + "#" + i + ": duplicitní optiony");
+          if (!(Number.isInteger(q.correct) && q.correct >= 0 && q.correct <= 3)) errs.push(cid + "#" + i + ": correct mimo rozsah");
+        }
+      });
+    })
+  );
+  // correct-index distribution
+  let dist = [0, 0, 0, 0];
+  Object.values(QUESTIONS).forEach((arr) => arr.forEach((q) => { if (q.correct >= 0 && q.correct <= 3) dist[q.correct]++; }));
+  // simulation: random player vs full boss team
+  const sim = simulateBattle();
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:999;background:#fff8ec;color:#4a3f35;font:12px/1.5 monospace;padding:12px;max-height:60vh;overflow:auto;box-shadow:0 4px 20px rgba(0,0,0,.3)";
+  const ok = errs.length === 0 && sim.ok;
+  overlay.innerHTML =
+    `<b style="font-size:16px;color:${ok ? "#4c9a2a" : "#c0392b"}">${ok ? "DEBUG OK" : "CHYBY"}</b><br>` +
+    "Otázky: " + Object.entries(counts).map(([k, v]) => k + "=" + v).join(", ") + "<br>" +
+    "Rozložení správných indexů: " + dist.join(", ") + "<br>" +
+    "Simulace boje: " + (sim.ok ? "OK" : "SELHALA") + " — otázek: " + sim.turns + ", výsledek: " + sim.result +
+    (sim.note ? ", " + sim.note : "") + "<br>" +
+    (errs.length ? "<b>Nalezené chyby:</b><br>" + errs.slice(0, 40).join("<br>") : "Schéma otázek v pořádku.") +
+    "<br><small>Světlo: test skončí vítězstvím nebo porážkou v konečném počtu tahů.</small>";
+  document.body.appendChild(overlay);
+}
+
+function simulateBattle() {
+  // pure engine replica (no DOM): player answers correctly with p=0.55, timing frac 0.6
+  const t = TRAINERS[3]; // boss — nejdelší tým
+  const evo = EVO[save.evolution];
+  let playerHp = evo.maxHp, streak = 0, teamIdx = 0, turns = 0;
+  const creatureHp = t.team.map((cid) => CREATURES[cid].hp);
+  const used = t.team.map(() => new Set());
+  const queues = t.team.map((cid) => {
+    const pool = QUESTIONS[cid].map((q, i) => ({ i, w: 1 }));
+    const q1 = [];
+    while (q1.length < RULES.drawPerCreature && q1.length < pool.length) {
+      const cand = pool.filter((p) => !used[t.team.indexOf(cid)].has(p.i));
+      if (!cand.length) break;
+      const pick = cand[Math.floor(Math.random() * cand.length)];
+      q1.push(pick.i); used[t.team.indexOf(cid)].add(pick.i);
+    }
+    return q1;
+  });
+  while (turns < 300) {
+    turns++;
+    if (teamIdx >= t.team.length) return { ok: true, turns, result: "win" };
+    if (playerHp <= 0) return { ok: true, turns, result: "loss" };
+    if (!queues[teamIdx].length) {
+      const cid = t.team[teamIdx];
+      if (used[teamIdx].size >= QUESTIONS[cid].length) queues[teamIdx].push(Math.floor(Math.random() * QUESTIONS[cid].length));
+      else {
+        const cand = QUESTIONS[cid].map((_, i) => i).filter((i) => !used[teamIdx].has(i));
+        const pick = cand[Math.floor(Math.random() * cand.length)];
+        queues[teamIdx].push(pick); used[teamIdx].add(pick);
+      }
+    }
+    queues[teamIdx].shift();
+    const ok = Math.random() < 0.55;
+    if (ok) {
+      streak++;
+      const dmg = RULES.baseDamage + Math.ceil(0.6 * RULES.timeBonusMax) + (streak >= 3 ? RULES.streakBonus : 0);
+      creatureHp[teamIdx] -= dmg;
+      if (creatureHp[teamIdx] <= 0) {
+        playerHp = Math.min(evo.maxHp, playerHp + RULES.koHeal);
+        teamIdx++;
+      }
+    } else {
+      streak = 0;
+      playerHp -= t.power;
+    }
+  }
+  return { ok: false, turns, result: "timeout", note: "boj neskončil do 300 tahů" };
+}
+
+/* ================= wire-up ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  renderTopbar(); // reflect saved mute icon / badges before the topbar first becomes visible
+  $("btn-start").addEventListener("click", () => {
+    Music.start();
+    Sfx.click();
+    if (save.introSeen) go("map");
+    else go("intro");
+  });
+  $("btn-intro-ok").addEventListener("click", () => {
+    save.introSeen = true; store();
+    Music.start();
+    Sfx.click();
+    go("map");
+  });
+  $("btn-hint").addEventListener("click", useHint);
+  window.addEventListener("resize", () => {
+    if (currentScreen === "map") fitMap();
+    if (currentScreen === "battle") fitBattle();
+  });
+  const mapWrap = $("map-wrap");
+  mapWrap.addEventListener("pointerdown", (e) => {
+    if (mapView.h <= mapView.rh && mapView.w <= mapView.rw) return;
+    mapView.drag = { px: e.clientX, py: e.clientY, x: mapView.x, y: mapView.y };
+    mapView.moved = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    const d = mapView.drag;
+    if (!d) return;
+    const dx = e.clientX - d.px, dy = e.clientY - d.py;
+    if (Math.abs(dx) + Math.abs(dy) > 6) mapView.moved = true;
+    if (!mapView.moved) return;
+    mapView.x = d.x + dx; mapView.y = d.y + dy;
+    clampPan();
+  });
+  const endMapDrag = () => {
+    if (!mapView.drag) return;
+    mapView.drag = null;
+    setTimeout(() => { mapView.moved = false; }, 0);
+  };
+  window.addEventListener("pointerup", endMapDrag);
+  window.addEventListener("pointercancel", endMapDrag);
+  $("btn-dex").addEventListener("click", () => { Sfx.click(); renderDex(); });
+  $("btn-dex-exit").addEventListener("click", () => { Sfx.click(); go("map"); });
+  $("btn-flee").addEventListener("click", () => {
+    if (!battle) return go("map");
+    clearInterval(battle.timer);
+    battle = null;
+    Sfx.click();
+    go("map");
+  });
+  $("btn-mute").addEventListener("click", () => {
+    save.muted = !save.muted; store();
+    if (save.muted) Music.stop(); else Music.forScreen(currentScreen);
+    renderTopbar();
+  });
+  $("btn-reset").addEventListener("click", () => {
+    if (confirm("Opravdu smazat celý postup (odznaky, evoluce, statistiky)?")) {
+      localStorage.removeItem(SAVE_KEY);
+      location.reload();
+    }
+  });
+  // title music can only start after first gesture anywhere
+  document.addEventListener("pointerdown", () => Music.start(), { once: true });
+
+  if (location.search.includes("debug=1")) {
+    // wait for question scripts to load
+    setTimeout(runDebug, 200);
+  }
+});

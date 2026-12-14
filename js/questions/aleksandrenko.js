@@ -1,0 +1,220 @@
+// Otázky — tým Ing. Aleksandrenka (počítačová cvičení). UTF-8, čeština.
+window.MMQ = window.MMQ || {};
+Object.assign(window.MMQ, {
+  korelacka: [
+    { q: "K čemu využíváme histogram v prvotní průzkumné analýze dat?",
+      options: [
+        "K testování shody průměrů dvou skupin.",
+        "K odhadu rozdělení (tvaru) zkoumaných dat.",
+        "K zobrazení závislosti dvou příznaků v rovině.",
+        "K výpočtu korelační matice."
+      ],
+      correct: 1,
+      why: "Histogram slouží k odhadu rozdělení dat; dobře se na něm pozorují i odlehlé hodnoty." },
+    { q: "Co můžeme pozorovat na boxplotu příznaku?",
+      options: [
+        "Výběrový průměr a hustotu pravděpodobnosti.",
+        "Korelační koeficient mezi dvěma příznaky.",
+        "Medián, dolní a horní kvartil a odlehlá pozorování.",
+        "Parametry regresní přímky."
+      ],
+      correct: 2,
+      why: "Boxplot zobrazuje základní popisnou statistiku: medián, kvartily, minimum/maximum a odlehlá či extrémní pozorování." },
+    { q: "Jakým nástrojem zobrazíme vztah mezi dvěma binárními příznaky, například výskyt fibrilace síní a pohlaví?",
+      options: [
+        "Histogramem.",
+        "Boxplotem.",
+        "Bodovým grafem (scatterplotem).",
+        "Kontingenční tabulkou."
+      ],
+      correct: 3,
+      why: "Vztah dvou binárních příznaků (AFIB a pohlaví) zobrazujeme kontingenční tabulkou s počty kombinací kategorií." },
+    { q: "Co leží na diagonále výběrové kovarianční matice S?",
+      options: [
+        "Kovariance dvojic proměnných.",
+        "Rozptyly jednotlivých proměnných.",
+        "Korelační koeficienty.",
+        "Aritmetické průměry proměnných."
+      ],
+      correct: 1,
+      why: "Na diagonále kovarianční matice jsou rozptyly jednotlivých proměnných, mimo diagonálu kovariance dvojic proměnných." },
+    { q: "Co najdeme na hlavní diagonále maticového bodového grafu (scatter matrix) příznaků?",
+      options: [
+        "Korelační koeficienty dvojic příznaků.",
+        "Regresní přímky závislostí.",
+        "Histogramy (rozložení) jednotlivých příznaků.",
+        "Kontingenční tabulky kategoriálních příznaků."
+      ],
+      correct: 2,
+      why: "Na diagonále maticového bodového grafu jsou histogramy, z nichž lze posoudit rozložení a normalitu jednotlivých příznaků." },
+    { q: "Výběrová kovariance je s = 1/(n − 1) · Σ (xi − x̄)(yi − ȳ). Spočítejte kovarianci dat X = (2; 4) a Y = (3; 7) pro n = 2.",
+      options: ["4", "2", "0", "8"],
+      correct: 0,
+      why: "Průměry jsou 3 a 5; (−1)·(−2) + (1)·(2) = 4; s = 4/(2 − 1) = 4." },
+    { q: "Korelační koeficient je definován jako ρ = σ12/(σ1 · σ2). Kovariance X a Y je 4, σX = 2, σY = 4. Jaká je hodnota ρ?",
+      options: ["2", "0,25", "0,5", "-0,5"],
+      correct: 2,
+      why: "ρ = 4/(2 · 4) = 4/8 = 0,5." },
+    { q: "Kovariance dvou proměnných vyšla 0. Co to o jejich vztahu říká?",
+      options: [
+        "Mezi proměnnými není lineární vztah.",
+        "Proměnné jsou určitě nezávislé.",
+        "Proměnné mají shodný aritmetický průměr.",
+        "Mezi proměnnými je perfektní přímá úměra."
+      ],
+      correct: 0,
+      why: "Kovariance je nulová, pokud mezi proměnnými není lineární vztah." },
+    { q: "V kovarianční matici příznaků X a Y je s11 = 9, s22 = 4 a kovariance s12 = −3. Jaký je korelační koeficient X a Y?",
+      options: ["-0,75", "0,5", "-1", "-0,5"],
+      correct: 3,
+      why: "Na diagonále jsou rozptyly, tedy σX = 3 a σY = 2; ρ = −3/(3 · 2) = −0,5." },
+    { q: "Jakou metriku používáme pro určení vícerozměrných odlehlých hodnot, tj. vzdálenosti objektu od centroidu rozdělení?",
+      options: [
+        "Euklidovskou vzdálenost.",
+        "Mahalanobisovu vzdálenost.",
+        "Manhattanskou vzdálenost.",
+        "Kolmý průmět na první proměnnou."
+      ],
+      correct: 1,
+      why: "Vzdálenost objektů od centroidu rozdělení měří výběrová Mahalanobisova metrika." },
+  ],
+  standardak: [
+    { q: "Co říká pravidlo 3σ pro normálně rozložená data?",
+      options: [
+        "99,7 % hodnot leží v intervalu ±3σ kolem průměru.",
+        "95 % hodnot leží v intervalu ±3σ kolem průměru.",
+        "99,7 % hodnot leží v intervalu ±2σ kolem průměru.",
+        "Všech 100 % hodnot leží v intervalu ±3σ kolem průměru."
+      ],
+      correct: 0,
+      why: "Při normálním rozložení leží 99,7 % hodnot v intervalu μ ± 3σ." },
+    { q: "Jak překódujeme binární příznak pohlaví (F/M) do numerické podoby?",
+      options: [
+        "Na hodnoty −1 a 1.",
+        "Na hodnoty 0 a 100.",
+        "Na hodnoty 1 a 0.",
+        "Data ponecháme v textové podobě."
+      ],
+      correct: 2,
+      why: "Binární kategoriální příznak se pro numerickou analýzu překóduje na 1/0, například F/M → 1/0." },
+    { q: "Podle čeho ověříme, že standardizace dat proběhla správně?",
+      options: [
+        "Výsledné minimum je 0 a maximum 1.",
+        "Výsledný průměr je 0 a směrodatná odchylka 1.",
+        "Výsledný průměr je 1 a rozptyl 0.",
+        "Všechny hodnoty jsou kladné."
+      ],
+      correct: 1,
+      why: "Standardizovaná data mají průměr 0 a směrodatnou odchylku 1." },
+    { q: "Normalizace xn = (x − min)/(max − min) převádí příznak do intervalu ⟨0,1⟩. Jakou hodnotu nabude maximum příznaku?",
+      options: ["0", "0,5", "1", "2"],
+      correct: 2,
+      why: "Pro maximum je xn = (max − min)/(max − min) = 1." },
+    { q: "Min = -10, průměr = -5, max = 0. Jaká je normalizovaná hodnota prvku x = -5?",
+      options: ["0,5", "0", "1", "-0,5"],
+      correct: 0,
+      why: "xn = (−5 − (−10))/(0 − (−10)) = 5/10 = 0,5." },
+    { q: "Průměr souboru je -5, σ = 3,2. Jaká je standardizovaná hodnota prvku, který se rovná aritmetickému průměru?",
+      options: ["-1,6", "0", "+1,6", "-5"],
+      correct: 1,
+      why: "z = (x − μ)/σ = (−5 − (−5))/3,2 = 0; standardizovaný průměr je vždy 0." },
+    { q: "Min = -10, průměr = -5, max = 0, σ = 3,2. Jaká je standardizovaná hodnota prvku x = 0?",
+      options: ["-1,6", "0", "3,2", "+1,6"],
+      correct: 3,
+      why: "z = (0 − (−5))/3,2 = 5/3,2 ≈ +1,6." },
+    { q: "Data mají normální rozdělení s průměrem 100 a σ = 5. Ve kterém intervalu leží 99,7 % hodnot?",
+      options: ["⟨95; 105⟩", "⟨70; 130⟩", "⟨85; 115⟩", "⟨80; 120⟩"],
+      correct: 2,
+      why: "μ ± 3σ = 100 ± 3 · 5 = 100 ± 15, tedy ⟨85; 115⟩." },
+    { q: "Jak se liší standardizace a normalizace příznaků?",
+      options: [
+        "Jsou zaměnitelné, liší se jen názvem.",
+        "Normalizace převádí příznak do rozsahu ⟨0,1⟩, standardizace dává průměr 0 a směrodatnou odchylku 1.",
+        "Normalizace dává průměr 0 a směrodatnou odchylku 1, standardizace rozsah ⟨0,1⟩.",
+        "Normalizace se používá jen pro kategoriální data, standardizace pro spojitá."
+      ],
+      correct: 1,
+      why: "Normalizace upraví rozsah příznaku na 0–1, standardizace zajistí průměr 0 a směrodatnou odchylku 1 (99,7 % hodnot v ±3σ)." },
+    { q: "Pro odstranění odlehlých hodnot pomocí Z-skóre se nejčastěji používá pravidlo 3σ. Jaká je jeho přísnější varianta?",
+      options: ["2σ", "4σ", "5σ", "1σ"],
+      correct: 1,
+      why: "Přísnější variantou pravidla 3σ je pravidlo 4σ." },
+  ],
+  manovalek: [
+    { q: "Chceme porovnat dvě nezávislé skupiny, ale data nemají normální rozdělení. Jaký test zvolíme?",
+      options: [
+        "Parametrický t-test.",
+        "Shapirův-Wilkův test.",
+        "ANOVA bez ověření předpokladů.",
+        "Neparametrický test, například Mann-Whitneyův."
+      ],
+      correct: 3,
+      why: "Při nenormálním rozložení používáme neparametrické testy, jako jsou Wilcoxonův a Mann-Whitneyův test." },
+    { q: "Který předpoklad musí splňovat data pro použití ANOVA?",
+      options: [
+        "Normalitu rozdělení.",
+        "Výhradně kategoriální typ dat.",
+        "Shodu průměrů všech skupin.",
+        "Předem známé populační průměry."
+      ],
+      correct: 0,
+      why: "ANOVA patří mezi metody, jejichž předpokladem je normalita rozdělení." },
+    { q: "Co znamená zkratka MANOVA?",
+      options: [
+        "Vícerozměrnou analýzu rozptylu a kovariance.",
+        "Analýzu hlavních komponent.",
+        "Kanonickou korelační analýzu.",
+        "Diskriminační analýzu."
+      ],
+      correct: 0,
+      why: "MANOVA je vícerozměrná analýza rozptylu a kovariance, patří mezi externí vícerozměrné metody." },
+    { q: "Srovnáváme dvě skupiny pacientů najednou v několika příznacích (p > 1). Který test porovnává vektory středních hodnot obou skupin?",
+      options: [
+        "Jednorozměrný t-test.",
+        "Shapirův-Wilkův test.",
+        "Hotellingův T² test.",
+        "χ² test dobré shody."
+      ],
+      correct: 2,
+      why: "Pro srovnání vektorů středních hodnot dvou skupin (p > 1) používáme Hotellingův T² test." },
+    { q: "Společný výběrový rozptyl počítáme jako s² = [(n1 − 1)s1² + (n2 − 1)s2²]/(n1 + n2 − 1). První skupina má n1 = 3 a s1² = 4, druhá n2 = 2 a s2² = 6. Jaký je společný rozptyl?",
+      options: ["3,5", "5", "4", "10"],
+      correct: 0,
+      why: "s² = (2 · 4 + 1 · 6)/(3 + 2 − 1) = 14/4 = 3,5." },
+    { q: "Jednorozměrná testová statistika je t = (x̄1 − x̄2)/√(s²(1/n1 + 1/n2)). Skupinové průměry jsou x̄1 = 10, x̄2 = 8, s² = 4, n1 = n2 = 4. Jaká je hodnota t?",
+      options: ["2", "0,71", "4", "1,41"],
+      correct: 3,
+      why: "t = 2/√(4 · (1/4 + 1/4)) = 2/√2 ≈ 1,41." },
+    { q: "Vícerozměrné testování zamítlo H0. Simultánní testy jednotlivých proměnných daly F(Heart rate) = 3,1488, F(DBP) = 0,0934, F(Age) = 0,5924 při kritické hodnotě 2,922. Která proměnná se mezi skupinami liší?",
+      options: [
+        "DBP (diastolický tlak).",
+        "Věk pacienta.",
+        "Žádná, všechna F jsou pod kritickou hodnotou.",
+        "Heart rate (tepová frekvence)."
+      ],
+      correct: 3,
+      why: "Kritickou hodnotu 2,922 překračuje jen F u Heart rate (3,1488), rozdíl tedy vykazuje tepová frekvence." },
+    { q: "Statistika F má při srovnání dvou skupin rozdělení F(p, n − p − 1). Srovnáváme skupiny s celkem n = 34 pozorováními a p = 3 proměnnými. Jaké jsou stupně volnosti F?",
+      options: ["F(3, 30)", "F(3, 33)", "F(3, 31)", "F(30, 3)"],
+      correct: 0,
+      why: "n − p − 1 = 34 − 3 − 1 = 30, takže F má rozdělení F(3, 30)." },
+    { q: "Párový t-test (n = 145) mezi stavy Relax a Mental task (entropie EEG) dal p = 0,0000237, ale rozdělení obou stavů se výrazně překrývají. Jaký závěr je korektní?",
+      options: [
+        "Rozdíl je automaticky klinicky významný, protože p je malé.",
+        "Rozdíl je statisticky významný, ale jeho reálná (klinická) významnost je nejistá.",
+        "Test je neplatný, protože se rozdělení překrývají.",
+        "Rozdíl není statisticky významný, protože chybí prahové kritérium."
+      ],
+      correct: 1,
+      why: "Statistická významnost (malá p-hodnota) neznamená automaticky reálnou (klinickou) významnost rozdílu." },
+    { q: "Na co si musíme dát pozor při výběru testu pro porovnání skupin pacientů?",
+      options: [
+        "Na abecední pořadí příznaků.",
+        "Výhradně na počet skupin.",
+        "Na barevné schéma grafů.",
+        "Na to, zda jde o párová či nepárová měření."
+      ],
+      correct: 3,
+      why: "Volba testu závisí na tom, zda jsou měření párová, nebo nepárová." },
+  ],
+});

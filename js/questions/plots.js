@@ -1,0 +1,154 @@
+// MULTIMONS — vizuální otázky s grafem (assets/plots/*.png, generuje tools/make_plots.py).
+// Načítá se před questions/index.js, který pole připojí k bankám podle creature id.
+window.MMQ_PLOT_QUESTIONS = {
+  korelacka: [
+    {
+      q: "Co nejlépe vystihuje vztah mezi proměnnými x a y na bodovém grafu?",
+      img: "assets/plots/korelacka_corr.png",
+      imgAlt: "Bodový graf x vs y s klesajícím pásem bodů",
+      options: [
+        "Silná negativní lineární korelace (ρ blízko −1)",
+        "Silná pozitivní lineární korelace (ρ blízko +1)",
+        "Žádná korelace (ρ blízko 0)",
+        "Dokonalá nelineární závislost bez lineárního trendu"
+      ],
+      correct: 0,
+      why: "Body tvoří úzký klesající pás: s rostoucím x y systematicky klesá, korelační koeficient se blíží −1."
+    }
+  ],
+  standardak: [
+    {
+      q: "Na krabicovém grafu je vidět jedna výrazně odlehlá hodnota. Která míra polohy je vůči ní robustnější?",
+      img: "assets/plots/standardak_outlier.png",
+      imgAlt: "Krabicový graf s jedním odlehlým bodem vysoko nad krabicí",
+      options: [
+        "Průměr",
+        "Medián",
+        "Rozptyl",
+        "Směrodatná odchylka"
+      ],
+      correct: 1,
+      why: "Medián je pořadová statistika — extrémy ho posunou jen minimálně. Průměr, rozptyl i směrodatná odchylka odlehlou hodnotou silně trpí."
+    }
+  ],
+  manovalek: [
+    {
+      q: "Krabicové grafy tří skupin A, B a C se navzájem nepřekrývají. Co je nejlepší závěr?",
+      img: "assets/plots/manovalek_box.png",
+      imgAlt: "Tři krabicové grafy A, B, C výrazně oddělené",
+      options: [
+        "Všechny tři skupiny mají stejný medián, rozdíl je jen náhodný",
+        "Skupiny A a B se neliší, liší se jen C",
+        "Skupiny se výrazně liší, ANOVA by pravděpodobně zamítla H0 o shodě středních hodnot",
+        "ANOVU nelze použít, protože skupiny jsou příliš odlišné"
+      ],
+      correct: 2,
+      why: "Krabice se nepřekrývají a mediány jsou daleko od sebe — meziskupinová variabilita výrazně převyšuje vnitřní, test shody středních hodnot H0 zamítne."
+    }
+  ],
+  pcardo: [
+    {
+      q: "Na scree plotu jsou vlastní čísla korelační matice (4,2; 2,1; 0,9; 0,5; 0,3; 0,2). Kolik komponent ponechá Kaiserovo kritérium?",
+      img: "assets/plots/pcardo_scree.png",
+      imgAlt: "Sloupcový scree plot vlastních čísel s čárkovanou hranicí 1",
+      options: [
+        "6 komponent",
+        "1 komponentu",
+        "4 komponenty",
+        "2 komponenty"
+      ],
+      correct: 3,
+      why: "Kaiserovo kritérium ponechává komponenty s vlastním číslem větším než 1. Nad hranicí jsou jen hodnoty 4,2 a 2,1, tedy 2 komponenty."
+    }
+  ],
+  kmeansk: [
+    {
+      q: "Graf WCSS (součet čtverců v rámci shluků) v závislosti na počtu shluků k. Jaké k doporučuje metoda lokte?",
+      img: "assets/plots/kmeansk_elbow.png",
+      imgAlt: "Čárový graf WCSS s výrazným loktem při k = 3",
+      options: [
+        "k = 3",
+        "k = 1",
+        "k = 4",
+        "k = 6"
+      ],
+      correct: 0,
+      why: "Loket grafu je v místě, kde další zvyšování k už výrazně nesnižuje WCSS — zlom je při k = 3."
+    }
+  ],
+  shlukosaur: [
+    {
+      q: "Na dendrogramu je čárkovaně vyznačen řez ve výšce 4. Kolik shluků tímto řezem vznikne?",
+      img: "assets/plots/shlukosaur_dendro.png",
+      imgAlt: "Dendrogram šesti objektů s řezem ve výšce 4",
+      options: [
+        "1 shluk",
+        "6 shluků",
+        "2 shluky",
+        "3 shluky"
+      ],
+      correct: 2,
+      why: "Vodorovná čára ve výšce 4 protne právě dvě svislé větve (levá spojuje a, b, c, d; pravá e, f) — vzniknou 2 shluky."
+    }
+  ],
+  eigenvalor: [
+    {
+      q: "Biplot PCA: šipky představují proměnné. Která proměnná nejvíce přispívá k první komponentě (ose PC1)?",
+      img: "assets/plots/eigenvalor_biplot.png",
+      imgAlt: "Biplot se třemi šipkami proměnných x1, x2, x3 v rovině PC1 a PC2",
+      options: [
+        "x2",
+        "x1",
+        "x3",
+        "Žádná, všechny mají na PC1 nulovou zátěž"
+      ],
+      correct: 1,
+      why: "První komponenta odpovídá ose x: šipka x1 je nejdelší a míří téměř podél PC1, takže má největší zátěž. x2 míří hlavně podél PC2."
+    }
+  ],
+  nulohlav: [
+    {
+      q: "Heatmapa chybějících hodnot (tmavé pole = chybějící hodnota). Který sloupec má nejvíce chybějících hodnot?",
+      img: "assets/plots/nulohlav_missing.png",
+      imgAlt: "Heatmapa 8 řádků a 5 sloupců A-E, sloupec B je převážně tmavý",
+      options: [
+        "Sloupec A",
+        "Sloupec C",
+        "Sloupec E",
+        "Sloupec B"
+      ],
+      correct: 3,
+      why: "Sloupec B je tmavý v 6 z 8 řádků, ostatní sloupce mají jen ojedinělé tmavé buňky."
+    }
+  ],
+  tsnezka: [
+    {
+      q: "Graf je výstupem t-SNE. Které tvrzení o něm platí?",
+      img: "assets/plots/tsnezka_scatter.png",
+      imgAlt: "t-SNE bodový graf se třemi oddělenými ostrůvky bodů",
+      options: [
+        "Vzdálenosti mezi shluky přesně odpovídají vzdálenostem v původních datech",
+        "t-SNE zachovává globální strukturu lépe než PCA",
+        "Blízké body v mapě mají podobné vlastnosti (lokální struktura), vzdálenosti mezi shluky nelze přímo interpretovat",
+        "t-SNE je lineární projekce, tedy totéž co PCA"
+      ],
+      correct: 2,
+      why: "t-SNE zachovává lokální sousedství (podobné objekty daleko od sebe být nemohou), ale vzdálenosti mezi jednotlivými ostrůvky nemají přímý význam. Je nelineární."
+    }
+  ],
+  transformon: [
+    {
+      q: "Histogram ukazuje výrazně zprava zešikmená data (dlouhý ocas doprava). Která transformace je typicky vhodná?",
+      img: "assets/plots/transformon_hist.png",
+      imgAlt: "Histogram hodnot s dlouhým pravým ocasem",
+      options: [
+        "Umocnění na druhou",
+        "Logaritmická transformace",
+        "Žádná — šikmost nemá na analýzu vliv",
+        "Přičtení konstanty beze změny tvaru"
+      ],
+      correct: 1,
+      why: "Logaritmus stlačí vysoké hodnoty a protáhne nízké, čímž pravostranné zešikmení vyrovná. Umocnění by ocas ještě prodloužilo."
+    }
+  ]
+};
