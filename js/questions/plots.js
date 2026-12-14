@@ -1,4 +1,4 @@
-// MULTIMONS — vizuální otázky s grafem (assets/plots/*.png, generuje tools/make_plots.py).
+// MULTIMONS: vizuální otázky s grafem (assets/plots/*.png, generuje tools/make_plots.py).
 // Načítá se před questions/index.js, který pole připojí k bankám podle creature id.
 window.MMQ_PLOT_QUESTIONS = {
   korelacka: [
@@ -28,7 +28,7 @@ window.MMQ_PLOT_QUESTIONS = {
         "Směrodatná odchylka"
       ],
       correct: 1,
-      why: "Medián je pořadová statistika — extrémy ho posunou jen minimálně. Průměr, rozptyl i směrodatná odchylka odlehlou hodnotou silně trpí."
+      why: "Medián je pořadová statistika: extrémy ho posunou jen minimálně. Průměr, rozptyl i směrodatná odchylka odlehlou hodnotou silně trpí."
     }
   ],
   manovalek: [
@@ -43,12 +43,12 @@ window.MMQ_PLOT_QUESTIONS = {
         "ANOVU nelze použít, protože skupiny jsou příliš odlišné a rozptyly se překrývají"
       ],
       correct: 2,
-      why: "Krabice se nepřekrývají a mediány jsou daleko od sebe — meziskupinová variabilita výrazně převyšuje vnitřní, test shody středních hodnot H0 zamítne."
+      why: "Krabice se nepřekrývají a mediány jsou daleko od sebe: meziskupinová variabilita výrazně převyšuje vnitřní, test shody středních hodnot H0 zamítne."
     }
   ],
   pcardo: [
     {
-      q: "Na scree plotu jsou vlastní čísla korelační matice (4,2; 2,1; 0,9; 0,5; 0,3; 0,2). Kolik komponent ponechá Kaiserovo kritérium?",
+      q: "Na scree plotu jsou vlastní čísla korelační matice (4,2 | 2,1 | 0,9 | 0,5 | 0,3 | 0,2). Kolik komponent ponechá Kaiserovo kritérium?",
       img: "assets/plots/pcardo_scree.png",
       imgAlt: "Sloupcový scree plot vlastních čísel s čárkovanou hranicí 1",
       options: [
@@ -73,7 +73,7 @@ window.MMQ_PLOT_QUESTIONS = {
         "k = 6"
       ],
       correct: 0,
-      why: "Loket grafu je v místě, kde další zvyšování k už výrazně nesnižuje WCSS — zlom je při k = 3."
+      why: "Loket grafu je v místě, kde další zvyšování k už výrazně nesnižuje WCSS, zlom je při k = 3."
     }
   ],
   shlukosaur: [
@@ -88,7 +88,7 @@ window.MMQ_PLOT_QUESTIONS = {
         "3 shluky"
       ],
       correct: 2,
-      why: "Vodorovná čára ve výšce 4 protne právě dvě svislé větve (levá spojuje a, b, c, d; pravá e, f) — vzniknou 2 shluky."
+      why: "Vodorovná čára ve výšce 4 protne právě dvě svislé větve (levá spojuje a, b, c, d a pravá e, f). Vzniknou 2 shluky."
     }
   ],
   eigenvalor: [
@@ -144,11 +144,11 @@ window.MMQ_PLOT_QUESTIONS = {
       options: [
         "Umocnění na druhou",
         "Logaritmická transformace",
-        "Žádná — šikmost nemá na analýzu vliv",
+        "Žádná, šikmost nemá na analýzu vliv",
         "Přičtení konstanty beze změny tvaru"
       ],
       correct: 1,
       why: "Logaritmus stlačí vysoké hodnoty a protáhne nízké, čímž pravostranné zešikmení vyrovná. Umocnění by ocas ještě prodloužilo."
     }
   ]
-};
+}

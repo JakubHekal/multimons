@@ -1,5 +1,5 @@
-// Otázky — tým Ing. Smíška (počítačová cvičení). UTF-8, čeština.
-window.MMQ = window.MMQ || {};
+// Otázky: tým Ing. Smíška (počítačová cvičení). UTF-8, čeština.
+window.MMQ = window.MMQ || {}
 Object.assign(window.MMQ, {
   pcardo: [
     { q: "Z jaké matice se v PCA počítají vlastní čísla a vlastní vektory?",
@@ -38,7 +38,7 @@ Object.assign(window.MMQ, {
       ],
       correct: 1,
       why: "Po standardizaci má každý příznak rozptyl 1, takže celkový rozptyl a tedy i součet vlastních čísel se rovná počtu příznaků, tedy 9." },
-    { q: "Vlastní čísla korelační matice jsou postupně 3,97; 1,64; 1,14; 0,96; 0,47 a dále menší. Kolik hlavních komponent ponecháme podle Kaiserova kritéria?",
+    { q: "Vlastní čísla korelační matice jsou postupně 3,97 | 1,64 | 1,14 | 0,96 | 0,47 a dále menší. Kolik hlavních komponent ponecháme podle Kaiserova kritéria?",
       options: [
         "2",
         "4",
@@ -46,8 +46,8 @@ Object.assign(window.MMQ, {
         "3"
       ],
       correct: 3,
-      why: "Kaiserovo kritérium na korelační matici ponechává komponenty s vlastním číslem větším než 1, tedy zde první tři (3,97; 1,64; 1,14)." },
-    { q: "Objekt má souřadnice x = [0,6; 1,4] a první transformační vektor je v1 = [0,7071; 0,7071]. Jaká je hodnota první hlavní komponenty tohoto objektu?",
+      why: "Kaiserovo kritérium na korelační matici ponechává komponenty s vlastním číslem větším než 1, tedy zde první tři (3,97 | 1,64 | 1,14)." },
+    { q: "Objekt má souřadnice x = [0,6 | 1,4] a první transformační vektor je v1 = [0,7071 | 0,7071]. Jaká je hodnota první hlavní komponenty tohoto objektu?",
       options: [
         "1,4",
         "0,6",
@@ -73,7 +73,7 @@ Object.assign(window.MMQ, {
         "Při nesrovnatelném měřítku nebo rozptylu příznaků po standardizaci dat"
       ],
       correct: 3,
-      why: "Při nesrovnatelném měřítku nebo rozptylu příznaků pracujeme se standardizovanými daty; kovarianční matice standardizovaných dat je korelační maticí původních dat." },
+      why: "Při nesrovnatelném měřítku nebo rozptylu příznaků pracujeme se standardizovanými daty. Kovarianční matice standardizovaných dat je korelační maticí původních dat." },
     { q: "Co rozkládáme v Kernel PCA místo kovarianční matice?",
       options: [
         "Původní necentrovanou matici dat X s původními příznaky",
@@ -85,7 +85,7 @@ Object.assign(window.MMQ, {
       why: "V Kernel PCA se místo kovarianční matice rozkládá centrovaná kernelová matice, která zachycuje podobnosti mezi body v transformovaném prostoru." },
     { q: "Trénovací data byla v Kernel PCA zpracovaná metodou fit_transform. Jak v knihovně scikit-learn zpracujeme nové testovací body?",
       options: [
-        "Stejně — fit_transform i na testovacích datech",
+        "Stejně: fit_transform i na testovacích datech",
         "Vytvoříme nový vlastní rozklad pouze z testovacích dat",
         "Metodou transform, která použije již naučený model",
         "Nové body do naučeného prostoru vložit nelze"
@@ -121,7 +121,7 @@ Object.assign(window.MMQ, {
         "Bez standardizace nelze pro žádná data sestavit dendrogram"
       ],
       correct: 1,
-      why: "Vynásobení jediného příznaku číslem 100 změní geometrické vzdálenosti, ačkoli jde o stejná pozorování; standardizace vrátí příznakům srovnatelné měřítko." },
+      why: "Vynásobení jediného příznaku číslem 100 změní geometrické vzdálenosti, ačkoli jde o stejná pozorování. Standardizace vrátí příznakům srovnatelné měřítko." },
     { q: "Co sleduje elbow metoda při volbě počtu shluků k-means?",
       options: [
         "Jak roste silhouette skóre s rostoucím počtem shluků k a kdy se zastaví",
@@ -133,10 +133,10 @@ Object.assign(window.MMQ, {
       why: "Elbow metoda sleduje, jak rychle klesá inertia s rostoucím k, a optimální k hledáme v ohybu (loktu) křivky, která klesá i po přidání zbytečných centroidů." },
     { q: "Co porovnává silhouette skóre a v jakém rozsahu hodnot se pohybuje?",
       options: [
-        "Shodu nalezených shluků se skutečnými štítky pacientů; rozsah 0 až 100",
-        "Výšku dendrogramu vůči původním vzdálenostem bodů; rozsah -1 až 1",
-        "Soudržnost vlastního shluku a oddělení od nejbližšího cizího; rozsah -1 až 1",
-        "Podíl šumových bodů v datech a počet iterací; rozsah 0 až 1"
+        "Shodu nalezených shluků se skutečnými štítky pacientů, rozsah 0 až 100",
+        "Výšku dendrogramu vůči původním vzdálenostem bodů, rozsah -1 až 1",
+        "Soudržnost vlastního shluku a oddělení od nejbližšího cizího, rozsah -1 až 1",
+        "Podíl šumových bodů v datech a počet iterací, rozsah 0 až 1"
       ],
       correct: 2,
       why: "Silhouette skóre z intervalu -1 až 1 porovnává soudržnost bodu ve vlastním shluku s jeho oddělením od nejbližšího cizího shluku." },
@@ -157,7 +157,7 @@ Object.assign(window.MMQ, {
         "Jeden pixel popsaný třemi příznaky R, G, B"
       ],
       correct: 3,
-      why: "Obrázek se převede na matici, kde každý pixel je jedno pozorování se třemi hodnotami RGB; souřadnice pixelu se do příznaků nezahrnují." },
+      why: "Obrázek se převede na matici, kde každý pixel je jedno pozorování se třemi hodnotami RGB. Souřadnice pixelu se do příznaků nezahrnují." },
     { q: "Dva body jsou v původním prostoru od sebe vzdáleny 1,2 jednotky a v dendrogramu se jejich větve poprvé spojí ve výšce 1,5. Jaká je jejich kophenetická vzdálenost?",
       options: [
         "1,2",
@@ -205,7 +205,7 @@ Object.assign(window.MMQ, {
         "36"
       ],
       correct: 2,
-      why: "Při rovnoměrném rozdělení přes k objektů je perplexita rovna k, tedy zde 12; perplexita je odhad počtu vlivných sousedů." },
+      why: "Při rovnoměrném rozdělení přes k objektů je perplexita rovna k, tedy zde 12. Perplexita je odhad počtu vlivných sousedů." },
     { q: "V jakém rozsahu se obvykle doporučuje nastavovat perplexitu t-SNE?",
       options: [
         "1 až 3",
@@ -227,7 +227,7 @@ Object.assign(window.MMQ, {
     { q: "Jak interpretovat velikosti shluků a vzdálenosti mezi shluky ve výsledné mapě t-SNE?",
       options: [
         "Obě mají přímý význam: větší shluk je více početný a vzdálenější shluky jsou opravdu vzdálenější",
-        "Nemají spolehlivý význam; t-SNE přednostně zachovává blízká sousedství, ne globální vzdálenosti",
+        "Nemají spolehlivý význam: t-SNE přednostně zachovává blízká sousedství, ne globální vzdálenosti",
         "Velikost shluku je relevantní, ale vzdálenost mezi shluky spolehlivý význam nemá",
         "Vzdálenost mezi shluky je relevantní, ale velikost shluku spolehlivý význam nemá"
       ],
@@ -235,10 +235,10 @@ Object.assign(window.MMQ, {
       why: "t-SNE roztahuje hustší shluky a stlačuje rozsáhlejší, takže velikosti shluků i vzdálenosti mezi nimi ve výsledné mapě nemusí být relevantní." },
     { q: "Jaké rozdělení používá t-SNE pro měření podobností ve výsledné (nízko dimenzionální) mapě a jaký problém tím řeší?",
       options: [
-        "Gaussovo rozdělení; problém pomalé konvergence gradientního sestupu",
-        "Gaussovo rozdělení; problém přílišné citlivosti na odlehlé hodnoty",
-        "Studentovo t rozdělení s 1 stupněm volnosti; řeší natlačení bodů (crowding)",
-        "Rovnoměrné rozdělení; problém uvíznutí v lokálních minimech ve mapě"
+        "Gaussovo rozdělení: problém pomalé konvergence gradientního sestupu",
+        "Gaussovo rozdělení: problém přílišné citlivosti na odlehlé hodnoty",
+        "Studentovo t rozdělení s 1 stupněm volnosti: řeší natlačení bodů (crowding)",
+        "Rovnoměrné rozdělení: problém uvíznutí v lokálních minimech ve mapě"
       ],
       correct: 2,
       why: "t-SNE měří podobnost ve výsledné mapě Studentovým t rozdělením s jedním stupněm volnosti, které nabízí sousedům více místa a řeší tak problém natlačení bodů do mála dimenzí." },
@@ -280,4 +280,4 @@ Object.assign(window.MMQ, {
       why: "UMAP najde sousedy nového bodu v původním prostoru, převezme jejich polohy z již vytvořené mapy a polohu nového bodu optimalizuje stejnou ztrátovou funkcí." },
     // celkem přesně 10 položek
   ],
-});
+})

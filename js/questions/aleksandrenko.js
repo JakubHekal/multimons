@@ -1,5 +1,5 @@
-// Otázky — tým Ing. Aleksandrenka (počítačová cvičení). UTF-8, čeština.
-window.MMQ = window.MMQ || {};
+// Otázky: tým Ing. Aleksandrenka (počítačová cvičení). UTF-8, čeština.
+window.MMQ = window.MMQ || {}
 Object.assign(window.MMQ, {
   korelacka: [
     { q: "K čemu využíváme histogram v prvotní průzkumné analýze dat?",
@@ -10,7 +10,7 @@ Object.assign(window.MMQ, {
         "K výpočtu korelační matice."
       ],
       correct: 1,
-      why: "Histogram slouží k odhadu rozdělení dat; dobře se na něm pozorují i odlehlé hodnoty." },
+      why: "Histogram slouží k odhadu rozdělení dat. Dobře se na něm pozorují i odlehlé hodnoty." },
     { q: "Co můžeme pozorovat na boxplotu příznaku?",
       options: [
         "Výběrový průměr a hustotu pravděpodobnosti.",
@@ -47,10 +47,10 @@ Object.assign(window.MMQ, {
       ],
       correct: 2,
       why: "Na diagonále maticového bodového grafu jsou histogramy, z nichž lze posoudit rozložení a normalitu jednotlivých příznaků." },
-    { q: "Výběrová kovariance je s = 1/(n − 1) · Σ (xi − x̄)(yi − ȳ). Spočítejte kovarianci dat X = (2; 4) a Y = (3; 7) pro n = 2.",
+    { q: "Výběrová kovariance je s = 1/(n − 1) · Σ (xi − x̄)(yi − ȳ). Spočítejte kovarianci dat X = (2, 4) a Y = (3, 7) pro n = 2.",
       options: ["4", "2", "0", "8"],
       correct: 0,
-      why: "Průměry jsou 3 a 5; (−1)·(−2) + (1)·(2) = 4; s = 4/(2 − 1) = 4." },
+      why: "Průměry jsou 3 a 5. (−1)·(−2) + (1)·(2) = 4, takže s = 4/(2 − 1) = 4." },
     { q: "Korelační koeficient je definován jako ρ = σ12/(σ1 · σ2). Kovariance X a Y je 4, σX = 2, σY = 4. Jaká je hodnota ρ?",
       options: ["2", "0,25", "0,5", "-0,5"],
       correct: 2,
@@ -67,7 +67,7 @@ Object.assign(window.MMQ, {
     { q: "V kovarianční matici příznaků X a Y je s11 = 9, s22 = 4 a kovariance s12 = −3. Jaký je korelační koeficient X a Y?",
       options: ["-0,75", "0,5", "-1", "-0,5"],
       correct: 3,
-      why: "Na diagonále jsou rozptyly, tedy σX = 3 a σY = 2; ρ = −3/(3 · 2) = −0,5." },
+      why: "Na diagonále jsou rozptyly, tedy σX = 3 a σY = 2. Platí ρ = −3/(3 · 2) = −0,5." },
     { q: "Jakou metriku používáme pro určení vícerozměrných odlehlých hodnot, tj. vzdálenosti objektu od centroidu rozdělení?",
       options: [
         "Euklidovskou vzdálenost.",
@@ -117,15 +117,15 @@ Object.assign(window.MMQ, {
     { q: "Průměr souboru je -5, σ = 3,2. Jaká je standardizovaná hodnota prvku, který se rovná aritmetickému průměru?",
       options: ["-1,6", "0", "+1,6", "-5"],
       correct: 1,
-      why: "z = (x − μ)/σ = (−5 − (−5))/3,2 = 0; standardizovaný průměr je vždy 0." },
+      why: "z = (x − μ)/σ = (−5 − (−5))/3,2 = 0. Standardizovaný průměr je vždy 0." },
     { q: "Min = -10, průměr = -5, max = 0, σ = 3,2. Jaká je standardizovaná hodnota prvku x = 0?",
       options: ["-1,6", "0,0", "3,20", "+1,6"],
       correct: 3,
       why: "z = (0 − (−5))/3,2 = 5/3,2 ≈ +1,6." },
     { q: "Data mají normální rozdělení s průměrem 100 a σ = 5. Ve kterém intervalu leží 99,7 % hodnot?",
-      options: ["⟨95; 105⟩", "⟨70; 130⟩", "⟨85; 115⟩", "⟨80; 120⟩"],
+      options: ["⟨95, 105⟩", "⟨70, 130⟩", "⟨85, 115⟩", "⟨80, 120⟩"],
       correct: 2,
-      why: "μ ± 3σ = 100 ± 3 · 5 = 100 ± 15, tedy ⟨85; 115⟩." },
+      why: "μ ± 3σ = 100 ± 3 · 5 = 100 ± 15, tedy ⟨85, 115⟩." },
     { q: "Jak se liší standardizace a normalizace příznaků?",
       options: [
         "Jsou zaměnitelné, liší se jen názvem a použitou stupnicí hodnot.",
@@ -134,7 +134,7 @@ Object.assign(window.MMQ, {
         "Normalizace se používá pouze pro kategoriální data, standardizace pro spojitá data."
       ],
       correct: 1,
-      why: "Normalizace upraví rozsah příznaku na 0–1, standardizace zajistí průměr 0 a směrodatnou odchylku 1 (99,7 % hodnot v ±3σ)." },
+      why: "Normalizace upraví rozsah příznaku na 0-1, standardizace zajistí průměr 0 a směrodatnou odchylku 1 (99,7 % hodnot v ±3σ)." },
     { q: "Pro odstranění odlehlých hodnot pomocí Z-skóre se nejčastěji používá pravidlo 3σ. Jaká je jeho přísnější varianta?",
       options: ["2σ", "4σ", "5σ", "1σ"],
       correct: 1,
@@ -177,10 +177,10 @@ Object.assign(window.MMQ, {
       ],
       correct: 2,
       why: "Pro srovnání vektorů středních hodnot dvou skupin (p > 1) používáme Hotellingův T² test." },
-    { q: "Společný výběrový rozptyl počítáme jako s² = [(n1 − 1)s1² + (n2 − 1)s2²]/(n1 + n2 − 1). První skupina má n1 = 3 a s1² = 4, druhá n2 = 2 a s2² = 6. Jaký je společný rozptyl?",
-      options: ["3,5", "5,0", "4,0", "10,0"],
+    { q: "Společný výběrový rozptyl počítáme jako s² = [(n1 − 1)s1² + (n2 − 1)s2²]/(n1 + n2 − 2). První skupina má n1 = 3 a s1² = 4, druhá n2 = 2 a s2² = 6. Jaký je společný rozptyl?",
+      options: ["4,67", "3,5", "4,0", "10,0"],
       correct: 0,
-      why: "s² = (2 · 4 + 1 · 6)/(3 + 2 − 1) = 14/4 = 3,5." },
+      why: "s² = (2 · 4 + 1 · 6)/(3 + 2 − 2) = 14/3 ≈ 4,67." },
     { q: "Jednorozměrná testová statistika je t = (x̄1 − x̄2)/√(s²(1/n1 + 1/n2)). Skupinové průměry jsou x̄1 = 10, x̄2 = 8, s² = 4, n1 = n2 = 4. Jaká je hodnota t?",
       options: ["2,00", "0,71", "4,00", "1,41"],
       correct: 3,
@@ -217,4 +217,4 @@ Object.assign(window.MMQ, {
       correct: 3,
       why: "Volba testu závisí na tom, zda jsou měření párová, nebo nepárová." },
   ],
-});
+})

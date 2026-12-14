@@ -1,4 +1,4 @@
-// Oral-exam coverage bank: all 11 exam circuits (okruh 1–11) with varied task types.
+// Oral-exam coverage bank: all 11 exam circuits (okruh 1-11) with varied task types.
 // type: teorie | vypocet | tabulka | scenar | interpretace | postup | chyba | porovnani
 window.MMQ_OKRUHY = {
   1: "Úvod a typy dat",
@@ -12,7 +12,7 @@ window.MMQ_OKRUHY = {
   9: "Faktorová analýza",
   10: "t-SNE",
   11: "UMAP",
-};
+}
 window.MMQ_TYPES = {
   teorie: "Teorie",
   vypocet: "Výpočet",
@@ -23,7 +23,7 @@ window.MMQ_TYPES = {
   chyba: "Najdi chybu",
   porovnani: "Porovnání",
   graf: "Graf",
-};
+}
 window.MMQ_EXAM = {
   /* ---------------- 1. Úvod a typy dat ---------------- */
   korelacka: [
@@ -87,17 +87,17 @@ window.MMQ_EXAM = {
         "Ordinální kategorie",
         "Binární příznak",
       ], correct: 1,
-      why: "Počet dětí je numerická diskrétní proměnná — nabývá jen celých hodnot, má přirozenou nulu (poměrová škála)." },
+      why: "Počet dětí je numerická diskrétní proměnná: nabývá jen celých hodnot, má přirozenou nulu (poměrová škála)." },
   ],
   transformon: [
-    { okruh: 1, type: "scenar", q: "Máme binární příznak pohlaví (M/F) a ordinální příznak únavy (1–5). Jak je nejlépe převést na čísla pro výpočet?",
+    { okruh: 1, type: "scenar", q: "Máme binární příznak pohlaví (M/F) a ordinální příznak únavy (1-5). Jak je nejlépe převést na čísla pro výpočet?",
       options: [
-        "Pohlaví na 0/1 a únavu na pořadová čísla 1–5",
+        "Pohlaví na 0/1 a únavu na pořadová čísla 1-5",
         "Pohlaví na −1/1 a únavu one-hot přes všechny kombinace",
         "Oba příznaky sloučit do jednoho průměrného indexu",
         "Pohlaví na M = 10, F = 1000 a únavu ignorovat",
       ], correct: 0,
-      why: "Binární příznak stačí mapovat na 0/1, ordinální kategorie se kódují celými čísly v pořadí (1–5)." },
+      why: "Binární příznak stačí mapovat na 0/1, ordinální kategorie se kódují celými čísly v pořadí (1-5)." },
     { okruh: 1, type: "teorie", q: "Co vyjadřuje nominální příznak?",
       options: [
         "Kategorie bez pořadí (např. barva očí, pohlaví)",
@@ -113,8 +113,8 @@ window.MMQ_EXAM = {
     { okruh: 2, type: "teorie", q: "Z vícerozměrné normality plyne normalita marginálních (jednorozměrných) rozdělení. Platí to i opačně?",
       options: [
         "Ano, platí to oběma směry bez jakýchkoli dalších podmínek.",
-        "Ne — normalita marginálů ještě nezaručuje vícerozměrnou normalitu.",
-        "Ne — marginální rozdělení normalitu vícerozměrných dat vůbec neovlivní.",
+        "Ne, normalita marginálů ještě nezaručuje vícerozměrnou normalitu.",
+        "Ne, marginální rozdělení normalitu vícerozměrných dat vůbec neovlivní.",
         "Platí to jen pro dvě proměnné, u více proměnných už ne.",
       ], correct: 1,
       why: "Z vícerozměrné normality plyne normalita marginálů, opačně to neplatí (mohou chybět společné závislosti)." },
@@ -125,15 +125,15 @@ window.MMQ_EXAM = {
         "χ² s p stupni volnosti",
         "t s n − 2 stupni volnosti",
       ], correct: 0,
-      why: "Statistika F má Fisherovo–Snedecorovo rozdělení F(p, n − p − 1); H0 zamítáme, když F překročí příslušný kvantil." },
+      why: "Statistika F má Fisherovo-Snedecorovo rozdělení F(p, n − p − 1). H0 zamítáme, když F překročí příslušný kvantil." },
     { okruh: 2, type: "chyba", q: "Chceme porovnat tři skupiny (L, R, Sync). Kolega místo ANOVA a Tukey HSD udělá tři samostatné t-testy každé dvojice na hladině 0,05. Jaký je hlavní problém?",
       options: [
         "Žádný, tři samostatné t-testy každé dvojice jsou vždy přesnější než ANOVA s Tukey HSD.",
-        "Vícenásobné testování zvyšuje riziko falešných pozitiv — správně je ANOVA a pak Tukey HSD.",
+        "Vícenásobné testování zvyšuje riziko falešných pozitiv, správně je ANOVA a pak Tukey HSD.",
         "t-test nelze použít na spojitá data, protože vyžaduje pouze kategoriální proměnné a binární skupiny.",
         "Tukey HSD se používá výhradně pro dvě skupiny, na tři a více skupin ho aplikovat nelze.",
       ], correct: 1,
-      why: "Vícenásobné porovnávání bez korekce nafukuje chybu I. druhu; ANOVA + Tukey HSD drží riziko pod kontrolou." },
+      why: "Vícenásobné porovnávání bez korekce nafukuje chybu I. druhu. ANOVA + Tukey HSD drží riziko pod kontrolou." },
     { okruh: 2, type: "interpretace", q: "Po průkazné ANOVA (p < 0,001) ukáže Tukey HSD u příznaku EDYS, že se liší všechny dvojice, ale u příznaku Area QRS jen dvojice s L. Co to znamená?",
       options: [
         "Area QRS nerozlišuje žádnou ze tří skupin ani v párovém srovnání.",
@@ -141,7 +141,7 @@ window.MMQ_EXAM = {
         "Tukey HSD je v rozporu s ANOVA, proto je celý výsledek testu statisticky neplatný.",
         "Area QRS je nejlepší příznak pro oddělení všech tří skupin od sebe.",
       ], correct: 1,
-      why: "ANOVA říká, že se skupiny liší; Tukey HSD ukáže které dvojice. EDYS separuje vše, Area QRS jen L proti zbytku." },
+      why: "ANOVA říká, že se skupiny liší. Tukey HSD ukáže, které dvojice. EDYS separuje vše, Area QRS jen L proti zbytku." },
     { okruh: 2, type: "scenar", q: "Ve třech skupinách vyšel Leveneho/Bartlettův test průkazný (rozptyly se významně liší). Která varianta ANOVA je vhodnější?",
       options: [
         "Klasická one-way ANOVA s předpokladem shodných rozptylů",
@@ -157,15 +157,15 @@ window.MMQ_EXAM = {
         "Shluková analýza objektů",
         "Faktorová analýza příznaků",
       ], correct: 0,
-      why: "Regrese modeluje vztah závislé proměnné y a nezávislých proměnných; PCA, FA i shlukování jsou interní metody bez závislé proměnné." },
+      why: "Regrese modeluje vztah závislé proměnné y a nezávislých proměnných. PCA, FA i shlukování jsou interní metody bez závislé proměnné." },
     { okruh: 4, type: "porovnani", q: "Čím se liší Pearsonův a Spearmanův korelační koeficient?",
       options: [
-        "Pearson měří lineární vztah a je citlivý na odlehlé hodnoty; Spearman je pořadový a odolnější.",
+        "Pearson měří lineární vztah a je citlivý na odlehlé hodnoty. Spearman je pořadový a odolnější.",
         "Spearman vyžaduje normalitu dat, kdežto Pearson na rozdělení ani odlehlých hodnotách vůbec nezávisí.",
         "Pearson pracuje výhradně s kategoriálními příznaky a pořadím, ne s čísly.",
         "Jsou totožné, oba měří jen lineární vztah a ignorují pořadí hodnot.",
       ], correct: 0,
-      why: "Pearson předpokládá normalitu a lineární vztah; Spearman je založený na pořadí hodnot, nevyžaduje normalitu a méně ho ovlivní odlehlé hodnoty." },
+      why: "Pearson předpokládá normalitu a lineární vztah. Spearman je založený na pořadí hodnot, nevyžaduje normalitu a méně ho ovlivní odlehlé hodnoty." },
   ],
   multivarion: [
     { okruh: 2, type: "vypocet", q: "Chí-kvadrát diagram používá kvadrát Mahalanobisovy vzdálenosti D_i² = (x_i − x̄)ᵀ S⁻¹ (x_i − x̄). Kolik stupňů volnosti má χ² rozdělení pro p = 3 příznaky?",
@@ -178,7 +178,7 @@ window.MMQ_EXAM = {
         "Rozdíl není statisticky průkazný, protože průměry jsou příliš blízko.",
         "Klinický práh se do statistického posouzení rozdílu vůbec nezahrnuje.",
       ], correct: 1,
-      why: "Statistická významnost závisí na velikosti vzorku; vždy ji porovnávej s věcně/klinicky významným rozdílem." },
+      why: "Statistická významnost závisí na velikosti vzorku. Vždy ji porovnávej s věcně/klinicky významným rozdílem." },
     { okruh: 2, type: "teorie", q: "Kdy je vhodné použít neparametrické testy místo parametrických?",
       options: [
         "Když data porušují předpoklady parametrických testů (normalitu) a nepomůže vhodná transformace.",
@@ -198,7 +198,7 @@ window.MMQ_EXAM = {
         "Obojí nulou, ta se do výpočtu hodí vždy nejlépe.",
         "Kategoriální příznak aritmetickým průměrem a spojitý nejčastější hodnotou.",
       ], correct: 0,
-      why: "U kategorií má smysl nejčastější hodnota (modus), u spojitých veličin medián/průměr; medián je odolnější odlehlým hodnotám." },
+      why: "U kategorií má smysl nejčastější hodnota (modus), u spojitých veličin medián/průměr. Medián je odolnější odlehlým hodnotám." },
     { okruh: 3, type: "scenar", q: "Jeden sloupec má chybějící hodnoty u 60 % pacientů, ostatní sloupce jsou téměř kompletní. Co je rozumné udělat?",
       options: [
         "Sloupec odstranit (nebo použít jen s velkou opatrností a vhodnou imputací).",
@@ -206,7 +206,7 @@ window.MMQ_EXAM = {
         "Doplnit všechny chybějící hodnoty průměrem sloupce a dál už tuto chybu neřešit.",
         "Chybějící hodnoty zakódovat jako číslo 9999 a ponechat ve výpočtu.",
       ], correct: 0,
-      why: "Při velkém podílu chybějících hodnot ve sloupci je informace nespolehlivá; smazání celých řádků by zbytečně ztratilo data v ostatních sloupcích." },
+      why: "Při velkém podílu chybějících hodnot ve sloupci je informace nespolehlivá. Smazání celých řádků by zbytečně ztratilo data v ostatních sloupcích." },
     { okruh: 3, type: "porovnani", q: "Jaký je rozdíl mezi odstraněním řádků s chybějícími hodnotami a jejich nahrazením (imputací)?",
       options: [
         "Odstranění ubírá pozorování, imputace řádky drží, ale přináší aproximaci a nejistotu.",
@@ -214,11 +214,11 @@ window.MMQ_EXAM = {
         "Odstranění řádků je vždy přesnější než imputace a nikdy neztrácí žádnou užitečnou informaci.",
         "Oba postupy jsou totožné, liší se jen názvem a pořadím kroků v softwaru.",
       ], correct: 0,
-      why: "Complete-case analýza (smazání řádků) ztrácí data; imputace řádky zachová, ale nahrazená hodnota není změřená realita." },
+      why: "Complete-case analýza (smazání řádků) ztrácí data. Imputace řádky zachová, ale nahrazená hodnota není změřená realita." },
   ],
 
   /* ---------------- 4. Vztahy ve vícerozměrném prostoru ---------------- */
-};
+}
 
 // Remaining entries are appended below in a second Object.assign to keep this file easy to extend.
 Object.assign(window.MMQ_EXAM, {
@@ -231,7 +231,7 @@ Object.assign(window.MMQ_EXAM, {
         "Jen pro binární a nominální data bez přirozeného pořadí.",
         "Vždy, protože vůbec nezávisí na rozdělení dat ani na odlehlých hodnotách.",
       ], correct: 0,
-      why: "Pearson měří sílu lineární závislosti, předpokládá normální rozdělení a je citlivý na odlehlé hodnoty; pro monotónní nelineární vztah nebo ordinální data je vhodnější Spearman." },
+      why: "Pearson měří sílu lineární závislosti, předpokládá normální rozdělení a je citlivý na odlehlé hodnoty. Pro monotónní nelineární vztah nebo ordinální data je vhodnější Spearman." },
     { okruh: 4, type: "interpretace", q: "Hodnota VIF (Variance Inflation Factor) pro jeden vstupní příznak je 12,4. Co to znamená?",
       options: [
         "Příznak je v pořádku, VIF 12,4 je hluboko pod hranicí problému.",
@@ -239,15 +239,15 @@ Object.assign(window.MMQ_EXAM, {
         "Vysoká multikolinearita (> 10): příznak silně závisí na ostatních a vyžaduje řešení.",
         "Příznak je s ostatními zcela nezávislý, a proto má tak vysoké VIF a je v pořádku.",
       ], correct: 2,
-      why: "VIF < 5 je v pořádku, 5–10 vyžaduje pozornost, > 10 značí vysokou multikolinearitu." },
+      why: "VIF < 5 je v pořádku, 5-10 vyžaduje pozornost, > 10 značí vysokou multikolinearitu." },
     { okruh: 4, type: "chyba", q: "Kolega najde korelaci r = 0,85 mezi počtem káv a výkonem v testu a prohlásí: „Káva tedy výkon způsobuje.“ Co je špatně?",
       options: [
         "Nic, vysoká korelace přece dokazuje kauzalitu mezi oběma veličinami.",
-        "Korelace popisuje souvislost, ne příčinnost — může jít o společný faktor či náhodu.",
+        "Korelace popisuje souvislost, ne příčinnost: může jít o společný faktor či náhodu.",
         "Chyba je jen v zaokrouhlení korelačního koeficientu r na dvě desetinná místa.",
         "Korelace se mezi spojitými veličinami vůbec nesmí počítat, jen mezi kategoriálními znaky.",
       ], correct: 1,
-      why: "Z korelace nelze usuzovat kauzalitu; ta vyžaduje experiment nebo další argumenty." },
+      why: "Z korelace nelze usuzovat kauzalitu. Ta vyžaduje experiment nebo další argumenty." },
     { okruh: 4, type: "vypocet", q: "VIF lze spočítat jako 1/(1 − R²), kde R² je koeficient determinace regrese daného příznaku na ostatních. Jaké VIF vyjde pro R² = 0,8?",
       options: ["0,8", "1,25", "4", "5"], correct: 3,
       why: "1/(1 − 0,8) = 1/0,2 = 5. VIF = 5 znamená hraniční hodnotu vyžadující pozornost." },
@@ -261,7 +261,7 @@ Object.assign(window.MMQ_EXAM, {
         "A a C mají silnou negativní korelaci s koeficientem r = −0,85.",
         "B a C jsou silně lineárně závislé s koeficientem r = 0,20.",
       ], correct: 0,
-      why: "Diagonála je vždy 1; nejsilnější mimodiagonální hodnota je r = 0,85 mezi A a B — kandidát na multikolinearitu." },
+      why: "Diagonála je vždy 1. Nejsilnější mimodiagonální hodnota je r = 0,85 mezi A a B, kandidát na multikolinearitu." },
     { okruh: 1, type: "teorie", q: "Co je hlavní výhoda vizualizace dat (bodové grafy, boxploty, histogramy, pair-plot) v prvotní analýze?",
       options: [
         "Nahradí všechny statistické testy a není potřeba nic dalšího počítat.",
@@ -273,42 +273,42 @@ Object.assign(window.MMQ_EXAM, {
   ],
   standardak: [
     ...window.MMQ_EXAM.standardak,
-    { okruh: 3, type: "vypocet", q: "Normalizace min–max: data mají min = 2 a max = 10. Jakou hodnotu získá prvek x = 8?",
+    { okruh: 3, type: "vypocet", q: "Normalizace min-max: data mají min = 2 a max = 10. Jakou hodnotu získá prvek x = 8?",
       options: ["0,50", "0,75", "0,80", "6,00"], correct: 1,
       why: "(8 − 2)/(10 − 2) = 6/8 = 0,75." },
     { okruh: 3, type: "chyba", q: "Kolega standardizuje data pomocí z-skóre a tvrdí, že odlehlé hodnoty tím zmizí. Co je na tvrzení špatně?",
       options: [
         "Nic, standardizace odlehlé hodnoty spolehlivě odstraní a data tím znormalizuje na normální rozdělení.",
         "Nic, z-skóre převede každé rozdělení dat na normální a odlehlé hodnoty zmizí.",
-        "Standardizace mění jen měřítko a polohu, odlehlé hodnoty zůstávají — |z| > 3 je jen odhalí.",
+        "Standardizace mění jen měřítko a polohu, odlehlé hodnoty zůstávají: |z| > 3 ho jen odhalí.",
         "Standardizace funguje jen pro kategoriální data a ordinální škály, ne pro spojité.",
       ], correct: 2,
-      why: "z = (x − μ)/σ je lineární změna měřítka; extrém zůstane extrémem, pravidlo 3σ slouží k jeho odhalení, ne odstranění." },
-    { okruh: 3, type: "porovnani", q: "Co dělá normalizace min–max na rozdíl od standardizace z-skóre?",
+      why: "z = (x − μ)/σ je lineární změna měřítka. Extrém zůstane extrémem, pravidlo 3σ slouží k jeho odhalení, ne odstranění." },
+    { okruh: 3, type: "porovnani", q: "Co dělá normalizace min-max na rozdíl od standardizace z-skóre?",
       options: [
         "Převádí hodnoty na interval ⟨0, 1⟩ pomocí minima a maxima.",
         "Převádí hodnoty na průměr 0 a směrodatnou odchylku rovnou 1.",
         "Odstraňuje chybějící hodnoty a nahrazuje je průměrem.",
         "Zachovává původní měřítko i fyzikální jednotky veličin.",
       ], correct: 0,
-      why: "Min–max normalizace mapuje na ⟨0,1⟩; z-skóre centruje na 0 a škáluje směrodatnou odchylkou. Normalizace je citlivá na odlehlé hodnoty (min/max)." },
+      why: "Min-max normalizace mapuje na ⟨0,1⟩. Z-skóre centruje na 0 a škáluje směrodatnou odchylkou. Normalizace je citlivá na odlehlé hodnoty (min/max)." },
   ],
   transformon: [
     ...window.MMQ_EXAM.transformon,
-    { okruh: 3, type: "tabulka", q: "Soubor: min = −10, max = 0, průměr μ = −5, σ = 3,2. Která trojice (z-skóre; normalizace 0–1) doplní otazníky?",
-      table: { head: ["Původní hodnota", "Standardizace z", "Normalizace 0–1"], rows: [
+    { okruh: 3, type: "tabulka", q: "Soubor: min = −10, max = 0, průměr μ = −5, σ = 3,2. Která trojice (z-skóre | normalizace 0-1) doplní otazníky?",
+      table: { head: ["Původní hodnota", "Standardizace z", "Normalizace 0-1"], rows: [
         ["−10", "?", "?"], ["−5", "?", "?"], ["0", "?", "?"],
       ] },
       options: [
-        "(−1,56; 0; 1,56) a (0; 0,5; 1)",
-        "(−1,56; 0; 1,56) a (0; 0,25; 1)",
-        "(−3,13; 0; 3,13) a (0; 0,5; 1)",
-        "(0; 0,5; 1) a (−1,56; 0; 1,56)",
+        "(−1,56 | 0 | 1,56) a (0 | 0,5 | 1)",
+        "(−1,56 | 0 | 1,56) a (0 | 0,25 | 1)",
+        "(−3,13 | 0 | 3,13) a (0 | 0,5 | 1)",
+        "(0 | 0,5 | 1) a (−1,56 | 0 | 1,56)",
       ], correct: 0,
-      why: "z = (x − μ)/σ: (−10 + 5)/3,2 ≈ −1,56; (−5 + 5)/3,2 = 0; (0 + 5)/3,2 ≈ 1,56. Normalizace (x − min)/(max − min): 0; 0,5; 1." },
+      why: "z = (x − μ)/σ: (−10 + 5)/3,2 ≈ −1,56 | (−5 + 5)/3,2 = 0 | (0 + 5)/3,2 ≈ 1,56. Normalizace (x − min)/(max − min): 0 | 0,5 | 1." },
     { okruh: 3, type: "scenar", q: "Model se trénuje na trénovací množině, ladí na validační a bude se testovat na testovací. Z které množiny se počítají standardizační koeficienty (průměr a σ)?",
       options: [
-        "Z trénovací množiny; na validační i testovací se jen použijí.",
+        "Z trénovací množiny. Na validační i testovací se jen použijí.",
         "Z celého souboru dat (trénovací + validační + testovací).",
         "Zvlášť z každé množiny podle jejích vlastních hodnot a parametrů.",
         "Z testovací množiny, protože reprezentuje budoucí data.",
@@ -326,7 +326,7 @@ Object.assign(window.MMQ_EXAM, {
         "Obě vzdálenosti jsou 5",
         "Euklidovská 12, manhattanská 7",
       ], correct: 0,
-      why: "Euklidovská √(3² + 4²) = 5; manhattanská |3| + |4| = 7." },
+      why: "Euklidovská √(3² + 4²) = 5. Manhattanská |3| + |4| = 7." },
     { okruh: 5, type: "interpretace", q: "Cophenetická korelace dendrogramu je 0,95. Co to znamená?",
       options: [
         "Dendrogram věrně zachycuje původní párové vzdálenosti.",
@@ -334,7 +334,7 @@ Object.assign(window.MMQ_EXAM, {
         "Bylo zvoleno příliš mnoho shluků, proto je korelace tak vysoká.",
         "Metrika byla nevhodná, cophenetická korelace musí být vždy blízko 0.",
       ], correct: 0,
-      why: "Cophenetická korelace měří shodu vzdáleností z dendrogramu s původními vzdálenostmi; blízko 1 = věrná reprezentace." },
+      why: "Cophenetická korelace měří shodu vzdáleností z dendrogramu s původními vzdálenostmi. Blízko 1 = věrná reprezentace." },
     { okruh: 5, type: "interpretace", q: "Silhouette koeficient vyšel 0,72. Jak ho interpretovat?",
       options: [
         "Slabá struktura, objekty nejsou ve shlucích.",
@@ -342,7 +342,7 @@ Object.assign(window.MMQ_EXAM, {
         "Shluky se překrývají, hodnota je záporná.",
         "Koeficient nic neříká o kvalitě shlukování.",
       ], correct: 1,
-      why: "Silhouette se pohybuje od −1 do 1; hodnoty blízko 1 znamenají kompaktní a dobře oddělené shluky, kolem 0 překryv." },
+      why: "Silhouette se pohybuje od −1 do 1. Hodnoty blízko 1 znamenají kompaktní a dobře oddělené shluky, kolem 0 překryv." },
     { okruh: 5, type: "interpretace", q: "ARI = 0,85 při porovnání shlukování s referenčním rozdělením znamená:",
       options: [
         "Shoda je jen náhodná, protože ARI 0,85 odpovídá náhodě.",
@@ -350,10 +350,10 @@ Object.assign(window.MMQ_EXAM, {
         "Shlukování zcela selhalo, ARI blízké 1 značí špatný výsledek.",
         "ARI lze použít jen pro hierarchické metody, ne pro k-means.",
       ], correct: 1,
-      why: "Adjusted Rand Index: 1 = dokonalá shoda, 0 = shoda jako náhoda; může nabývat i záporných hodnot." },
+      why: "Adjusted Rand Index: 1 = dokonalá shoda, 0 = shoda jako náhoda. Může nabývat i záporných hodnot." },
     { okruh: 5, type: "scenar", q: "Data mají tvar dvou propletených půlměsíců s malým množstvím šumu. Která metoda shlukování je nejvhodnější?",
       options: ["k-means", "Wardova metoda", "DBSCAN", "Průměrová vazba (average linkage)"], correct: 2,
-      why: "k-means a Ward předpokládají kompaktní (kulovité) shluky a půlměsíce rozdělí špatně; DBSCAN najde shluky podle hustoty libovolného tvaru a označí šum." },
+      why: "k-means a Ward předpokládají kompaktní (kulovité) shluky a půlměsíce rozdělí špatně. DBSCAN najde shluky podle hustoty libovolného tvaru a označí šum." },
   ],
   kmeansk: [
     ...(window.MMQ_EXAM.kmeansk || []),
@@ -367,15 +367,15 @@ Object.assign(window.MMQ_EXAM, {
         "Součet všech barevných složek všech pixelů v obrázku",
         "Vždy bílou barvu bez ohledu na přiřazené pixely",
       ], correct: 0,
-      why: "Každý pixel je bod v RGB prostoru; centroid shluku je průměr souřadnic přiřazených pixelů = reprezentativní barva palety." },
+      why: "Každý pixel je bod v RGB prostoru. Centroid shluku je průměr souřadnic přiřazených pixelů = reprezentativní barva palety." },
   ],
 
   /* ---------------- 6. PCA ---------------- */
   pcardo: [
-    { okruh: 6, type: "vypocet", q: "Korelační matice má vlastní čísla 4,0; 2,0; 1,0; 0,5; 0,5 (celkem 8). Kolik procent rozptylu vysvětlí první dvě komponenty?",
+    { okruh: 6, type: "vypocet", q: "Korelační matice má vlastní čísla 4,0 | 2,0 | 1,0 | 0,5 | 0,5 (celkem 8). Kolik procent rozptylu vysvětlí první dvě komponenty?",
       options: ["50 %", "60 %", "75 %", "87,5 %"], correct: 2,
-      why: "(4,0 + 2,0)/8 = 0,75 → 75 %; PC1 sama vysvětlí 50 %." },
-    { okruh: 6, type: "scenar", q: "Vlastní čísla korelační matice (5 příznaků): 2,4; 1,3; 0,8; 0,3; 0,2. Kolik komponent vybere Kaiserovo kritérium a kolik procent rozptylu vysvětlí dohromady?",
+      why: "(4,0 + 2,0)/8 = 0,75 → 75 %. PC1 sama vysvětlí 50 %." },
+    { okruh: 6, type: "scenar", q: "Vlastní čísla korelační matice (5 příznaků): 2,4 | 1,3 | 0,8 | 0,3 | 0,2. Kolik komponent vybere Kaiserovo kritérium a kolik procent rozptylu vysvětlí dohromady?",
       options: ["2 komponenty, 74 %", "3 komponenty, 80 %", "2 komponenty, 48 %", "1 komponentu, 48 %"], correct: 0,
       why: "Kaiser: λ > 1 → λ1 = 2,4 a λ2 = 1,3 (2 komponenty). Celkem (2,4 + 1,3)/5 = 74 % rozptylu." },
     { okruh: 6, type: "postup", q: "Jak se z transformačního vektoru v1 a centrovaného objektu x získá skóre první hlavní komponenty?",
@@ -386,12 +386,12 @@ Object.assign(window.MMQ_EXAM, {
         "Vynásobením vektoru x maticí vlastních čísel D",
       ], correct: 0,
       why: "Nové souřadnice (skóre) jsou projekce centrovaných dat na transformační vektory: z1 = v1ᵀ(x − x̄)." },
-    { okruh: 6, type: "interpretace", q: "Zátěže (korelace proměnných s PC1) jsou: x1 = 0,82; x2 = 0,15; x3 = −0,78; x4 = 0,05. Které proměnné nejvíce přispívají k PC1?",
+    { okruh: 6, type: "interpretace", q: "Zátěže (korelace proměnných s PC1) jsou: x1 = 0,82 | x2 = 0,15 | x3 = −0,78 | x4 = 0,05. Které proměnné nejvíce přispívají k PC1?",
       options: ["x2 a x4", "x1 a x3", "jen x1", "všechny stejně"], correct: 1,
       why: "Rozhoduje absolutní hodnota zátěže: |0,82| a |−0,78| jsou nejvyšší, obě proměnné k PC1 přispívají nejsilněji." },
     { okruh: 6, type: "chyba", q: "Student tvrdí: „Hlavní komponenty PC1 a PC2 jsou korelované, protože vznikly ze stejných dat.“ Co je správně?",
       options: [
-        "PC jsou navzájem nekorelované (ortogonální) — kovariance mezi nimi je 0.",
+        "PC jsou navzájem nekorelované (ortogonální): kovariance mezi nimi je 0.",
         "PC1 a PC2 mají vždy korelaci přesně rovnou 1, protože jsou z jedněch dat.",
         "Korelace mezi hlavními komponentami je vždy záporná, nikdy nulová.",
         "Závisí to na znaménku vlastních čísel a na pořadí komponent.",
@@ -416,20 +416,20 @@ Object.assign(window.MMQ_EXAM, {
       why: "Stopa matice (součet prvků na diagonále = součet rozptylů = 7) se rovná součtu vlastních čísel." },
     { okruh: 8, type: "porovnani", q: "Které tvrzení o vztahu ED (spektrální rozklad) a SVD je správné?",
       options: [
-        "ED rozkládá libovolnou čtvercovou matici, SVD funguje i pro obdélníkové matice.",
+        "ED zvládne symetrickou čtvercovou matici, SVD i obdélníkovou.",
         "SVD funguje jen pro symetrické matice, kdežto ED zvládne úplně všechny čtvercové i obdélníkové.",
         "ED i SVD vyžadují obdélníkovou matici, čtvercové případy neřeší.",
         "SVD je jen jiné označení pro ED, oba rozklady jsou totožné.",
       ], correct: 0,
-      why: "ED A = PDP⁻¹ je jen pro čtvercové matice (symetrické navíc ortonormálně); SVD A = UΣVᵀ zvládne libovolnou obdélníkovou matici n×p." },
+      why: "ED A = PDP⁻¹ potřebuje diagonalizovatelnou čtvercovou matici (symetrické navíc ortonormálně). SVD A = UΣVᵀ zvládne i obdélníkovou matici n×p." },
     { okruh: 8, type: "scenar", q: "Máme velkou řídkou matici X (např. 10 000 řádků). Co je bezpečnější volba pro PCA a proč?",
       options: [
-        "SVD přímo na X — vyhne se výpočtu kovarianční matice S (stabilita, rychlost).",
-        "ED kovarianční matice S — je vždy přesnější, numericky stabilnější i rychlejší než SVD.",
+        "SVD přímo na X: vyhne se výpočtu kovarianční matice S (stabilita, rychlost).",
+        "ED kovarianční matice S: je vždy přesnější, numericky stabilnější i rychlejší než SVD.",
         "Obojí je rovnocenné, záleží jen na preferenci autora skript.",
         "SVD nelze na řídká data použít, rozkládá jen husté malé matice.",
       ], correct: 0,
-      why: "Výpočet S = XᵀX/(n−1) ztrácí přesnost u velkých/řídkých/špatně podmíněných dat; SVD pracuje přímo s X a je numericky stabilnější a rychlejší." },
+      why: "Výpočet S = XᵀX/(n−1) ztrácí přesnost u velkých/řídkých/špatně podmíněných dat. SVD pracuje přímo s X a je numericky stabilnější a rychlejší." },
     { okruh: 8, type: "vypocet", q: "Pro centrovanou matici X platí X = UΣVᵀ a S = XᵀX/(n − 1). Jaké je první vlastní číslo λ1 kovarianční matice S, pokud největší singulární číslo σ1 = 4 a n = 11 objektů?",
       options: ["16,0", "1,6", "0,4", "4,0"], correct: 1,
       why: "λ1 = σ1²/(n − 1) = 16/10 = 1,6." },
@@ -448,13 +448,13 @@ Object.assign(window.MMQ_EXAM, {
         "Vynásobit je příslušným vlastním číslem, tím se norma srovná.",
         "Seřadit složky vektorů sestupně podle velikosti a znaménka.",
       ], correct: 1,
-      why: "Transformační vektory PCA musí být ortonormální (jednotková délka, kolmé); jinak projekce mění měřítko." },
+      why: "Transformační vektory PCA musí být ortonormální (jednotková délka, kolmé). Jinak projekce mění měřítko." },
     { okruh: 7, type: "vypocet", q: "RBF jádro κ(a, b) = exp(−γ‖a − b‖²). Pro γ = 0,5 a ‖a − b‖² = 2 je hodnota κ přibližně:",
       options: ["0,37", "0,14", "0,61", "1,00"], correct: 0,
       why: "exp(−0,5 · 2) = e⁻¹ ≈ 0,37. Čím dál jsou body, tím menší je jejich podobnost (blíží se 0)." },
     { okruh: 7, type: "vypocet", q: "Polynomiální jádro κ(a, b) = (aᵀb + c)^d. Pro a = (1, 2), b = (3, 1), c = 0 a d = 2 je hodnota κ(a, b):",
       options: ["25", "5", "10", "49"], correct: 0,
-      why: "aᵀb = 1·3 + 2·1 = 5; κ = (5 + 0)² = 25. Jádro počítá skalární součin v prostoru druhých mocnin bez explicitního mapování." },
+      why: "aᵀb = 1·3 + 2·1 = 5. Potom κ = (5 + 0)² = 25. Jádro počítá skalární součin v prostoru druhých mocnin bez explicitního mapování." },
     { okruh: 8, type: "tabulka", q: "Která jsou vlastní čísla matice A?",
       table: { rowHead: true, head: ["A", "sl. 1", "sl. 2"], rows: [["ř. 1", "2", "1"], ["ř. 2", "1", "2"]] },
       options: ["2 a 2", "1 a 3", "−1 a 3", "0 a 4"], correct: 1,
@@ -466,13 +466,13 @@ Object.assign(window.MMQ_EXAM, {
         "K nikdy není symetrická, protože jádrová funkce κ(a, b) není symetrická.",
         "ED je pro jádrové metody zakázané, používá se výhradně SVD.",
       ], correct: 0,
-      why: "Jádrová matice má tvar n×n a je symetrická (κ(a,b) = κ(b,a)); pro symetrické reálné matice dává ED ortonormální vlastní vektory." },
+      why: "Jádrová matice má tvar n×n a je symetrická (κ(a,b) = κ(b,a)). Pro symetrické reálné matice dává ED ortonormální vlastní vektory." },
   ],
   faktorak: [
     ...(window.MMQ_EXAM.faktorak || []),
     { okruh: 9, type: "vypocet", q: "Standardizovaný příznak má faktorové zátěže λ1 = 0,7 a λ2 = 0,5. Jaká je jeho komunalita?",
       options: ["0,74", "1,20", "0,26", "0,35"], correct: 0,
-      why: "Komunalita h² = λ1² + λ2² = 0,49 + 0,25 = 0,74; zbytek do 1 (0,26) je rozptyl specifického faktoru." },
+      why: "Komunalita h² = λ1² + λ2² = 0,49 + 0,25 = 0,74. Zbytek do 1 (0,26) je rozptyl specifického faktoru." },
     { okruh: 9, type: "interpretace", q: "Při dvoufaktorovém modelu je komunalita příznaku 0,74. Co to znamená?",
       options: [
         "Společné faktory vysvětlují 74 % rozptylu příznaku, zbytek 26 % je specifický faktor.",
@@ -480,7 +480,7 @@ Object.assign(window.MMQ_EXAM, {
         "Příznak je z 74 % odlehlý a měl by se z datového souboru odstranit.",
         "Model vysvětluje 74 % objektů, zbylých 26 % objektů zůstává nevysvětleno.",
       ], correct: 0,
-      why: "Komunalita je podíl rozptylu příznaku vysvětlený společnými faktory; jedinečnost ψ = 1 − h² = 0,26." },
+      why: "Komunalita je podíl rozptylu příznaku vysvětlený společnými faktory. Jedinečnost ψ = 1 − h² = 0,26." },
     { okruh: 9, type: "chyba", q: "Student tvrdí: „Rotace faktorů (např. varimax) změní komunalitu příznaků a sníží celkový vysvětlený rozptyl.“ Co je správně?",
       options: [
         "Rotace jen otáčí osy: komunalita i celkový rozptyl zůstávají, mění se zátěže.",
@@ -488,16 +488,16 @@ Object.assign(window.MMQ_EXAM, {
         "Rotace vždy sníží počet faktorů alespoň o jeden, proto se v praxi používá.",
         "Rotace zničí faktorový model, proto se v praxi nesmí vůbec používat.",
       ], correct: 0,
-      why: "Rotace otáčí osami faktorů; komunalita se nemění, cílem je srozumitelnější struktura zátěží (blíž 0 nebo ±1)." },
+      why: "Rotace otáčí osami faktorů. Komunalita se nemění, cílem je srozumitelnější struktura zátěží (blíž 0 nebo ±1)." },
     { okruh: 9, type: "tabulka", q: "Zátěžová matice po rotaci. Které příznaky sytí faktor F1?",
       table: { head: ["Příznak", "F1", "F2"], rows: [
         ["x1", "0,80", "0,10"], ["x2", "0,75", "0,15"], ["x3", "0,10", "0,85"], ["x4", "0,20", "0,80"],
       ] },
       options: ["x3 a x4", "x1 a x2", "x2 a x3", "všechny čtyři"], correct: 1,
-      why: "F1 má vysoké zátěže u x1 (0,80) a x2 (0,75); x3 a x4 sytí faktor F2." },
+      why: "F1 má vysoké zátěže u x1 (0,80) a x2 (0,75). Proměnné x3 a x4 sytí faktor F2." },
     { okruh: 9, type: "scenar", q: "Předpokládáme, že faktory (např. verbální a numerická inteligence) spolu mohou korelovat. Kterou rotaci zvolit?",
       options: ["Ortogonální rotaci (varimax)", "Šikmou (neortogonální, např. oblimin)", "Žádnou, faktory musí být vždy zcela nezávislé", "Rotaci nelze u faktorové analýzy vůbec použít"], correct: 1,
-      why: "Ortogonální rotace drží faktory nekorelované; pokud chceme povolit jejich vzájemnou korelaci, použijeme šikmou rotaci (oblimin, promax)." },
+      why: "Ortogonální rotace drží faktory nekorelované. Pokud chceme povolit jejich vzájemnou korelaci, použijeme šikmou rotaci (oblimin, promax)." },
   ],
 
   /* ---------------- 10. t-SNE ---------------- */
@@ -513,7 +513,7 @@ Object.assign(window.MMQ_EXAM, {
       why: "Studentovo t s 1 stupněm volnosti (Cauchy) má těžké chvosty: velké vzdálenosti v mapě nejsou tolik penalizovány, body se mohou od sebe odpudit (crowding problem)." },
     { okruh: 10, type: "vypocet", q: "Kriteriální funkce t-SNE je KL divergence C = Σ pij log(pij/qij). Co platí, když se nízkodimenzionální podobnosti qij přesně rovnají vysokodimenzionálním pij?",
       options: ["C = 0 (minimum)", "C = 1 (maximum)", "C = −1 (záporné)", "C → ∞ (roste)"], correct: 0,
-      why: "KL divergence je nulová, právě když p = q; t-SNE se proto snaží minimalizovat C k nule." },
+      why: "KL divergence je nulová, právě když p = q. T-SNE se proto snaží minimalizovat C k nule." },
     { okruh: 10, type: "scenar", q: "Perplexitu t-SNE nastavíš na hodnotu 2. Co lze očekávat?",
       options: [
         "Příliš lokální pohled: shluky se mohou rozdrobit na malé fragmenty.",
@@ -521,15 +521,15 @@ Object.assign(window.MMQ_EXAM, {
         "Přesně lineární zobrazení vstupních dat do dvou dimenzí.",
         "Žádný vliv na výsledek, perplexita mění jen rychlost výpočtu a počet iterací.",
       ], correct: 0,
-      why: "Perplexita ≈ efektivní počet sousedů; velmi malá hodnota (2) klade důraz na nejbližší okolí a vede k roztříštěným shlukům." },
+      why: "Perplexita ≈ efektivní počet sousedů. Velmi malá hodnota (2) klade důraz na nejbližší okolí a vede k roztříštěným shlukům." },
     { okruh: 10, type: "chyba", q: "Student tvrdí: „Vzdálenost mezi dvěma shluky v t-SNE mapě je úměrná jejich vzdálenosti v původních datech.“ Co je správně?",
       options: [
         "Ano, t-SNE zachovává globální vzdálenosti mezi shluky i jejich relativní velikosti.",
-        "Ne — t-SNE drží hlavně lokální sousedství; mezishlukové vzdálenosti a velikosti shluků neinterpretuj.",
+        "Ne, t-SNE drží hlavně lokální sousedství. Mezishlukové vzdálenosti a velikosti shluků neinterpretuj.",
         "Ne, t-SNE mapy jsou vždy jen jednodimenzionální, proto se vzdálenosti číst nedají.",
         "Vzdálenosti závisí jen na perplexitě, jinak jsou úměrné původním vstupním vzdálenostem ve vysoké dimenzi.",
       ], correct: 1,
-      why: "t-SNE optimalizuje lokální pravděpodobnosti sousedství; globální uspořádání a mezishlukové vzdálenosti jsou zkreslené." },
+      why: "t-SNE optimalizuje lokální pravděpodobnosti sousedství. Globální uspořádání a mezishlukové vzdálenosti jsou zkreslené." },
     { okruh: 10, type: "porovnani", q: "Které tvrzení srovnává t-SNE a PCA správně?",
       options: [
         "PCA je lineární a deterministická, t-SNE nelineární, lokální a má náhodnou inicializaci.",
@@ -537,15 +537,15 @@ Object.assign(window.MMQ_EXAM, {
         "PCA zachovává lokální sousedství výrazně lépe než nelineární t-SNE, proto se vždy používá v praxi.",
         "Obě metody mají stejný výstup pro každý běh i při různé náhodné inicializaci a perplexitě.",
       ], correct: 0,
-      why: "PCA hledá lineární projekce maximalizující rozptyl; t-SNE je nelineární pravděpodobnostní metoda zaměřená na lokální sousedství, výsledek se může mezi běhy lišit." },
+      why: "PCA hledá lineární projekce maximalizující rozptyl. T-SNE je nelineární pravděpodobnostní metoda zaměřená na lokální sousedství, výsledek se může mezi běhy lišit." },
   ],
 
   /* ---------------- 11. UMAP ---------------- */
   umapetak: [
     ...(window.MMQ_EXAM.umapetak || []),
     { okruh: 11, type: "scenar", q: "Chceš, aby UMAP zdůraznilo jemné lokální vztahy (menší sousedství). Jaké n_neighbors zvolíš?",
-      options: ["Malé (např. 5–10)", "Velké (např. 100–200)", "Na n_neighbors nezáleží", "Hodnotu 0"], correct: 0,
-      why: "Menší n_neighbors = užší lokální pohled, více detailů a méně globální soudržnosti; větší hodnota zdůrazní globální strukturu." },
+      options: ["Malé (např. 5-10)", "Velké (např. 100-200)", "Na n_neighbors nezáleží", "Hodnotu 0"], correct: 0,
+      why: "Menší n_neighbors = užší lokální pohled, více detailů a méně globální soudržnosti. Větší hodnota zdůrazní globální strukturu." },
     { okruh: 11, type: "scenar", q: "Parametr min_dist v UMAP nastavíš na 0,9 (velká hodnota). Jaký vliv to má na body v nízkodimenzionálním prostoru?",
       options: [
         "Body budou těsně u sebe v kompaktních a hustých shlucích bez okolního prostoru.",
@@ -553,7 +553,7 @@ Object.assign(window.MMQ_EXAM, {
         "UMAP přestane být nelineární a změní se v lineární projekci.",
         "Změna se nijak neprojeví, min_dist ovlivňuje jen rychlost běhu.",
       ], correct: 1,
-      why: "min_dist určuje minimální vzdálenost bodů v nízkodimenzionálním prostoru; malá hodnota (0–0,1) = těsné shluky, velká = volnější rozložení." },
+      why: "min_dist určuje minimální vzdálenost bodů v nízkodimenzionálním prostoru. Malá hodnota (0-0,1) = těsné shluky, velká = volnější rozložení." },
     { okruh: 11, type: "porovnani", q: "Která vlastnost platí pro UMAP ve srovnání s t-SNE?",
       options: [
         "UMAP je obvykle rychlejší, škálovatelnější a lépe zachovává globální strukturu.",
@@ -561,7 +561,7 @@ Object.assign(window.MMQ_EXAM, {
         "UMAP je lineární metoda, která nepočítá sousedské grafy.",
         "UMAP na rozdíl od t-SNE neumí promítnout nové body, musí se vždy přetrénovat od začátku.",
       ], correct: 0,
-      why: "UMAP aproximuje fuzzy topologickou reprezentaci a optimalizuje křížovou entropii; bývá rychlejší, škálovatelnější a zachovává více globální struktury." },
+      why: "UMAP aproximuje fuzzy topologickou reprezentaci a optimalizuje křížovou entropii. Bývá rychlejší, škálovatelnější a zachovává více globální struktury." },
     { okruh: 11, type: "teorie", q: "Na jakém základním předpokladu je UMAP postaveno?",
       options: [
         "Data leží na nízkodimenzionálním manifoldu a sousedské vztahy aproximují fuzzy množiny.",
@@ -585,16 +585,16 @@ Object.assign(window.MMQ_EXAM, {
         "Čím blíž jsou dva shluky v mapě, tím větší je počet objektů v každém z nich.",
         "UMAP výstup je vždy lineární projekcí vstupních dat do dvou navzájem kolmých os.",
       ], correct: 1,
-      why: "UMAP je nelineární vizualizační technika; směr os není interpretovatelný a vzdálenosti jsou jen orientační." },
+      why: "UMAP je nelineární vizualizační technika. Směr os není interpretovatelný a vzdálenosti jsou jen orientační." },
   ],
-});
+})
 
 /* Kernel PCA questions live with pcardo (PCA teacher) */
 Object.assign(window.MMQ_EXAM, {
   pcardo: [
     ...window.MMQ_EXAM.pcardo,
     { okruh: 7, type: "scenar", q: "Data tvoří dvě soustředné kružnice (nelineárně oddělitelné). Lineární PCA je neumí rozlišit. Která metoda to zvládne?",
-      options: ["Kernel PCA s RBF jádrem", "Obyčejná PCA bez úprav a jádra", "Korelační analýza příznaků", "Normalizace hodnot min–max"], correct: 0,
+      options: ["Kernel PCA s RBF jádrem", "Obyčejná PCA bez úprav a jádra", "Korelační analýza příznaků", "Normalizace hodnot min-max"], correct: 0,
       why: "Kernel PCA pomocí jádra mapuje data do prostoru vyšší dimenze, kde se nelineární struktura (kružnice) stane lineárně separovatelnou." },
     { okruh: 7, type: "teorie", q: "Co je podstatou tzv. kernel tricku?",
       options: [
@@ -611,7 +611,7 @@ Object.assign(window.MMQ_EXAM, {
         "Nový bod se přiřadí k nejbližšímu trénovacímu bodu a tím je projekce hotová.",
         "Nový bod se do již natrénované Kernel PCA přidat nedá, musí se přetrénovat.",
       ], correct: 0,
-      why: "V jádrovém prostoru nemáme souřadnice φ(x) přímo; projekce nového bodu se počítá z vektoru jádrových hodnot κ(x, x_i) vůči trénovacím datům." },
+      why: "V jádrovém prostoru nemáme souřadnice φ(x) přímo. Projekce nového bodu se počítá z vektoru jádrových hodnot κ(x, x_i) vůči trénovacím datům." },
     { okruh: 7, type: "teorie", q: "Které tvrzení o Kernel PCA je správné?",
       options: [
         "Hledá hlavní komponenty v prostoru daném jádrem, ne v původním prostoru příznaků.",
@@ -619,7 +619,7 @@ Object.assign(window.MMQ_EXAM, {
         "Nepotřebuje žádný parametr jádra, proto dává vždy stejné a přesné výsledky.",
         "Slouží výhradně ke shlukování objektů, ne k redukci dimenze.",
       ], correct: 0,
-      why: "Kernel PCA provádí PCA v novém prostoru daném jádrem κ; volba jádra a jeho parametrů (např. γ u RBF) mění výsledek." },
+      why: "Kernel PCA provádí PCA v novém prostoru daném jádrem κ. Volba jádra a jeho parametrů (např. γ u RBF) mění výsledek." },
     { okruh: 7, type: "postup", q: "Co je potřeba udělat s jádrovou maticí K, aby odpovídala centrovaným datům (stejně jako se centrují data u lineární PCA)?",
       options: [
         "Vycentrovat ji (dvojité centrování K_c = K − 1ₙK − K1ₙ + 1ₙK1ₙ).",
@@ -627,6 +627,6 @@ Object.assign(window.MMQ_EXAM, {
         "Nahradit ji jednotkovou maticí I a pak ji znovu rozložit.",
         "Nic, centrování v jádrovém prostoru neexistuje a dělat ho nelze.",
       ], correct: 0,
-      why: "V jádrovém prostoru nelze přímo odečíst průměr; centrování se provede úpravou jádrové matice (dvojité centrování) ještě před vlastním rozkladem." },
+      why: "V jádrovém prostoru nelze přímo odečíst průměr. Centrování se provede úpravou jádrové matice (dvojité centrování) ještě před vlastním rozkladem." },
   ],
-});
+})

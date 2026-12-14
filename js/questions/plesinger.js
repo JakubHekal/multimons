@@ -1,16 +1,16 @@
-// Otázky — tým Ing. Plešingera (teorie předzpracování a shlukování). UTF-8, čeština.
-window.MMQ = window.MMQ || {};
+// Otázky: tým Ing. Plešingera (teorie předzpracování a shlukování). UTF-8, čeština.
+window.MMQ = window.MMQ || {}
 Object.assign(window.MMQ, {
   transformon: [
     { q: "Čím se liší standardizace dat od normalizace dat?",
       options: [
-        "Standardizace odčítá průměr a dělí směrodatnou odchylkou, normalizace mění rozsah na 0–1.",
-        "Standardizace mění rozsah dat na 0–1, normalizace odčítá průměr a dělí směrodatnou odchylkou.",
+        "Standardizace odčítá průměr a dělí směrodatnou odchylkou, normalizace mění rozsah na 0-1.",
+        "Standardizace mění rozsah dat na 0-1, normalizace odčítá průměr a dělí směrodatnou odchylkou.",
         "Standardizace i normalizace jsou tentýž postup a liší se pouze použitou knihovnou nebo pořadím kroků.",
         "Normalizace odstraňuje odlehlé hodnoty a standardizace je naopak zvýrazní a zvětší jejich vliv."
       ],
       correct: 0,
-      why: "Standardizace odčítá průměr a dělí směrodatnou odchylkou, normalizace lineárně roztáhne data do intervalu 0–1." },
+      why: "Standardizace odčítá průměr a dělí směrodatnou odchylkou, normalizace lineárně roztáhne data do intervalu 0-1." },
     { q: "Který vzorec odpovídá standardizaci hodnoty xi?",
       options: [
         "xi,norm = (xi − min(x)) / (max(x) − min(x))",
@@ -23,7 +23,7 @@ Object.assign(window.MMQ, {
     { q: "Čím se liší one-hot-encoding od prostého převodu kategorického příznaku na jediné číslo?",
       options: [
         "One-hot-encoding nahradí každou kategorii průměrem sousedních číselných sloupců v celé tabulce.",
-        "One-hot-encoding všechna číselná i kategorická data automaticky standardizuje na rozsah 0–1.",
+        "One-hot-encoding všechna číselná i kategorická data automaticky standardizuje na rozsah 0-1.",
         "One-hot-encoding vytvoří pro každou kategorii vlastní binární sloupec bez zcestné číselné řady.",
         "One-hot-encoding odstraní všechny řádky, v nichž daná kategorie chybí, a sloupec nahradí nulami."
       ],
@@ -31,7 +31,7 @@ Object.assign(window.MMQ, {
       why: "Prosté číslování kategorií zavádí zcestnou číselnou řadu, kterou one-hot-encoding vytvořením binárních sloupců vylučuje." },
     { q: "Co je výhodou LabelEncoderu oproti ručnímu převodu kategorií na čísla?",
       options: [
-        "Automaticky standardizuje převedené hodnoty na rozsah 0–1.",
+        "Automaticky standardizuje převedené hodnoty na rozsah 0-1.",
         "Zruší potřebu ošetřovat chybějící hodnoty v datech.",
         "Vytvoří pro každou kategorii samostatný binární sloupec.",
         "Umožní zpětnou transformaci číselných kódů na kategorie."
@@ -74,7 +74,7 @@ Object.assign(window.MMQ, {
       ],
       correct: 3,
       why: "V nevhodném rozsahu vstupu lineární regrese nekonvergovala a její F1 kleslo přibližně na 0,245." },
-    { q: "Soubor dat má minimum −10, maximum 0, aritmetický průměr −5 a směrodatnou odchylku 3,2. Jakých hodnot nabude prvek x = −5 po standardizaci a po normalizaci do rozsahu 0–1?",
+    { q: "Soubor dat má minimum −10, maximum 0, aritmetický průměr −5 a směrodatnou odchylku 3,2. Jakých hodnot nabude prvek x = −5 po standardizaci a po normalizaci do rozsahu 0-1?",
       options: [
         "Po standardizaci 0, po normalizaci 0,5.",
         "Po standardizaci 0,5, po normalizaci 0.",
@@ -83,7 +83,7 @@ Object.assign(window.MMQ, {
       ],
       correct: 0,
       why: "Standardizace dává (−5−(−5))/3,2 = 0 a normalizace (−5−(−10))/(0−(−10)) = 0,5." },
-    { q: "Co říká pravidlo tří sigma (68–95–99,7) u normálně rozložených dat?",
+    { q: "Co říká pravidlo tří sigma (68-95-99,7) u normálně rozložených dat?",
       options: [
         "99,7 % hodnot leží v intervalu ±1σ kolem průměru, zbytek jsou odlehlé hodnoty.",
         "Přibližně 68 % v ±1σ, 95 % v ±2σ a 99,7 % v ±3σ kolem průměru.",
@@ -118,7 +118,7 @@ Object.assign(window.MMQ, {
         "Odstraněním řádků se vždy zvyšuje míra multikolinearity mezi příznaky.",
         "Chybějící záznamy nelze v knihovně pandas odstranit ani filtrovat.",
         "Odstranění řádků vždy způsobí přecenění modelu na trénovacích datech.",
-        "Ne vždy si lze dovolit ztratit data; u 50 příznaků by zbylo jen málo."
+        "Ne vždy si lze dovolit ztratit data. U 50 příznaků by zbylo jen málo."
       ],
       correct: 3,
       why: "Například v úloze predikce sepse s cca 50 příznaky by po odstranění neúplných záznamů zbývalo jen málo dat." },
@@ -131,15 +131,15 @@ Object.assign(window.MMQ, {
       ],
       correct: 1,
       why: "Odstranění přichází o data, zatímco nahrazení počet záznamů zachovává." },
-    { q: "Jak rutinně zachází StandardScaler s hodnotami NaN?",
+    { q: "Jak StandardScaler zachází při výpočtu parametrů a transformaci s hodnotami NaN?",
       options: [
-        "Řádek s hodnotou NaN se vždy odstraní.",
-        "Sloupec s hodnotou NaN se vždy odstraní.",
-        "Hodnota NaN se nahradí maximem sloupce.",
-        "Hodnota NaN se rutinně nahradí nulou."
+        "Při fit je ignoruje, při transformaci zachová.",
+        "Při výpočtu parametrů i při transformaci je nahradí nulou.",
+        "Řádek s hodnotou NaN vždy odstraní.",
+        "Sloupec s hodnotou NaN vždy odstraní."
       ],
-      correct: 3,
-      why: "StandardScaler umí pracovat s NaN a ty se rutinně nahrazují nulou." },
+      correct: 0,
+      why: "StandardScaler při výpočtu průměru a rozptylu hodnoty NaN ignoruje a při transformaci je ponechá beze změny. Nahradit je musí samostatná imputace." },
     { q: "Která z uvedených vlastností NENÍ výhodou StandardScaleru?",
       options: [
         "Ošetří všechny sloupce při jednom volání.",
@@ -179,7 +179,7 @@ Object.assign(window.MMQ, {
     { q: "Co může znamenat, když euklidovská vzdálenost dvou různých vzorků je 0?",
       options: [
         "Jeden ze vzorků je odlehlá hodnota, a měl by být z datasetu odstraněn.",
-        "Data nebyla před výpočtem vzdálenosti standardizována na rozsah 0–1.",
+        "Data nebyla před výpočtem vzdálenosti standardizována na rozsah 0-1.",
         "Shlukování selhalo, a proto je nutné zvýšit počet klastrů na vyšší K.",
         "Oba vzorky mají ve všech rozměrech shodné hodnoty, jsou duplicitní."
       ],
@@ -271,13 +271,13 @@ Object.assign(window.MMQ, {
       why: "Průměrné skóre silhouette posuzuje vzdálenosti uvnitř klastru a vzdálenosti k nejbližšímu dalšímu klastru." },
     { q: "Co platí pro Adjusted Rand Index (ARI)?",
       options: [
-        "Ideální skóre je 1, náhodné rozdělení má hodnotu ≤ 0 a na označení skupin nezáleží.",
+        "Ideální skóre je 1, náhodné rozdělení má průměrně hodnotu 0 a na označení skupin nezáleží.",
         "Hodnota 0 znamená ideální shodu rozdělení a hodnota 1 naopak úplný nesoulad tříd.",
         "Hodnoty ARI vždy leží v rozsahu 0 až 100 podobně jako procenta úspěšnosti modelu.",
         "ARI lze počítat pouze bez znalosti skutečných tříd, jinak není vůbec definován."
       ],
       correct: 0,
-      why: "ARI se používá při znalosti skutečných tříd, ideální skóre je 1 a náhodné rozdělení dává hodnoty maximálně 0." }
+      why: "ARI se používá při znalosti skutečných tříd, ideální skóre je 1 a náhodné rozdělení dává průměrně hodnotu 0. Záporné hodnoty znamenají horší shodu než náhoda." }
     // celkem přesně 10 položek
   ],
-});
+})
