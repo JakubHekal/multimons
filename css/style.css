@@ -75,24 +75,27 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   border-bottom: 4px solid var(--ink);
 }
 
-#topbar { padding: 4px 8px; gap: 6px; }
-#badge-row { display: flex; gap: 4px; min-height: 24px; align-items: center; }
-.badge-label { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; margin-right: 2px; }
-.badge-label b { color: #fff; background: var(--coral-dark); border: 2px solid var(--ink); padding: 0 5px; font-size: 13px; }
+#topbar { padding: 4px 6px; gap: 4px; }
+#badge-row { display: flex; gap: 3px; min-height: 22px; align-items: center; }
+.badge-label { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; margin-right: 1px; }
+.badge-label b { color: #fff; background: var(--coral-dark); border: 2px solid var(--ink); padding: 0 4px; font-size: 12px; }
 .badge-slot {
-  width: 24px; height: 24px; flex: 0 0 auto;
+  width: 21px; height: 21px; flex: 0 0 auto;
   display: flex; align-items: center; justify-content: center;
-  border: 3px solid var(--ink);
+  border: 2px solid var(--ink);
   background: #cbbda4;
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 .badge-slot img { width: 16px; height: 16px; display: block; image-rendering: pixelated; opacity: .3; filter: grayscale(1); }
 .badge-slot.earned { background: var(--accent, var(--gold)); }
 .badge-slot.earned img { opacity: 1; filter: none; }
 
-.topbar-actions { display: flex; gap: 5px; }
+.topbar-actions { display: flex; gap: 4px; }
+.font-btn span { font-size: 15px; font-weight: 700; line-height: 1; color: var(--ink); pointer-events: none; }
+.font-btn.active { background: var(--gold); }
+body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .icon-btn {
-  width: 40px; height: 40px;
+  width: 36px; height: 36px;
   display: flex; align-items: center; justify-content: center;
   padding: 0;
   border: 3px solid var(--ink);
@@ -270,12 +273,12 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   margin-top: 5px; font-size: 14px; line-height: 1.3;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.perk-box {
+.tip-box {
   display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; padding: 5px 7px;
-  background: var(--cream); border: 2px solid var(--ink); font-size: 14px; line-height: 1.3;
+  background: #fff3cf; border: 2px solid var(--ink); font-size: 14px; line-height: 1.3;
 }
-.perk-box img { width: 32px; height: 32px; flex: 0 0 auto; image-rendering: pixelated; }
-.perk-box.done { background: #dff0d0; }
+.tip-box img { width: 32px; height: 32px; flex: 0 0 auto; image-rendering: pixelated; }
+.tip-hint { display: flex; align-items: center; margin-top: 6px; font-size: 13px; color: var(--ink-soft); line-height: 1.25; }
 .perk-done { display: flex; align-items: center; margin-top: 7px; font-size: 14px; font-weight: 700; color: var(--teal-dark); }
 .panel-gym { display: flex; gap: 10px; align-items: flex-start; }
 .gym-portrait {
@@ -879,3 +882,11 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   .gym-name { font-size: 17px; }
   .logo { letter-spacing: 1px; }
 }
+
+/* ---------- readable font mode (topbar "Aa" toggle) ---------- */
+body.readable { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; }
+body.readable .btn, body.readable .answer-btn, body.readable .map-node, body.readable button { font-family: inherit; letter-spacing: 0; }
+body.readable .logo { letter-spacing: 0; line-height: 1.05; }
+body.readable .screen-title { letter-spacing: 0; }
+body.readable .question-text { line-height: 1.35; }
+body.readable .move-key { font-size: 12px; }

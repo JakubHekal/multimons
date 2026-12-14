@@ -7,7 +7,8 @@ Učení Vícerozměrné analýzy dat (MPC-VMM) formou Pokémon-style bitev. Stud
 - 100 % statické (žádný build, žádný backend), PC + mobil; každá obrazovka se vejde do jednoho viewportu bez scrollování (na nízkých mobilech se mapa dá posunout tažením, stránka se nescrolluje)
 - celé UI je pixel-art (font Pixelify Sans, kreslené ikony, vlastní mapa Brna) — žádné emoji
 - startér Datmínek se vyvíjí po vítězstvích (4 stádia)
-- **mapa Brna**: 4 gymy (trenéři) + 9 zastávek s odměnou. Prozkoumání zastávky dá trvalou výhodu do bitev: Orloj +3 s k časovači, Lužánky +10 max HP, Radnice „Drakova nápověda“ (1× za boj vyřadí 2 špatné možnosti), Jošt (první správná = kritická), Divadlo (kritická už po 2 správných), Zelný trh (+8 k léčení po KO), Nádraží (+2 k bonusu za rychlost), Anthropos (+3 základní poškození), Přehrada (první chyba v boji za poloviční poškození)
+- **mapa Brna**: 4 gymy (trenéři) + 9 zastávek se studijní radou (Orloj, FEKT, Špilberk, Petrov, Radnice, Jošt, Divadlo, Zelný trh, Lužánky, Nádraží, Anthropos, Přehrada, Tugendhat). Prozkoumání zastávky nic nebuffuje — odemkne jen krátkou radu / připomínku k ústní zkoušce (zobrazí se v panelu zastávky)
+- **čitelný font**: tlačítko „Aa“ v horní liště přepíná pixelový font na běžný bezpatkový (stav se ukládá)
 - boss (Petrov) se otevře až po 3 odznacích
 - **pokrytí ústní zkoušky**: 227 otázek pokrývá všech 11 okruhů (typy dat → předzpracování → vztahy a testy → shlukování → PCA/Kernel PCA → maticové rozklady → faktorová analýza → t-SNE → UMAP) a 9 typů zadání: Teorie, Výpočet, Tabulka, Scénář, Interpretace, Postup, Najdi chybu, Porovnání a Graf. Typ úlohy i okruh jsou vidět u každé otázky v bitvě; `?debug=1` ověřuje, že každý okruh má ≥ 6 a každý typ ≥ 5 otázek
 - otázky mohou mít přiložený graf (`img: "assets/plots/..."`) — 13 vizuálních otázek, jedna na každého tvora; `js/questions/exam.js` obsahuje okruhovou banku s explicitními značkami `okruh` a `type`
@@ -66,9 +67,9 @@ Po změně spusťte hru s `?debug=1` — ověří schéma, počty, cestu k obrá
 ## Struktura
 
 ```
-index.html            obrazovky: titulka → intro → mapa → bitva → konec / trénink / multidex
-js/data.js            bytosti, trenéři, evoluce, pravidla bitev, místa na mapě Brna (+ výhody)
-js/app.js             engine, ukládání postupu, trénink slabých míst, posuv mapy, debug
+index.html            obrazovky: titulka → intro → mapa → bitva → konec / multidex
+js/data.js            bytosti, trenéři, evoluce, pravidla bitev, místa na mapě Brna (+ studijní rady)
+js/app.js             engine, ukládání postupu, opakování slabých míst v boji, posuv mapy, debug
 js/questions/*.js     banka otázek (per vyučující) + plots.js (otázky s grafy) + exam.js (okruhy 1–11, typy úloh)
 tools/*.py            generátory assetů:
   pixelate.py         trenéři — výřez hlavy z fotky (GrabCut) + dokreslené pixel-art tělo

@@ -92,21 +92,22 @@ const EVO = [
 
 // Overworld map of Brno: gym nodes carry a trainer id, the rest are landmarks with a quip.
 // x/y are percentages of the map image (see tools/make_map.py); lab = label above/below icon.
-// Landmarks (no trainer) are one-time perk stops: exploring them grants a small battle bonus.
+// Landmarks (no trainer) are discovery stops: exploring one reveals a short study tip for the oral exam.
+// They give NO gameplay bonuses — only notes to remember.
 const MAP_PLACES = [
-  { id: "prehrada", label: "Přehrada", x: 12.2, y: 9,   lab: "bottom", quip: "Brněnská přehrada — letní koupání, lodě a výlet na hrad Veveří.", perk: "Osvěžení", perkText: "První chyba v každém souboji ubere jen polovinu HP." },
+  { id: "prehrada", label: "Přehrada", x: 12.2, y: 9,   lab: "bottom", quip: "Brněnská přehrada — letní koupání, lodě a výlet na hrad Veveří.", tip: "Než začneš cokoli počítat, podívej se na data: histogram, boxplot a chybějící hodnoty odhalí problémy rychleji než tabulka." },
   { id: "fekt", label: "FEKT", x: 29, y: 25, lab: "top", trainer: "aleksandrenko", quip: "FEKT VUT na Technické — laboratoře, kde se z dat těží znalosti." },
-  { id: "luzanky", label: "Lužánky", x: 60, y: 25, lab: "bottom", quip: "Lužánky — nejstarší veřejný park v Brně. Stromy, lavičky a klid na učení.", perk: "Odpočinek v parku", perkText: "+10 k maximálnímu HP v každém souboji." },
+  { id: "luzanky", label: "Lužánky", x: 60, y: 25, lab: "bottom", quip: "Lužánky — nejstarší veřejný park v Brně. Stromy, lavičky a klid na učení.", tip: "Standardizační koeficienty (průměr, σ) počítej vždy jen z trénovací množiny. Na validační a testovací data je pouze použij." },
   { id: "tugendhat", label: "Tugendhat", x: 81.1, y: 34, lab: "bottom", trainer: "smisek", quip: "Vila Tugendhat — funkcionalistická perla a památka UNESCO." },
-  { id: "joszt", label: "Jošt", x: 42, y: 36, lab: "top", quip: "Socha Jošta Moravského na Moravském náměstí. Prý se na ni nedá dívat moc dlouho.", perk: "Jistý start", perkText: "První správná odpověď v souboji je vždy kritická (+6 poškození)." },
-  { id: "radnice", label: "Radnice", x: 53.9, y: 41, lab: "top", quip: "Stará radnice — visí tu vycpaný krokodýl. Brňáci mu říkají drak.", perk: "Drakova nápověda", perkText: "Jednou za souboj můžeš tlačítkem Nápověda vyřadit dvě špatné možnosti." },
-  { id: "divadlo", label: "Divadlo", x: 65.6, y: 42, lab: "bottom", quip: "Mahenovo divadlo — jedno z prvních elektricky osvětlených divadel v Evropě.", perk: "Drama", perkText: "Kritický zásah přichází už po 2 správných odpovědích za sebou (místo 3)." },
-  { id: "orloj", label: "Orloj", x: 45.6, y: 51, lab: "bottom", quip: "Brněnský orloj na Náměstí Svobody — černý kamenný stroj, který čas ukazuje po svém.", perk: "Čas navíc", perkText: "+3 sekundy k časovači každé otázky." },
-  { id: "zelny_trh", label: "Zelný trh", x: 57, y: 57, lab: "bottom", quip: "Zelný trh — trh s ovocem, zeleninou a květinami pod Petrovem.", perk: "Čerstvá úroda", perkText: "Po poražení tvora se vyléčíš o 28 HP (místo 20)." },
+  { id: "joszt", label: "Jošt", x: 42, y: 36, lab: "top", quip: "Socha Jošta Moravského na Moravském náměstí. Prý se na ni nedá dívat moc dlouho.", tip: "Zkouška je ústní. Ke každé metodě uměj jednou větou říct, co řeší, jaké má předpoklady a kdy ji použiješ." },
+  { id: "radnice", label: "Radnice", x: 53.9, y: 41, lab: "top", quip: "Stará radnice — visí tu vycpaný krokodýl. Brňáci mu říkají drak.", tip: "VIF pod 5 je v pořádku, 5–10 vyžaduje pozornost a nad 10 značí vysokou multikolinearitu, kterou je třeba řešit." },
+  { id: "divadlo", label: "Divadlo", x: 65.6, y: 42, lab: "bottom", quip: "Mahenovo divadlo — jedno z prvních elektricky osvětlených divadel v Evropě.", tip: "Korelace neznamená kauzalitu. Ke každému silnému r zdůvodni, čím může být způsobeno (společný faktor, náhoda, odlehlé body)." },
+  { id: "orloj", label: "Orloj", x: 45.6, y: 51, lab: "bottom", quip: "Brněnský orloj na Náměstí Svobody — černý kamenný stroj, který čas ukazuje po svém.", tip: "ED patří čtvercovým maticím (symetrické rozkládá ortonormálně), SVD zvládne i obdélníkové. Pro velká, řídká nebo šikmá data je bezpečnější SVD." },
+  { id: "zelny_trh", label: "Zelný trh", x: 57, y: 57, lab: "bottom", quip: "Zelný trh — trh s ovocem, zeleninou a květinami pod Petrovem.", tip: "Chybějící hodnoty: u kategorií nahraď modulem, u spojitých veličin mediánem. Při velkém podílu chybění ve sloupci zvaž jeho odstranění." },
   { id: "spilberk", label: "Špilberk", x: 25.6, y: 53.5, lab: "top", trainer: "plesinger", quip: "Hrad Špilberk — kasematy, vězení a nejlepší výhled na Brno." },
   { id: "petrov", label: "Petrov", x: 40.5, y: 68, lab: "bottom", trainer: "filipenska", quip: "Katedrála sv. Petra a Pavla — dominanta města s poledním zvoněním." },
-  { id: "nadrazi", label: "Nádraží", x: 69, y: 61, lab: "bottom", quip: "Brno hlavní nádraží — secesní budova, ze které se vydává vlak do světa.", perk: "Expres", perkText: "Bonus za rychlost je až +14 poškození (místo +12)." },
-  { id: "anthropos", label: "Anthropos", x: 16.7, y: 76, lab: "bottom", quip: "Anthropos — pavilon s mamutem, který hlídá Pisárky.", perk: "Mamutí síla", perkText: "+3 k základnímu poškození každé správné odpovědi." },
+  { id: "nadrazi", label: "Nádraží", x: 69, y: 61, lab: "bottom", quip: "Brno hlavní nádraží — secesní budova, ze které se vydává vlak do světa.", tip: "Zkouška se skládá ze dvou částí po 40 bodech a je ústní. Cvičně vysvětluj nahlas — nejen tiše v hlavě." },
+  { id: "anthropos", label: "Anthropos", x: 16.7, y: 76, lab: "bottom", quip: "Anthropos — pavilon s mamutem, který hlídá Pisárky.", tip: "Kaiserovo kritérium: ponech komponenty s λ > 1. U korelační matice se celkový rozptyl rovná počtu příznaků p, takže PC1 s λ = 3,5 z p = 8 vysvětlí 43,75 %." },
 ];
 
 // damage rules
