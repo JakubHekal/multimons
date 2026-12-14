@@ -16,7 +16,7 @@ Učení Vícerozměrné analýzy dat (MPC-VMM) formou Pokémon-style bitev. Stud
 - otázky mohou mít přiložený graf (`img: "assets/plots/..."`) — 13 vizuálních otázek, jedna na každého tvora; `js/questions/exam.js` obsahuje okruhovou banku s explicitními značkami `okruh` a `type`
 - hudba + zvuky generované skriptem, jediné tlačítko mute (stav vypnutého zvuku se ukládá a drží i po reloadu)
 - horní lišta ukazuje postup: „Odznaky N/4“ + 4 políčka odznaků (získaný = barva trenéra + ikona, neporažený = šedé) a tlačítka Aa / zvuk / reset
-- **Multidex** je součást mapy (tlačítko pod mapou, ne v horní liště): u každého tvora, kterého jsi potkal v bitvě, si můžeš projít **otázky, které jsi v soubojích viděl, jednu po druhé** — se správnou odpovědí zvýrazněnou, vysvětlením a počítadlem „Otázka X / N“ (Předchozí / Další). Viděné otázky se ukládají trvale do `save.asked`
+- **Multidex** je součást mapy (knižní tlačítko v hlavičce mapy, ne v horní liště): přehled 13 tvorů s celkovým počtem otázek a barevným pruhem postupu (zeleně správně, červeně chybně/čeká na vyčištění, šedě neobjeveno) + textově „X správně · Y chybně · Z zbývá“; po kliknutí na potkaného tvora si projdeš **otázky, které jsi viděl v soubojích, jednu po druhé** — se zvýrazněnou správnou odpovědí, vysvětlením a počítadlem „Otázka X / N“ (Předchozí / Další). Viděné otázky se ukládají trvale do `save.asked`
 - postup a statistiky v `localStorage`; `?debug=1` načte diagnostiku otázek
 - assety: monstra z CC0 balíčku „50+ Monsters Pack 2D“ (isaiah658), zbytek generovaný skripty v `tools/`, font Pixelify Sans (OFL) — viz `assets/credits.md`
 

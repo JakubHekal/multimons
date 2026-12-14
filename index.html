@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Multimons — Vícerozměrná analýza dat</title>
   <link rel="icon" type="image/png" href="assets/sprites/datminek1.png">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div id="app">
@@ -52,9 +52,13 @@
 
     <!-- MAP -->
     <section id="screen-map" class="screen">
-      <div class="map-top">
+      <div class="map-top" id="map-top">
         <h2 class="screen-title">Trenérská mapa Brna</h2>
         <div id="map-hero" class="map-hero"></div>
+        <div class="map-top-actions">
+          <button id="btn-finale" class="icon-btn hidden" title="Závěrečná scéna — šampion VMM" aria-label="Závěrečná scéna — šampion VMM"><img src="assets/icons/trophy.png" alt=""></button>
+          <button id="btn-dex" class="icon-btn" title="Multidex — otázky ze soubojů" aria-label="Multidex — otázky ze soubojů"><img src="assets/icons/book.png" alt=""></button>
+        </div>
       </div>
       <div id="map-stage" class="map-stage">
         <div id="map-wrap" class="map-wrap">
@@ -63,8 +67,6 @@
         </div>
       </div>
       <div id="map-panel" class="map-panel card"></div>
-      <button id="btn-finale" class="btn wide map-menu-btn hidden"><img class="btn-icon" src="assets/icons/trophy.png" alt="">Závěrečná scéna — šampion VMM</button>
-      <button id="btn-dex" class="btn wide map-menu-btn"><img class="btn-icon" src="assets/icons/book.png" alt="">Multidex — otázky ze soubojů</button>
     </section>
 
     <!-- BATTLE -->
@@ -147,7 +149,7 @@
     <section id="screen-dex" class="screen">
       <div id="dex-main">
         <h2 class="screen-title">Multidex</h2>
-        <p class="dex-sub">Otázky, které jsi potkal v soubojích. Klikni na tvora a projdi si je znovu i se správnou odpovědí a vysvětlením.</p>
+        <p class="dex-sub">Klikni na tvora a projdi si otázky ze soubojů.</p>
         <div id="dex-list" class="dex-list"></div>
         <button id="btn-dex-exit" class="btn wide">Zpět na mapu</button>
       </div>
@@ -167,14 +169,14 @@
   </main>
 </div>
 
-<script src="js/questions/aleksandrenko.js?v=6"></script>
-<script src="js/questions/smisek.js?v=6"></script>
-<script src="js/questions/plesinger.js?v=6"></script>
-<script src="js/questions/filipenska.js?v=6"></script>
-<script src="js/questions/plots.js?v=6"></script>
-<script src="js/questions/exam.js?v=6"></script>
-<script src="js/questions/index.js?v=6"></script>
-<script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/questions/aleksandrenko.js?v=7"></script>
+<script src="js/questions/smisek.js?v=7"></script>
+<script src="js/questions/plesinger.js?v=7"></script>
+<script src="js/questions/filipenska.js?v=7"></script>
+<script src="js/questions/plots.js?v=7"></script>
+<script src="js/questions/exam.js?v=7"></script>
+<script src="js/questions/index.js?v=7"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -167,9 +167,8 @@ function fitMap() {
   const wrap = $("map-wrap");
   const r = stage.getBoundingClientRect();
   if (r.width < 10 || r.height < 10) return;
-  const target = r.height * 0.9;
-  let w = target >= 260 ? Math.min(r.width, target, 420) : Math.min(r.width, 300);
-  w = Math.floor(w);
+  // always fit the whole map inside the stage (no pan / no scrolling needed); stage grows when panel is compact
+  const w = Math.floor(Math.max(140, Math.min(r.width, r.height * 0.9, 440)));
   mapView.w = w; mapView.h = Math.floor(w / 0.9); mapView.rw = r.width; mapView.rh = r.height;
   wrap.style.width = mapView.w + "px";
   wrap.style.height = mapView.h + "px";
@@ -244,6 +243,7 @@ function renderMapPanel() {
     if (!visited) $("btn-explore").addEventListener("click", () => {
       save.visited.push(p.id); store(); Sfx.evolve(); renderMap();
     });
+    fitMap();
     return;
   }
   const locked = t.boss && save.badges.length < 3;
@@ -273,6 +273,7 @@ function renderMapPanel() {
     if (locked) alert("Nejdřív poraz ostatní tři trenéry!");
     else startBattle(t.id);
   });
+  fitMap();
 }
 
 /* ================= battle engine ================= */
@@ -927,6 +928,22 @@ function dexQuestionIds(cid) {
   return ids.sort((a, b) => a - b);
 }
 
+// per-creature progress over its whole question bank:
+// correct = answered right and not currently weak, wrong = weak (missed, not yet cleared twice),
+// unseen = never met in battle.
+function creatureStats(cid) {
+  const arr = QUESTIONS[cid] || [];
+  let correct = 0, wrong = 0, unseen = 0;
+  const asked = save.asked || {};
+  arr.forEach((_, i) => {
+    const id = qId(cid, i);
+    if (isWeak(cid, i)) wrong++;
+    else if (asked[id] || save.wrong[id]) correct++;
+    else unseen++;
+  });
+  return { total: arr.length, correct, wrong, unseen, seen: arr.length - unseen };
+}
+
 function renderDex() {
   $("dex-main").classList.remove("hidden");
   $("dex-review").classList.add("hidden");
@@ -936,19 +953,33 @@ function renderDex() {
     t.team.forEach((cid) => {
       const cr = CREATURES[cid];
       const seen = !!save.dex[cid];
-      const count = seen ? dexQuestionIds(cid).length : 0;
+      const st = creatureStats(cid);
       const row = document.createElement("button");
       row.type = "button";
       row.className = "dex-row" + (seen ? "" : " locked");
       row.disabled = !seen;
       row.dataset.cid = cid;
+      let body;
+      if (seen && st.total) {
+        const pc = (st.correct / st.total) * 100;
+        const pw = (st.wrong / st.total) * 100;
+        body =
+          `<div class="dex-bar" title="Správně ${st.correct}, chybně ${st.wrong}, zbývá ${st.unseen} z ${st.total}">` +
+            `<span class="db-c" style="width:${pc.toFixed(1)}%"></span>` +
+            `<span class="db-w" style="width:${pw.toFixed(1)}%"></span>` +
+            `<span class="db-u"></span>` +
+          `</div>` +
+          `<div class="dex-counts"><span class="dc-c">${st.correct} správně</span><span class="dc-w">${st.wrong} chybně</span><span class="dc-u">${st.unseen} zbývá</span></div>`;
+      } else {
+        body = `<div class="dex-counts"><span class="dc-u">${seen ? "" : "neobjeveno · "}${st.total} otázek celkem</span></div>`;
+      }
       row.innerHTML =
         `<img src="${seen ? cr.sprite : "assets/sprites/unknown.png"}" alt="">` +
-        `<div><div class="dex-name">${seen ? cr.name : "???"}</div>` +
-        `<div class="dex-topic">${seen ? cr.topic : "ještě nepotkán"}</div></div>` +
-        (seen
-          ? `<span class="dex-count">${count} ot.</span>`
-          : `<span class="dex-count dex-tr">${esc(surname(t))}</span>`);
+        `<div class="dex-col">` +
+          `<div class="dex-name-row"><span class="dex-name">${seen ? cr.name : "???"}</span><span class="dex-count">${st.total} ot.</span></div>` +
+          `<div class="dex-topic">${seen ? cr.topic : "ještě nepotkán"}</div>` +
+          body +
+        `</div>`;
       if (seen) row.addEventListener("click", () => { Sfx.click(); openDexReview(cid, 0); });
       list.appendChild(row);
     });
