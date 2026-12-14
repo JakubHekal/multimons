@@ -6,7 +6,7 @@ Učení Vícerozměrné analýzy dat (MPC-VMM) formou Pokémon-style bitev. Stud
 
 - 100 % statické (žádný build, žádný backend), PC + mobil; každá obrazovka se vejde do jednoho viewportu bez scrollování (na nízkých mobilech se mapa dá posunout tažením, stránka se nescrolluje)
 - celé UI je pixel-art (čitelný pixelový font **Jersey 15** s plnou českou diakritikou, kreslené ikony, vlastní mapa Brna) — žádné emoji; tlačítko „Aa“ přepne na běžný bezpatkový font
-- bytosti mají vtipná jména podle zvířat a míst: Koreláček, Zetysel, Manulátor, Páv Hlaváč, Kmeňous, Umapuma, Chameleont, Děrokrt, Shlukosaur, Eigenbýk, Faktorožec, t-SNEžka a boss Multivadrak
+- bytosti mají vtipná jména podle zvířat, míst a metod VMM: Korelačka, Z-skorec, Mantova, PéCépÁv (PCA), Kmejval, UMAPuma, Boxcox, NaNdu, Shlukosaur, Eigenbýk, Faktorožec, t-SNEžka a boss Multivaran
 - startér Datmínek se vyvíjí po vítězstvích (4 stádia)
 - **mapa Brna**: 4 gymy (trenéři) + 9 zastávek s **pohlednicí z Brna** (Orloj, Radnice, Jošt, Divadlo, Zelný trh, Lužánky, Nádraží, Anthropos, Přehrada). Prozkoumání zastávky nic nebuffuje — přidá do sbírky pixelovou pohlednici se zajímavostí o daném místě (hero ukazuje `X/9 pohlednic`)
 - **před každým soubojem** se zobrazí karta „VS“ s tématy (okruhy 1–11), kterými trenérův tým studenta provede, a s trenérovou hláškou; kliknutím se karta přeskočí. Přehled témat je i v panelu gymu na mapě
