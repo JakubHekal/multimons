@@ -608,13 +608,30 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .battle-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
 .key-hint { font-size: 12px; color: var(--ink-soft); }
 .why-toast.hidden, .hidden { display: none; }
+.q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+.q-type {
+  display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; line-height: 1.2;
+  color: #fff; background: var(--ink); border: 2px solid var(--ink);
+  padding: 1px 7px; text-shadow: 1px 1px 0 rgba(58,47,40,.4); white-space: nowrap;
+}
+.q-type.t-teorie { background: var(--teal-dark); }
+.q-type.t-vypocet { background: var(--coral-dark); }
+.q-type.t-tabulka { background: var(--amber); }
+.q-type.t-scenar { background: #3f7fae; }
+.q-type.t-interpretace { background: var(--plum); }
+.q-type.t-postup { background: #4e7a3a; }
+.q-type.t-chyba { background: #a8433a; }
+.q-type.t-porovnani { background: #7a5ea8; }
+.q-type.t-graf { background: var(--teal-dark); }
+.q-okruh { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .q-weak {
-  display: inline-flex; align-items: center; gap: 4px; margin-bottom: 5px;
+  display: inline-flex; align-items: center; gap: 3px;
   font-size: 12px; font-weight: 700; line-height: 1.2;
   color: #fff; background: var(--coral-dark); border: 2px solid var(--ink);
-  padding: 1px 7px 1px 3px; text-shadow: 1px 1px 0 rgba(58,47,40,.4);
+  padding: 1px 6px 1px 2px; text-shadow: 1px 1px 0 rgba(58,47,40,.4); white-space: nowrap;
 }
 .q-weak img { width: 16px; height: 16px; image-rendering: pixelated; flex: 0 0 auto; }
+.question-text { white-space: pre-line; }
 .question-card.is-weak { outline-color: #ffd9a0; }
 .end-weak {
   display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
@@ -622,21 +639,24 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 }
 
 /* compact fallback when a long question + long options would not fit (toggled by fitBattle) */
-#screen-battle.tight .battle-scene { height: 158px; margin-bottom: 6px; }
+#screen-battle.tight .battle-scene { height: 148px; margin-bottom: 5px; }
 #screen-battle.tight .plate { padding: 2px 6px 3px; width: 164px; }
-#screen-battle.tight .plate-topic { display: none; }
+#screen-battle.tight .plate-topic, #screen-battle.tight .trainer-sprite { display: none; }
+#screen-battle.tight .q-meta { gap: 4px; margin-bottom: 3px; }
+#screen-battle.tight .q-okruh { display: none; }
+#screen-battle.tight .q-type, #screen-battle.tight .q-weak { font-size: 11px; padding: 0 5px; line-height: 1.25; }
 #screen-battle.tight .enemy-stage { margin-top: 2px; margin-right: 2px; }
-#screen-battle.tight .question-card { padding: 8px 10px 8px; }
-#screen-battle.tight .timer-wrap { margin-bottom: 4px; height: 10px; }
-#screen-battle.tight .question-text { font-size: 14px; line-height: 1.25; margin-bottom: 4px; }
-#screen-battle.tight .question-img { max-height: 78px; margin-bottom: 4px; }
-#screen-battle.tight .answer-grid { gap: 5px; }
-#screen-battle.tight .answer-btn { padding: 3px 5px 3px 4px; min-height: 40px; gap: 4px; font-size: 12.5px; line-height: 1.12; }
-#screen-battle.tight .answer-btn.long { font-size: 12px; }
+#screen-battle.tight .question-card { padding: 7px 9px 7px; }
+#screen-battle.tight .timer-wrap { margin-bottom: 3px; height: 8px; }
+#screen-battle.tight .question-text { font-size: 13.5px; line-height: 1.2; margin-bottom: 3px; }
+#screen-battle.tight .question-img { max-height: 72px; margin-bottom: 3px; }
+#screen-battle.tight .answer-grid { gap: 4px; }
+#screen-battle.tight .answer-btn { padding: 2px 4px 2px 3px; min-height: 36px; gap: 4px; font-size: 12px; line-height: 1.12; }
+#screen-battle.tight .answer-btn.long { font-size: 11.5px; }
 #screen-battle.tight .answer-btn.xlong { font-size: 11px; }
 #screen-battle.tight .move-key { width: 16px; height: 16px; line-height: 11px; font-size: 11px; }
-#screen-battle.tight .battle-foot { margin-top: 4px; }
-#screen-battle.tight .btn.flee, #screen-battle.tight .btn.hint { min-height: 34px; padding: 3px 10px; font-size: 14px; }
+#screen-battle.tight .battle-foot { margin-top: 3px; }
+#screen-battle.tight .btn.flee, #screen-battle.tight .btn.hint { min-height: 32px; padding: 2px 9px; font-size: 14px; }
 #screen-battle.tight .btn.hint .btn-icon { width: 16px; height: 16px; margin: -3px 3px -3px -2px; }
 
 /* ---------- battle sprite animations (stepped, pixel feel) ---------- */
@@ -778,8 +798,9 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   .answer-btn.xlong { font-size: 13px; }
   .question-text { font-size: 19px; }
   .question-img { max-height: 200px; }
-  #screen-battle.tight .battle-scene { height: 220px; }
+  #screen-battle.tight .battle-scene { height: 176px; }
   #screen-battle.tight .trainer-sprite { width: 48px; height: 76px; }
+  #screen-battle.tight .creature-sprite, #screen-battle.tight .player-sprite { width: 64px; height: 64px; }
   #screen-battle.tight .question-img { max-height: 150px; }
   #screen-battle.tight .question-text { font-size: 17px; }
   #screen-battle.tight .answer-btn { font-size: 15px; padding: 6px 8px 6px 6px; }

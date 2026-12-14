@@ -457,6 +457,9 @@ function renderQuestion(cid, idx) {
   const weakNow = isWeak(cid, idx);
   $("q-weak").classList.toggle("hidden", !weakNow);
   $("question-card").classList.toggle("is-weak", weakNow);
+  $("q-type").textContent = TYPE_LABELS[q.type] || "Otázka";
+  $("q-type").className = "q-type t-" + q.type;
+  $("q-okruh").textContent = "okruh " + q.okruh + " · " + (OKRUH_LABELS[q.okruh] || "");
   $("question-text").textContent = q.q;
   const oldImg = document.querySelector("#question-card .question-img");
   if (oldImg) oldImg.remove();
@@ -870,6 +873,16 @@ function runDebug() {
   // correct-index distribution
   let dist = [0, 0, 0, 0];
   Object.values(QUESTIONS).forEach((arr) => arr.forEach((q) => { if (q.correct >= 0 && q.correct <= 3) dist[q.correct]++; }));
+  // oral-exam coverage: all 11 circuits + all task types must be represented
+  const okr = {}, typ = {};
+  Object.keys(QUESTIONS).forEach((cid) => QUESTIONS[cid].forEach((q, i) => {
+    okr[q.okruh] = (okr[q.okruh] || 0) + 1;
+    typ[q.type] = (typ[q.type] || 0) + 1;
+    if (!OKRUH_LABELS[q.okruh]) errs.push(cid + "#" + i + ": neznámý okruh " + q.okruh);
+    if (!TYPE_LABELS[q.type]) errs.push(cid + "#" + i + ": neznámý typ " + q.type);
+  }));
+  Object.keys(OKRUH_LABELS).forEach((k) => { const n = okr[k] || 0; if (n < 6) errs.push("okruh " + k + " (" + OKRUH_LABELS[k] + "): jen " + n + " otázek (min 6)"); });
+  Object.keys(TYPE_LABELS).forEach((k) => { const n = typ[k] || 0; if (n < 5) errs.push("typ " + k + " (" + TYPE_LABELS[k] + "): jen " + n + " otázek (min 5)"); });
   // simulation: random player vs full boss team
   const sim = simulateBattle();
   const overlay = document.createElement("div");
@@ -879,6 +892,8 @@ function runDebug() {
     `<b style="font-size:16px;color:${ok ? "#4c9a2a" : "#c0392b"}">${ok ? "DEBUG OK" : "CHYBY"}</b><br>` +
     "Otázky: " + Object.entries(counts).map(([k, v]) => k + "=" + v).join(", ") + "<br>" +
     "Rozložení správných indexů: " + dist.join(", ") + "<br>" +
+    "Okruhy: " + Object.keys(OKRUH_LABELS).map((k) => k + "=" + (okr[k] || 0)).join(", ") + "<br>" +
+    "Typy úloh: " + Object.keys(TYPE_LABELS).map((k) => TYPE_LABELS[k] + "=" + (typ[k] || 0)).join(", ") + "<br>" +
     "Simulace boje: " + (sim.ok ? "OK" : "SELHALA") + " — otázek: " + sim.turns + ", výsledek: " + sim.result +
     (sim.note ? ", " + sim.note : "") + "<br>" +
     (errs.length ? "<b>Nalezené chyby:</b><br>" + errs.slice(0, 40).join("<br>") : "Schéma otázek v pořádku.") +

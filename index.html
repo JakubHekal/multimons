@@ -44,6 +44,7 @@
           <li><strong>Správná odpověď</strong> = Datmínek zaútočí. Rychlejší odpověď = větší poškození.</li>
           <li><strong>Chyba nebo čas</strong> = dostaneš zásah.</li>
           <li>Poškozený tvor padá. Poraz celý tým a získej odznak!</li>
+          <li>Otázky pokrývají všech 11 okruhů zkoušky (od typů dat po UMAP) a různé typy zadání: teorii, výpočet, tabulku, scénář, interpretaci, postup, hledání chyby i porovnání.</li>
         </ul>
         <button id="btn-intro-ok" class="btn big">Jdeme na to!</button>
       </div>
@@ -113,7 +114,11 @@
 
       <div id="question-card" class="question-card">
         <div class="timer-wrap"><div id="timer-fill" class="timer-fill"></div></div>
-        <div id="q-weak" class="q-weak hidden"><img src="assets/icons/weak.png" alt=""><span>Slabé místo — opakování na opravu</span></div>
+        <div class="q-meta">
+          <span id="q-type" class="q-type"></span>
+          <span id="q-okruh" class="q-okruh"></span>
+          <span id="q-weak" class="q-weak hidden"><img src="assets/icons/weak.png" alt=""><span>Slabé místo</span></span>
+        </div>
         <p id="question-text" class="question-text"></p>
         <div id="answer-grid" class="answer-grid"></div>
         <div id="why-toast" class="why-toast hidden"></div>
@@ -147,6 +152,7 @@
 <script src="js/questions/plesinger.js"></script>
 <script src="js/questions/filipenska.js"></script>
 <script src="js/questions/plots.js"></script>
+<script src="js/questions/exam.js"></script>
 <script src="js/questions/index.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
