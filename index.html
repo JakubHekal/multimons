@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Multimons — Vícerozměrná analýza dat</title>
   <link rel="icon" type="image/png" href="assets/sprites/datminek1.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <div id="app">
@@ -14,7 +14,6 @@
     <div id="badge-row" title="Získané odznaky"></div>
     <div class="topbar-actions">
       <button id="btn-font" class="icon-btn font-btn" title="Přepnout čitelný font" aria-label="Přepnout čitelný font" aria-pressed="false"><span>Aa</span></button>
-      <button id="btn-dex" class="icon-btn" title="Multidex" aria-label="Multidex"><img src="assets/icons/book.png" alt=""></button>
       <button id="btn-mute" class="icon-btn" title="Zvuk" aria-label="Zvuk"><img src="assets/icons/sound_on.png" alt=""></button>
       <button id="btn-reset" class="icon-btn" title="Smazat postup" aria-label="Smazat postup"><img src="assets/icons/trash.png" alt=""></button>
     </div>
@@ -64,6 +63,7 @@
         </div>
       </div>
       <div id="map-panel" class="map-panel card"></div>
+      <button id="btn-dex" class="btn wide map-menu-btn"><img class="btn-icon" src="assets/icons/book.png" alt="">Multidex — otázky ze soubojů</button>
     </section>
 
     <!-- BATTLE -->
@@ -139,22 +139,36 @@
 
     <!-- MULTIDEX -->
     <section id="screen-dex" class="screen">
-      <h2 class="screen-title">Multidex</h2>
-      <div id="dex-list" class="dex-list"></div>
-      <button id="btn-dex-exit" class="btn wide">Zpět na mapu</button>
+      <div id="dex-main">
+        <h2 class="screen-title">Multidex</h2>
+        <p class="dex-sub">Otázky, které jsi potkal v soubojích. Klikni na tvora a projdi si je znovu i se správnou odpovědí a vysvětlením.</p>
+        <div id="dex-list" class="dex-list"></div>
+        <button id="btn-dex-exit" class="btn wide">Zpět na mapu</button>
+      </div>
+      <div id="dex-review" class="hidden">
+        <div class="rev-top">
+          <button id="btn-rev-back" class="btn back">Zpět na přehled</button>
+          <span id="rev-counter" class="rev-counter"></span>
+        </div>
+        <div id="rev-card" class="rev-card card"></div>
+        <div class="rev-nav">
+          <button id="btn-rev-prev" class="btn">Předchozí</button>
+          <button id="btn-rev-next" class="btn">Další</button>
+        </div>
+      </div>
     </section>
 
   </main>
 </div>
 
-<script src="js/questions/aleksandrenko.js"></script>
-<script src="js/questions/smisek.js"></script>
-<script src="js/questions/plesinger.js"></script>
-<script src="js/questions/filipenska.js"></script>
-<script src="js/questions/plots.js"></script>
-<script src="js/questions/exam.js"></script>
-<script src="js/questions/index.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/questions/aleksandrenko.js?v=2"></script>
+<script src="js/questions/smisek.js?v=2"></script>
+<script src="js/questions/plesinger.js?v=2"></script>
+<script src="js/questions/filipenska.js?v=2"></script>
+<script src="js/questions/plots.js?v=2"></script>
+<script src="js/questions/exam.js?v=2"></script>
+<script src="js/questions/index.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

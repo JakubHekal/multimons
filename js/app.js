@@ -6,7 +6,7 @@ const SAVE_KEY = "multimons-save";
 const defaultSave = () => ({
   badges: [], evolution: 0,
   stats: { battles: 0, correct: 0, total: 0, bestStreak: 0 },
-  wrong: {}, dex: {}, visited: [], seen: [], muted: false, readable: false, introSeen: false,
+  wrong: {}, dex: {}, asked: {}, visited: [], seen: [], muted: false, readable: false, introSeen: false,
 });
 function loadSave() {
   try { return Object.assign(defaultSave(), JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")); }
@@ -54,6 +54,14 @@ function renderTopbar() {
 // readable mode swaps the pixel display font for a plain sans-serif UI font (persisted)
 function applyFont() { document.body.classList.toggle("readable", !!save.readable); }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// "Ing. Radovan Smíšek, Ph.D." -> "Smíšek" (strip academic titles, take the actual family name)
+const surname = (t) => t.name.replace(/,?\s*(Ph\.D\.|Ing\.|MSc\.|Bc\.)/g, "").trim().split(/\s+/).pop();
+// exam circuits (okruhy) covered by the trainer's team — shown before the battle starts
+function trainerOkruhy(t) {
+  const set = new Set();
+  t.team.forEach((cid) => (QUESTIONS[cid] || []).forEach((q) => set.add(q.okruh)));
+  return [...set].sort((a, b) => a - b);
+}
 
 /* ================= audio ================= */
 const Music = {
@@ -172,7 +180,7 @@ function renderMap() {
   const visitedCount = stops.filter((p) => isVisited(p.id)).length;
   $("map-hero").innerHTML =
     `<img src="${evo.back}" alt="${evo.name}">` +
-    `<div><b>${evo.name}</b><span>${save.badges.length}/4 odznaků · ${visitedCount}/${stops.length} zastávek</span></div>`;
+    `<div><b>${evo.name}</b><span>${save.badges.length}/4 odznaků · ${visitedCount}/${stops.length} pohlednic</span></div>`;
   const nodes = $("map-nodes");
   nodes.innerHTML = "";
   const bossLocked = save.badges.length < 3;
@@ -223,12 +231,12 @@ function renderMapPanel() {
   if (!t) {
     const visited = isVisited(p.id);
     panel.innerHTML =
-      `<div class="place-head"><img class="place-icon" src="assets/map/${p.id}.png" alt=""><div><div class="place-name">${p.label}</div><div class="place-sub">Brno · zastávka se studijní radou</div></div></div>` +
+      `<div class="place-head"><img class="place-icon" src="assets/map/${p.id}.png" alt=""><div><div class="place-name">${p.label}</div><div class="place-sub">Brno · zastávka s pohlednicí</div></div></div>` +
       `<p class="place-quip">${p.quip}</p>` +
       (visited
-        ? `<div class="tip-box"><img src="assets/icons/bulb.png" alt=""><div><b>Rada z místa ${p.label}:</b> ${p.tip}</div></div>` +
-          `<p class="perk-done"><img class="inline-icon" src="assets/icons/check.png" alt="">Prozkoumáno — rada je odemčená.</p>`
-        : `<p class="tip-hint"><img class="inline-icon" src="assets/icons/bulb.png" alt="">Prozkoumej zastávku a odhal studijní radu k ústní zkoušce.</p>` +
+        ? `<div class="postcard"><div class="pc-head"><span class="pc-title">Pohlednice z Brna: ${esc(p.label)}</span><span class="pc-stamp"><img src="assets/icons/check.png" alt="">ve sbírce</span></div>` +
+          `<div class="pc-fact">${esc(p.fact)}</div></div>`
+        : `<p class="tip-hint"><img class="inline-icon" src="assets/icons/book.png" alt="">Zastávka skrývá pohlednici z Brna. Prozkoumej ji a přidej do sbírky.</p>` +
           `<button id="btn-explore" class="btn wide">Prozkoumat zastávku</button>`);
     if (!visited) $("btn-explore").addEventListener("click", () => {
       save.visited.push(p.id); store(); Sfx.evolve(); renderMap();
@@ -249,6 +257,7 @@ function renderMapPanel() {
       `<div class="gym-info">` +
         `<div class="gym-name">${t.name}</div>` +
         `<div class="gym-title">${t.title}</div>` +
+        `<div class="gym-themes"><b>Témata:</b> ${trainerOkruhy(t).map((k) => esc(OKRUH_LABELS[k] || "")).join(" · ")}</div>` +
         `<p class="gym-quip">${p.label}: ${p.quip}</p>` +
         `<div class="gym-team">${t.team.map((cid) => `<span class="team-mon"><img src="${CREATURES[cid].sprite}" alt="${CREATURES[cid].name}" title="${CREATURES[cid].name} — ${CREATURES[cid].topic}"><i>${CREATURES[cid].name}</i></span>`).join("")}</div>` +
         (weak ? `<span class="weak-chip"><img src="assets/icons/weak.png" alt="">${weak} slabá místa — vrací se v soubojích</span>` : "") +
@@ -279,6 +288,8 @@ function markSeen(cid, idx) {
   save.seen = (save.seen || []).filter((x) => x !== id);
   save.seen.push(id);
   if (save.seen.length > 40) save.seen.shift();
+  if (!save.asked) save.asked = {};
+  save.asked[id] = true; // permanent: Multidex review shows every question met in battle
   store();
 }
 function weightedPick(pool, exclude, count) {
@@ -350,29 +361,44 @@ function startBattle(trainerId) {
   $("player-lv").textContent = 18 + save.evolution * 4;
   $("player-name").textContent = evo.name;
   renderTeamDots();
-  activateCreature(true);
   go("battle");
   showVsBanner(trainer, evo);
+  activateCreature(true);
 }
+// Pre-battle card (covers the whole battle screen): who you face, which exam circuits (témata)
+// the trainer's team goes through, and their taunt. Click anywhere to skip.
 function showVsBanner(trainer, evo) {
-  const scene = $("battle-scene");
-  scene.querySelectorAll(".vs-banner").forEach((n) => n.remove());
+  document.querySelectorAll(".vs-banner").forEach((n) => n.remove());
   $("question-card").classList.add("wait-start");
+  const okruhy = trainerOkruhy(trainer);
   const v = document.createElement("div");
   v.className = "vs-banner";
   v.innerHTML =
     `<div class="vs-top"><div class="vs-side vs-player"><img src="${evo.sprite}" alt=""><span>${evo.name}</span></div>` +
     `<div class="vs-text">VS</div>` +
-    `<div class="vs-side vs-enemy"><img src="${trainer.sprite}" alt=""><span>${trainer.name.split(" ").slice(-1)[0]}</span></div></div>` +
-    `<div class="vs-line"><span class="vs-line-text"></span></div>`;
-  scene.appendChild(v);
+    `<div class="vs-side vs-enemy"><img src="${trainer.sprite}" alt=""><span>${esc(surname(trainer))}</span></div></div>` +
+    `<div class="vs-themes"><div class="vs-themes-title">Témata, kterými tě provede:</div><div class="vs-chips">` +
+      okruhy.map((k) => `<span class="vs-chip">${k}. ${esc(OKRUH_LABELS[k] || "")}</span>`).join("") +
+    `</div></div>` +
+    `<div class="vs-line"><span class="vs-line-text"></span></div>` +
+    `<div class="vs-skip">Klikni kamkoli pro start</div>`;
+  $("screen-battle").appendChild(v);
   typeText(v.querySelector(".vs-line-text"), "„" + trainer.intro + "“", 15);
   Sfx.start();
   battleFlash("white");
-  const dur = Math.max(1900, trainer.intro.length * 15 + 1100);
-  battle.vsDelay = dur + 250;
-  setTimeout(() => v.classList.add("vs-out"), dur);
-  setTimeout(() => v.remove(), dur + 300);
+  const dur = Math.max(2800, trainer.intro.length * 15 + 1900 + okruhy.length * 160);
+  battle.vsDelay = dur;
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    clearTimeout(outT);
+    clearTimeout(battle.introTimer);
+    v.classList.add("vs-out");
+    setTimeout(() => v.remove(), 280);
+    if (battle && !battle.result && !battle.current) askNext();
+  };
+  const outT = setTimeout(finish, dur);
+  v.addEventListener("click", finish);
 }
 function battleFlash(kind) {
   const scene = $("battle-scene");
@@ -426,7 +452,7 @@ function activateCreature(first) {
   renderTeamDots();
   updateHpBars();
   setTimeout(() => { img.classList.remove("enter-in"); }, 600);
-  setTimeout(askNext, first ? (battle.vsDelay || 1450) : 800);
+  battle.introTimer = setTimeout(askNext, first ? (battle.vsDelay || 1450) : 800);
 }
 
 function askNext() {
@@ -841,25 +867,84 @@ function confetti(n) {
   setTimeout(() => layer.remove(), 6000);
 }
 
-/* ================= dex ================= */
+/* ================= Multidex: every creature met in battle -> its seen questions one by one ================= */
+let dexSel = { cid: null, i: 0, ids: [] };
+
+function dexQuestionIds(cid) {
+  const asked = save.asked || {};
+  const ids = Object.keys(asked).filter((k) => k.startsWith(cid + "#"))
+    .map((k) => +k.split("#")[1])
+    .filter((i) => Number.isInteger(i) && QUESTIONS[cid] && QUESTIONS[cid][i]);
+  if (!ids.length && save.dex[cid] && QUESTIONS[cid]) return QUESTIONS[cid].map((_, i) => i); // legacy save fallback
+  return ids.sort((a, b) => a - b);
+}
+
 function renderDex() {
+  $("dex-main").classList.remove("hidden");
+  $("dex-review").classList.add("hidden");
   const list = $("dex-list");
   list.innerHTML = "";
   TRAINERS.forEach((t) => {
     t.team.forEach((cid) => {
       const cr = CREATURES[cid];
       const seen = !!save.dex[cid];
-      const row = document.createElement("div");
-      row.className = "dex-row";
+      const count = seen ? dexQuestionIds(cid).length : 0;
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "dex-row" + (seen ? "" : " locked");
+      row.disabled = !seen;
+      row.dataset.cid = cid;
       row.innerHTML =
         `<img src="${seen ? cr.sprite : "assets/sprites/unknown.png"}" alt="">` +
         `<div><div class="dex-name">${seen ? cr.name : "???"}</div>` +
         `<div class="dex-topic">${seen ? cr.topic : "ještě nepotkán"}</div></div>` +
-        `<div class="dex-trainer">${t.name.split(" ").slice(-1)[0]}</div>`;
+        (seen
+          ? `<span class="dex-count">${count} ot.</span>`
+          : `<span class="dex-count dex-tr">${esc(surname(t))}</span>`);
+      if (seen) row.addEventListener("click", () => { Sfx.click(); openDexReview(cid, 0); });
       list.appendChild(row);
     });
   });
   go("dex");
+}
+
+function openDexReview(cid, i) {
+  const ids = dexQuestionIds(cid);
+  dexSel = { cid, i: Math.max(0, Math.min(ids.length - 1, i)), ids };
+  $("dex-main").classList.add("hidden");
+  $("dex-review").classList.remove("hidden");
+  renderDexReview();
+}
+
+function renderDexReview() {
+  const { cid, i, ids } = dexSel;
+  const cr = CREATURES[cid];
+  const card = $("rev-card");
+  $("rev-counter").textContent = ids.length ? `Otázka ${i + 1} / ${ids.length} · ${cr.name}` : cr.name;
+  if (!ids.length) {
+    card.innerHTML = `<div class="rev-head"><img src="${cr.sprite}" alt=""><div><b>${cr.name}</b><span>${cr.topic}</span></div></div>` +
+      `<p class="rev-empty">Zatím jsi od tohoto tvora žádnou otázku neviděl. Bojuj s ním a jeho otázky se tu objeví.</p>`;
+    $("btn-rev-prev").disabled = true;
+    $("btn-rev-next").disabled = true;
+    return;
+  }
+  const q = QUESTIONS[cid][ids[i]];
+  const letters = "ABCD";
+  card.innerHTML =
+    `<div class="rev-head"><img src="${cr.sprite}" alt=""><div><b>${cr.name}</b><span>${cr.topic}</span></div></div>` +
+    `<div class="q-meta"><span class="q-type t-${q.type}">${TYPE_LABELS[q.type] || "Otázka"}</span>` +
+    `<span class="q-okruh">okruh ${q.okruh} · ${esc(OKRUH_LABELS[q.okruh] || "")}</span></div>` +
+    `<div class="rev-q">${esc(q.q)}</div>` +
+    (q.table ? qTable(q) : "") +
+    (q.img ? `<img class="question-img" src="${q.img}" alt="${esc(q.imgAlt || "graf k otázce")}">` : "") +
+    `<div class="rev-opts">` + q.options.map((o, k) => {
+      const ok = k === q.correct;
+      return `<div class="rev-opt${ok ? " correct" : ""}"><img class="mark" src="assets/icons/${ok ? "check" : "cross"}.png" alt=""><span class="orig">${letters[k]})</span><span>${esc(o)}</span></div>`;
+    }).join("") + `</div>` +
+    (q.why ? `<div class="rev-why-box"><img src="assets/icons/bulb.png" alt=""><span>${esc(q.why)}</span></div>` : "");
+  card.scrollTop = 0;
+  $("btn-rev-prev").disabled = i <= 0;
+  $("btn-rev-next").disabled = i >= ids.length - 1;
 }
 
 /* ================= debug (?debug=1) ================= */
@@ -1012,6 +1097,15 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pointercancel", endMapDrag);
   $("btn-dex").addEventListener("click", () => { Sfx.click(); renderDex(); });
   $("btn-dex-exit").addEventListener("click", () => { Sfx.click(); go("map"); });
+  $("btn-rev-back").addEventListener("click", () => { Sfx.click(); renderDex(); });
+  $("btn-rev-prev").addEventListener("click", () => {
+    if (dexSel.i <= 0) return;
+    Sfx.click(); dexSel.i--; renderDexReview();
+  });
+  $("btn-rev-next").addEventListener("click", () => {
+    if (dexSel.i >= dexSel.ids.length - 1) return;
+    Sfx.click(); dexSel.i++; renderDexReview();
+  });
   $("btn-flee").addEventListener("click", () => {
     if (!battle) return go("map");
     clearInterval(battle.timer);

@@ -25,11 +25,31 @@ Object.entries(window.MMQ_EXAM || {}).forEach(([cid, arr]) => {
 Object.entries(window.MMQ_PLOT_QUESTIONS || {}).forEach(([cid, arr]) => {
   QUESTIONS[cid] = (QUESTIONS[cid] || []).concat(arr);
 });
+// legacy questions without an explicit okruh: refine the creature default by keywords where a
+// creature's bank spans two circuits (e.g. umapetak = t-SNE + UMAP, multivarion = boss mix)
+function inferOkruh(cid, q) {
+  const s = q.q || "";
+  if (cid === "umapetak" || cid === "tsnezka") {
+    if (/UMAP|min_dist|n_neighbors|fuzzy/i.test(s)) return 11;
+    if (/t-SNE|perplex|KL diverg|Student/i.test(s)) return 10;
+  }
+  if (cid === "eigenvalor") {
+    if (/jádro|RBF|kernel/i.test(s)) return 7;
+    if (/SVD|singulár|spektr|ED\b|matic/i.test(s)) return 8;
+  }
+  if (cid === "pcardo" && /Kernel|jádro/i.test(s)) return 7;
+  if (cid === "multivarion") {
+    if (/standardiz|normaliz|3 sigma|3σ|pravidlo 3/i.test(s)) return 3;
+    if (/DBSCAN|Ward|shluk|dendrogram/i.test(s)) return 5;
+    if (/PCA|hlavní komponent/i.test(s)) return 6;
+  }
+  return OKRUH_BY_CREATURE[cid] || 1;
+}
 // normalise: every question has an okruh (1..11) and a type
 Object.keys(QUESTIONS).forEach((cid) => {
   QUESTIONS[cid].forEach((q, i) => {
     if (!q.type) q.type = inferType(q);
-    if (!q.okruh) q.okruh = OKRUH_BY_CREATURE[cid] || 1;
+    if (!q.okruh) q.okruh = inferOkruh(cid, q);
     if (!q.id) q.id = cid + "#" + i;
   });
 });

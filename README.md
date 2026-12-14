@@ -7,13 +7,15 @@ Učení Vícerozměrné analýzy dat (MPC-VMM) formou Pokémon-style bitev. Stud
 - 100 % statické (žádný build, žádný backend), PC + mobil; každá obrazovka se vejde do jednoho viewportu bez scrollování (na nízkých mobilech se mapa dá posunout tažením, stránka se nescrolluje)
 - celé UI je pixel-art (font Pixelify Sans, kreslené ikony, vlastní mapa Brna) — žádné emoji
 - startér Datmínek se vyvíjí po vítězstvích (4 stádia)
-- **mapa Brna**: 4 gymy (trenéři) + 9 zastávek se studijní radou (Orloj, FEKT, Špilberk, Petrov, Radnice, Jošt, Divadlo, Zelný trh, Lužánky, Nádraží, Anthropos, Přehrada, Tugendhat). Prozkoumání zastávky nic nebuffuje — odemkne jen krátkou radu / připomínku k ústní zkoušce (zobrazí se v panelu zastávky)
+- **mapa Brna**: 4 gymy (trenéři) + 9 zastávek s **pohlednicí z Brna** (Orloj, Radnice, Jošt, Divadlo, Zelný trh, Lužánky, Nádraží, Anthropos, Přehrada). Prozkoumání zastávky nic nebuffuje — přidá do sbírky pixelovou pohlednici se zajímavostí o daném místě (hero ukazuje `X/9 pohlednic`)
+- **před každým soubojem** se zobrazí karta „VS“ s tématy (okruhy 1–11), kterými trenérův tým studenta provede, a s trenérovou hláškou; kliknutím se karta přeskočí. Přehled témat je i v panelu gymu na mapě
 - **čitelný font**: tlačítko „Aa“ v horní liště přepíná pixelový font na běžný bezpatkový (stav se ukládá)
 - boss (Petrov) se otevře až po 3 odznacích
 - **pokrytí ústní zkoušky**: 227 otázek pokrývá všech 11 okruhů (typy dat → předzpracování → vztahy a testy → shlukování → PCA/Kernel PCA → maticové rozklady → faktorová analýza → t-SNE → UMAP) a 9 typů zadání: Teorie, Výpočet, Tabulka, Scénář, Interpretace, Postup, Najdi chybu, Porovnání a Graf. Typ úlohy i okruh jsou vidět u každé otázky v bitvě; `?debug=1` ověřuje, že každý okruh má ≥ 6 a každý typ ≥ 5 otázek
 - otázky mohou mít přiložený graf (`img: "assets/plots/..."`) — 13 vizuálních otázek, jedna na každého tvora; `js/questions/exam.js` obsahuje okruhovou banku s explicitními značkami `okruh` a `type`
 - hudba + zvuky generované skriptem, jediné tlačítko mute (stav vypnutého zvuku se ukládá a drží i po reloadu)
-- horní lišta ukazuje postup: „Odznaky N/4“ + 4 políčka odznaků (získaný = barva trenéra + ikona, neporažený = šedé)
+- horní lišta ukazuje postup: „Odznaky N/4“ + 4 políčka odznaků (získaný = barva trenéra + ikona, neporažený = šedé) a tlačítka Aa / zvuk / reset
+- **Multidex** je součást mapy (tlačítko pod mapou, ne v horní liště): u každého tvora, kterého jsi potkal v bitvě, si můžeš projít **otázky, které jsi v soubojích viděl, jednu po druhé** — se správnou odpovědí zvýrazněnou, vysvětlením a počítadlem „Otázka X / N“ (Předchozí / Další). Viděné otázky se ukládají trvale do `save.asked`
 - postup a statistiky v `localStorage`; `?debug=1` načte diagnostiku otázek
 - assety: monstra z CC0 balíčku „50+ Monsters Pack 2D“ (isaiah658), zbytek generovaný skripty v `tools/`, font Pixelify Sans (OFL) — viz `assets/credits.md`
 
