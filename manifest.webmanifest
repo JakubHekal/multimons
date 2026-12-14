@@ -1,0 +1,16 @@
+{
+  "name": "Multimons — Vícerozměrná analýza dat",
+  "short_name": "Multimons",
+  "description": "Pixel-art quiz RPG pro MPC-VMM: souboje s vyučujícími, otázky z přednášek a cvičení, Multidex a statistiky.",
+  "lang": "cs",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3e2c3",
+  "theme_color": "#f3e2c3",
+  "icons": [
+    { "src": "assets/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

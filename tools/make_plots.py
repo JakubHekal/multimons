@@ -215,4 +215,105 @@ ax.set_ylabel("četnost")
 ax.set_title("Rozdělení hodnot")
 save(fig, "transformon_hist.png")
 
+# 11. pcardo — explained variance: bars + cumulative line with 80 % guide
+pcs = [1, 2, 3, 4, 5]
+ind = [40, 24, 16, 12, 8]
+cum = np.cumsum(ind)
+fig, ax = new()
+ax.bar(pcs, ind, color=TEAL, edgecolor=INK, linewidth=1.2, label="jednotlivá PC (%)", width=0.62)
+ax.plot(pcs, cum, color=CORAL, marker="o", markeredgecolor=INK, linewidth=1.8, label="kumulativně (%)")
+ax.axhline(80, color=INK, linestyle="--", linewidth=1.0)
+ax.text(5.3, 82, "80 %", ha="right", color=INK, fontsize=9)
+ax.set_xticks(pcs)
+ax.set_ylim(0, 112)
+ax.set_xlabel("komponenta")
+ax.set_ylabel("vysvětlený rozptyl (%)")
+ax.set_title("Vysvětlený rozptyl")
+ax.legend(fontsize=8, frameon=False, loc="center right")
+save(fig, "pcardo_cumvar.png")
+
+# 12. eigenvalor — loadings heatmap (variables x PCs)
+from matplotlib.colors import LinearSegmentedColormap
+names = ["Věk", "HR", "QRSd", "AreaQRS", "EDYS"]
+L = np.array([[0.15, -0.20, 0.85, 0.80, 0.35],
+              [0.75, 0.70, 0.10, -0.15, 0.65]])
+fig, ax = new(figsize=(4.2, 2.55))
+cmap_l = LinearSegmentedColormap.from_list("mml", [CORAL, PAPER, TEAL])
+ax.imshow(L, cmap=cmap_l, vmin=-1, vmax=1, aspect="auto")
+ax.set_xticks(range(len(names)))
+ax.set_xticklabels(names, fontsize=9)
+ax.set_yticks([0, 1])
+ax.set_yticklabels(["PC1", "PC2"])
+for i in range(2):
+    for j in range(len(names)):
+        ax.text(j, i, ("%.2f" % L[i, j]).replace(".", ","), ha="center", va="center", fontsize=9, color=INK, fontweight="bold")
+ax.set_title("Zátěže proměnných")
+for s in ax.spines.values():
+    s.set_visible(True)
+ax.tick_params(length=0)
+save(fig, "eigenvalor_loadings.png")
+
+# 13. korelacka — correlation heatmap
+vars_ = ["A", "B", "C", "D"]
+Cmx = np.array([[1.00, 0.82, -0.15, 0.10],
+                [0.82, 1.00, -0.05, 0.25],
+                [-0.15, -0.05, 1.00, -0.74],
+                [0.10, 0.25, -0.74, 1.00]])
+fig, ax = new(figsize=(4.0, 2.55))
+cmap_c = LinearSegmentedColormap.from_list("mmc", [TEAL, PAPER, CORAL])
+ax.imshow(Cmx, cmap=cmap_c, vmin=-1, vmax=1)
+ax.set_xticks(range(4))
+ax.set_xticklabels(vars_)
+ax.set_yticks(range(4))
+ax.set_yticklabels(vars_)
+for i in range(4):
+    for j in range(4):
+        ax.text(j, i, ("%.2f" % Cmx[i, j]).replace(".", ","), ha="center", va="center", fontsize=9, color=INK, fontweight="bold")
+ax.set_title("Korelační matice")
+for s in ax.spines.values():
+    s.set_visible(True)
+ax.tick_params(length=0)
+save(fig, "korelacka_heatmap.png")
+
+# 14. tsnezka — small vs large perplexity
+rng = np.random.default_rng(31)
+fig, axes = plt.subplots(1, 2, figsize=(4.6, 2.45))
+for ax, title, frag in ((axes[0], "perplexita = 3", True), (axes[1], "perplexita = 40", False)):
+    if frag:
+        cent = rng.uniform(-8, 8, size=(5, 2))
+        for k in range(5):
+            pts = rng.normal(0, 0.45, size=(11, 2)) + cent[k]
+            ax.scatter(pts[:, 0], pts[:, 1], s=12, color=(CORAL if k % 2 else TEAL), edgecolors=INK, linewidths=0.5)
+    else:
+        for (cx, cy), col in zip([(-5, 2), (4, 3), (0, -4)], [CORAL, TEAL, GOLD]):
+            pts = rng.normal(0, 1.15, size=(24, 2)) + np.array([cx, cy])
+            ax.scatter(pts[:, 0], pts[:, 1], s=12, color=col, edgecolors=INK, linewidths=0.5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title(title)
+    for s in ax.spines.values():
+        s.set_visible(True)
+save(fig, "tsnezka_perplexity.png")
+
+# 15. umapetak — small vs large n_neighbors
+rng = np.random.default_rng(33)
+fig, axes = plt.subplots(1, 2, figsize=(4.6, 2.45))
+for ax, title, local in ((axes[0], "n_neighbors = 5", True), (axes[1], "n_neighbors = 50", False)):
+    if local:
+        cent = rng.uniform(-7, 7, size=(7, 2))
+        cols = [GOLD, TEAL, CORAL]
+        for k in range(7):
+            pts = rng.normal(0, 0.5, size=(9, 2)) + cent[k]
+            ax.scatter(pts[:, 0], pts[:, 1], s=12, color=cols[k % 3], edgecolors=INK, linewidths=0.5)
+    else:
+        for (cx, cy), col in zip([(-4.5, 1.5), (4.5, 2), (0, -3.5)], [CORAL, TEAL, GOLD]):
+            pts = rng.normal(0, 1.6, size=(26, 2)) + np.array([cx, cy])
+            ax.scatter(pts[:, 0], pts[:, 1], s=12, color=col, edgecolors=INK, linewidths=0.5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title(title)
+    for s in ax.spines.values():
+        s.set_visible(True)
+save(fig, "umapetak_neighbors.png")
+
 print("done")

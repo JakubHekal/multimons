@@ -17,7 +17,7 @@ function store() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
 let save = loadSave();
 
 const $ = (id) => document.getElementById(id);
-const screens = ["title", "intro", "map", "battle", "end", "win", "dex"];
+const screens = ["title", "intro", "map", "battle", "end", "win", "dex", "stats"];
 let currentScreen = "title";
 
 function go(name) {
@@ -126,13 +126,19 @@ const qId = (cid, idx) => cid + "#" + idx;
 function markAnswer(cid, idx, ok) {
   const id = qId(cid, idx);
   const e = save.wrong[id] || { w: 0, c: 0 };
-  if (ok) e.c++; else { e.w++; e.c = 0; }
+  if (ok) { e.c++; if (e.c >= 2) e.b = save.stats.battles; } // cleared: remember when (Leitner decay)
+  else { e.w++; e.c = 0; delete e.b; }
   save.wrong[id] = e;
   save.stats.total++;
   if (ok) save.stats.correct++;
   store();
 }
 const isWeak = (cid, idx) => { const e = save.wrong[qId(cid, idx)]; return !!e && e.w > 0 && e.c < 2; };
+// spaced repetition: a cleared question becomes "due" again after 5 battles and resurfaces with extra weight
+const DUE_AFTER_BATTLES = 5;
+const isDue = (cid, idx) => { const e = save.wrong[qId(cid, idx)]; return !!e && e.c >= 2 && (save.stats.battles - (e.b || 0)) >= DUE_AFTER_BATTLES; };
+// short labels in announcements / aria-live
+function srAnnounce(text) { const el = $("sr-live"); if (el) el.textContent = text; }
 function weakCountFor(creatureIds) {
   let n = 0;
   creatureIds.forEach((cid) => (QUESTIONS[cid] || []).forEach((_, i) => { if (isWeak(cid, i)) n++; }));
@@ -149,6 +155,15 @@ function allWeak() {
 /* ================= map ================= */
 let mapSel = null; // selected place id on the Brno map
 const isVisited = (id) => (save.visited || []).includes(id);
+const STOPS = MAP_PLACES.filter((p) => !p.trainer);
+const postcardsCount = () => STOPS.filter((p) => isVisited(p.id)).length;
+// boss gate: 3 badges AND all 9 Brno postcards collected (exploration matters)
+function bossLockReason() {
+  if (save.badges.length < 3) return "Zamčeno — nejdřív poraz 3 trenéry";
+  const left = STOPS.length - postcardsCount();
+  if (left > 0) return `Zamčeno — chybí ${left} ${left === 1 ? "pohlednice" : left < 5 ? "pohlednice" : "pohlednic"} z Brna (celkem ${STOPS.length})`;
+  return "";
+}
 
 // The page never scrolls. When the stage is too short for a readable map, the map keeps a
 // comfortable size and can be dragged inside the clipped stage (pointer pan, clamped).
@@ -189,7 +204,7 @@ function renderMap() {
     `<div><b>${evo.name}</b><span>${save.badges.length}/4 odznaků · ${visitedCount}/${stops.length} pohlednic</span></div>`;
   const nodes = $("map-nodes");
   nodes.innerHTML = "";
-  const bossLocked = save.badges.length < 3;
+  const bossLocked = !!bossLockReason();
   MAP_PLACES.forEach((p) => {
     const t = p.trainer ? TRAINERS.find((tr) => tr.id === p.trainer) : null;
     const locked = !!(t && t.boss && bossLocked);
@@ -251,13 +266,14 @@ function renderMapPanel() {
     fitMap();
     return;
   }
-  const locked = t.boss && save.badges.length < 3;
+  const lockReason = t.boss ? bossLockReason() : "";
+  const locked = !!lockReason;
   const beaten = save.badges.includes(t.id);
   const weak = weakCountFor(t.team);
   const status = beaten
     ? `<span class="panel-status done"><img src="assets/icons/badge.png" alt="">Odznak získán</span>`
     : locked
-      ? `<span class="panel-status locked"><img src="assets/icons/lock.png" alt="">Zamčeno — nejdřív poraz 3 trenéry</span>`
+      ? `<span class="panel-status locked"><img src="assets/icons/lock.png" alt="">${esc(lockReason)}</span>`
       : `<span class="panel-status open">Připraven k souboji</span>`;
   panel.innerHTML =
     `<div class="panel-gym">` +
@@ -275,7 +291,7 @@ function renderMapPanel() {
     `<button id="btn-gym-start" class="btn wide${locked ? " btn-locked" : ""}">${beaten ? "Rematch" : locked ? "Zamčeno" : "Vyzvat na souboj!"}</button>`;
   $("btn-gym-start").addEventListener("click", () => {
     Sfx.click();
-    if (locked) alert("Nejdřív poraz ostatní tři trenéry!");
+    if (locked) alert(lockReason);
     else startBattle(t.id);
   });
   fitMap();
@@ -288,8 +304,9 @@ let battle = null;
 // questions seen recently fade out so the same ones do not repeat battle after battle.
 function qWeight(cid, i) {
   const weak = isWeak(cid, i);
-  let w = weak ? RULES.weakWeight : 1;
-  if (!weak && (save.seen || []).includes(qId(cid, i))) w *= 0.15;
+  const due = !weak && isDue(cid, i);
+  let w = weak ? RULES.weakWeight : due ? 2.5 : 1;
+  if (!weak && !due && (save.seen || []).includes(qId(cid, i))) w *= 0.15;
   return w;
 }
 function markSeen(cid, idx) {
@@ -446,6 +463,11 @@ function renderTeamDots() {
     d.className = "team-dot" + (battle.creatureHp[i] <= 0 ? " ko" : i === battle.teamIdx ? " current" : "");
     dots.appendChild(d);
   });
+  const alive = battle.creatureHp.filter((hp) => hp > 0).length;
+  const txt = document.createElement("span");
+  txt.className = "team-txt";
+  txt.textContent = alive + "/" + battle.trainer.team.length;
+  dots.appendChild(txt);
 }
 
 function activateCreature(first) {
@@ -458,6 +480,16 @@ function activateCreature(first) {
   $("enemy-name").textContent = cr.name;
   $("enemy-lv").textContent = Math.round(cr.hp / 5);
   $("enemy-topic").textContent = cr.topic;
+  // entrance quip bubble in the scene (cosmetic flavour only)
+  if (cr.cry) {
+    const scene = $("battle-scene");
+    scene.querySelectorAll(".cry-pop").forEach((n) => n.remove());
+    const c = document.createElement("div");
+    c.className = "cry-pop";
+    c.textContent = cr.name + ": „" + cr.cry + "“";
+    scene.appendChild(c);
+    setTimeout(() => c.remove(), 1700);
+  }
   save.dex[cid] = true; store();
   renderTeamDots();
   updateHpBars();
@@ -513,6 +545,7 @@ function renderQuestion(cid, idx) {
   $("q-type").className = "q-type t-" + q.type;
   $("q-okruh").textContent = "okruh " + q.okruh + " · " + (OKRUH_LABELS[q.okruh] || "");
   $("question-text").textContent = q.q;
+  srAnnounce((TYPE_LABELS[q.type] || "Otázka") + ": " + q.q);
   const oldImg = document.querySelector("#question-card .question-img");
   if (oldImg) oldImg.remove();
   const oldTable = document.querySelector("#question-card .q-table-wrap");
@@ -598,7 +631,9 @@ function handleCorrect() {
   battle.streak++;
   battle.bestStreak = Math.max(battle.bestStreak, battle.streak);
   const crit = battle.streak >= 3;
-  const dmg = RULES.baseDamage + Math.ceil(battle.clickFrac * RULES.timeBonusMax) + (crit ? RULES.streakBonus : 0);
+  const tBonus = Math.ceil(battle.clickFrac * RULES.timeBonusMax);
+  const dmg = RULES.baseDamage + tBonus + (crit ? RULES.streakBonus : 0);
+  srAnnounce("Správně. Poškození " + dmg + ".");
   const teamIdx = battle.teamIdx;
   battle.creatureHp[teamIdx] = Math.max(0, battle.creatureHp[teamIdx] - dmg);
   const wasWeak = isWeak(battle.current.cid, battle.current.idx);
@@ -615,6 +650,7 @@ function handleCorrect() {
     spawnImpact(enemySprite, crit ? "#ffd24a" : "#e8836f");
     if (crit) { spawnDmg(enemySprite, "Kritický zásah! +" + RULES.streakBonus, false, "crit-label"); Sfx.crit(); }
     else Sfx.hit();
+    if (!crit && tBonus >= 10) spawnDmg(enemySprite, "Rychlá odpověď +" + tBonus, false, "crit-label");
     if (wasWeak && !weakLeft) { spawnDmg(enemySprite, "Slabé místo vyčištěno!", false, "crit-label"); Sfx.evolve(); }
     else if (wasWeak && weakLeft) spawnDmg(enemySprite, "Ještě 1 správně na vyčištění", false, "crit-label");
     battleFlash(crit ? "gold" : "white");
@@ -640,6 +676,7 @@ function handleWrong(cid, idx, q) {
   battle.playerHp = Math.max(0, battle.playerHp - hit);
   markAnswer(cid, idx, false);
   battle.missed.set(qId(cid, idx), { cid, idx, chosen: Math.max(0, battle.clickChoice) });
+  srAnnounce("Špatně. Správná odpověď: " + q.options[q.correct] + ". " + (q.why || ""));
   Sfx.wrong();
   const enemySprite = $("enemy-creature");
   enemySprite.classList.add("lunge");
@@ -803,6 +840,7 @@ function endBattle(result) {
   }
   const mastered = result === "win" && TRAINERS.every((tr) => save.badges.includes(tr.id));
   if (mastered) save.champion = true;
+  srAnnounce(result === "win" ? "Vítězství!" : "Porážka. Tvůj parťák omdlel.");
   store();
   renderEnd(result, firstWin);
   if (mastered) {
@@ -857,6 +895,7 @@ function renderEnd(result, firstWin) {
   if (result === "win") {
     html += `<img class="end-icon" src="assets/icons/trophy.png" alt=""><div class="end-title">Vítězství!</div>`;
     html += `<div class="end-sub">Porazil jsi tým: ${t.name}</div>`;
+    if (t.winLine) html += `<div class="end-quote">„${esc(t.winLine)}“ — ${esc(surname(t))}</div>`;
     if (firstWin && save.evolution > 0) {
       html += `<img class="intro-sprite evo-glow" src="${EVO[save.evolution].sprite}" alt="">` +
         `<div class="end-sub"><strong>${EVO[save.evolution - 1].name} se vyvinul v ${EVO[save.evolution].name}!</strong> (max HP nyní ${EVO[save.evolution].maxHp})</div>`;
@@ -869,6 +908,7 @@ function renderEnd(result, firstWin) {
   } else {
     html += `<img class="end-icon" src="assets/icons/sleep.png" alt=""><div class="end-title">Tvůj ${EVO[save.evolution].name} omdlel…</div>`;
     html += `<div class="end-sub">${t.name} tě porazil. Projdi si chyby a zkus to znovu!</div>`;
+    if (t.loseLine) html += `<div class="end-quote">„${esc(t.loseLine)}“ — ${esc(surname(t))}</div>`;
   }
   html += `<div class="end-stats">
     <div class="stat-pill">Přesnost<b>${acc} %</b></div>
@@ -921,8 +961,8 @@ function confetti(n) {
   setTimeout(() => layer.remove(), 6000);
 }
 
-/* ================= Multidex: every creature met in battle -> its seen questions one by one ================= */
-let dexSel = { cid: null, i: 0, ids: [] };
+/* ================= Multidex: creature decks, weak-questions deck, stats ================= */
+let dexSel = { items: [], i: 0, deckName: "", cid: null };
 
 function dexQuestionIds(cid) {
   const asked = save.asked || {};
@@ -989,30 +1029,50 @@ function renderDex() {
       list.appendChild(row);
     });
   });
+  // weak-questions deck shortcut (replaces the old standalone training mode, now inside Multidex)
+  const weakN = allWeak().length;
+  const wb = $("btn-dex-weak");
+  wb.classList.toggle("hidden", !weakN);
+  if (weakN) $("dex-weak-label").textContent = `Slabá místa (${weakN})`;
   go("dex");
 }
 
 function openDexReview(cid, i) {
-  const ids = dexQuestionIds(cid);
-  dexSel = { cid, i: Math.max(0, Math.min(ids.length - 1, i)), ids };
+  const items = dexQuestionIds(cid).map((idx) => ({ cid, idx }));
+  showReview({ items, i: Math.max(0, Math.min(items.length - 1, i)), deckName: CREATURES[cid].name, cid });
+}
+function openWeakDeck() {
+  const items = allWeak().sort((a, b) => {
+    const qa = QUESTIONS[a.cid][a.idx], qb = QUESTIONS[b.cid][b.idx];
+    const ea = save.wrong[qId(a.cid, a.idx)] || {}, eb = save.wrong[qId(b.cid, b.idx)] || {};
+    return (qb.okruh - qa.okruh) || ((eb.w || 0) - (ea.w || 0));
+  });
+  if (!items.length) return;
+  showReview({ items, i: 0, deckName: "Slabá místa", cid: items[0].cid });
+}
+function showReview(state) {
+  dexSel = state;
   $("dex-main").classList.add("hidden");
   $("dex-review").classList.remove("hidden");
   renderDexReview();
 }
 
 function renderDexReview() {
-  const { cid, i, ids } = dexSel;
-  const cr = CREATURES[cid];
+  const { items, i, deckName, cid } = dexSel;
   const card = $("rev-card");
-  $("rev-counter").textContent = ids.length ? `Otázka ${i + 1} / ${ids.length} · ${cr.name}` : cr.name;
-  if (!ids.length) {
+  const cur = items[i];
+  const curCid = cur ? cur.cid : cid;
+  const cr = CREATURES[curCid];
+  const prefix = deckName === "Slabá místa" ? "Slabá místa" : cr.name;
+  $("rev-counter").textContent = items.length ? `Otázka ${i + 1} / ${items.length} · ${prefix}` : cr.name;
+  if (!items.length) {
     card.innerHTML = `<div class="rev-head"><img src="${cr.sprite}" alt=""><div><b>${cr.name}</b><span>${cr.topic}</span></div></div>` +
       `<p class="rev-empty">Zatím jsi od tohoto tvora žádnou otázku neviděl. Bojuj s ním a jeho otázky se tu objeví.</p>`;
     $("btn-rev-prev").disabled = true;
     $("btn-rev-next").disabled = true;
     return;
   }
-  const q = QUESTIONS[cid][ids[i]];
+  const q = QUESTIONS[curCid][cur.idx];
   const letters = "ABCD";
   card.innerHTML =
     `<div class="rev-head"><img src="${cr.sprite}" alt=""><div><b>${cr.name}</b><span>${cr.topic}</span></div></div>` +
@@ -1028,7 +1088,70 @@ function renderDexReview() {
     (q.why ? `<div class="rev-why-box"><img src="assets/icons/bulb.png" alt=""><span>${esc(q.why)}</span></div>` : "");
   card.scrollTop = 0;
   $("btn-rev-prev").disabled = i <= 0;
-  $("btn-rev-next").disabled = i >= ids.length - 1;
+  $("btn-rev-next").disabled = i >= items.length - 1;
+}
+
+/* ================= stats screen: accuracy per circuit / trainer / task type + save export ================= */
+function qResult(cid, i) {
+  const id = qId(cid, i);
+  if (isWeak(cid, i)) return "w";
+  if (save.wrong[id] || (save.asked || {})[id]) return "c";
+  return "u";
+}
+function statRow(label, tot, c, w) {
+  const pc = tot ? (c / tot) * 100 : 0, pw = tot ? (w / tot) * 100 : 0;
+  const acc = (c + w) ? Math.round((c / (c + w)) * 100) : null;
+  return `<div class="st-row"><div class="st-label"><span>${esc(label)}</span><b>${c}/${c + w}${acc != null ? " · " + acc + " %" : ""}</b></div>` +
+    `<div class="dex-bar"><span class="db-c" style="width:${pc.toFixed(1)}%"></span><span class="db-w" style="width:${pw.toFixed(1)}%"></span><span class="db-u"></span></div></div>`;
+}
+function renderStats() {
+  const body = $("stats-body");
+  const all = [];
+  Object.keys(QUESTIONS).forEach((cid) => QUESTIONS[cid].forEach((q, i) => all.push({ cid, i, q })));
+  const tally = (arr) => { let c = 0, w = 0; arr.forEach((it) => { const r = qResult(it.cid, it.i); if (r === "c") c++; else if (r === "w") w++; }); return { c, w, n: arr.length }; };
+  let html = "";
+  // per circuit (okruhy 1-11)
+  html += `<h3 class="st-h"><img class="inline-icon" src="assets/icons/book.png" alt="">Okruhy ke zkoušce</h3>`;
+  Object.keys(OKRUH_LABELS).forEach((k) => {
+    const arr = all.filter((it) => String(it.q.okruh) === k);
+    const t = tally(arr);
+    html += statRow(`${k}. ${OKRUH_SHORT[k] || OKRUH_LABELS[k]}`, t.n, t.c, t.w);
+  });
+  // per trainer
+  html += `<h3 class="st-h"><img class="inline-icon" src="assets/icons/badge.png" alt="">Trenéři</h3>`;
+  TRAINERS.forEach((tr) => {
+    const arr = all.filter((it) => tr.team.includes(it.cid));
+    const t = tally(arr);
+    html += statRow(surname(tr), t.n, t.c, t.w);
+  });
+  // per task type
+  html += `<h3 class="st-h"><img class="inline-icon" src="assets/icons/bulb.png" alt="">Typy úloh</h3>`;
+  Object.keys(TYPE_LABELS).forEach((k) => {
+    const arr = all.filter((it) => it.q.type === k);
+    if (!arr.length) return;
+    const t = tally(arr);
+    html += statRow(TYPE_LABELS[k], t.n, t.c, t.w);
+  });
+  const weakN = allWeak().length;
+  html += `<p class="st-note">${weakN ? `Slabá místa: ${weakN} — najdeš je v Multidexu pod tlačítkem „Slabá místa“.` : "Žádná slabá místa. Skvělá práce!"} Vypnuté otázky (·) jsi ještě v souboji neviděl.</p>`;
+  body.innerHTML = html;
+  go("stats");
+}
+function exportSave() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(save))));
+  window.prompt("Zkopíruj si kód postupu (funguje i na jiném zařízení):", code);
+}
+function importSave() {
+  const raw = window.prompt("Vlož kód postupu:");
+  if (!raw) return;
+  try {
+    const obj = JSON.parse(decodeURIComponent(escape(atob(raw.trim()))));
+    if (!obj || typeof obj !== "object" || !Array.isArray(obj.badges)) throw new Error("bad");
+    save = Object.assign(defaultSave(), obj);
+    store();
+    alert("Postup načten.");
+    location.reload();
+  } catch { alert("Neplatný kód postupu."); }
 }
 
 /* ================= debug (?debug=1) ================= */
@@ -1188,9 +1311,14 @@ document.addEventListener("DOMContentLoaded", () => {
     Sfx.click(); dexSel.i--; renderDexReview();
   });
   $("btn-rev-next").addEventListener("click", () => {
-    if (dexSel.i >= dexSel.ids.length - 1) return;
+    if (dexSel.i >= dexSel.items.length - 1) return;
     Sfx.click(); dexSel.i++; renderDexReview();
   });
+  $("btn-dex-weak").addEventListener("click", () => { Sfx.click(); openWeakDeck(); });
+  $("btn-stats").addEventListener("click", () => { Sfx.click(); renderStats(); });
+  $("btn-stats-back").addEventListener("click", () => { Sfx.click(); renderDex(); });
+  $("btn-export").addEventListener("click", () => { Sfx.click(); exportSave(); });
+  $("btn-import").addEventListener("click", () => { Sfx.click(); importSave(); });
   $("btn-flee").addEventListener("click", () => {
     if (!battle) return go("map");
     clearInterval(battle.timer);
@@ -1215,5 +1343,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (location.search.includes("debug=1")) {
     // wait for question scripts to load
     setTimeout(runDebug, 200);
+  }
+  // PWA: installable + offline fallback (network-first, cache fallback)
+  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 });

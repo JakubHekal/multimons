@@ -470,9 +470,9 @@ Object.assign(window.MMQ_EXAM, {
   ],
   faktorak: [
     ...(window.MMQ_EXAM.faktorak || []),
-    { okruh: 9, type: "vypocet", q: "Standardizovaný příznak má faktorové zátěže λ1 = 0,7 a λ2 = 0,5. Jaká je jeho komunalita?",
-      options: ["0,74", "1,20", "0,26", "0,35"], correct: 0,
-      why: "Komunalita h² = λ1² + λ2² = 0,49 + 0,25 = 0,74. Zbytek do 1 (0,26) je rozptyl specifického faktoru." },
+    { okruh: 9, type: "vypocet", q: "Standardizovaný příznak má komunalitu 0,82 a zátěž na prvním faktoru 0,70. Jaká je jeho zátěž na druhém faktoru (přibližně)?",
+      options: ["0,57", "0,33", "0,70", "0,12"], correct: 0,
+      why: "h² = λ1² + λ2², tedy λ2² = 0,82 − 0,49 = 0,33 a λ2 ≈ 0,57." },
     { okruh: 9, type: "interpretace", q: "Při dvoufaktorovém modelu je komunalita příznaku 0,74. Co to znamená?",
       options: [
         "Společné faktory vysvětlují 74 % rozptylu příznaku, zbytek 26 % je specifický faktor.",
@@ -629,4 +629,27 @@ Object.assign(window.MMQ_EXAM, {
       ], correct: 0,
       why: "V jádrovém prostoru nelze přímo odečíst průměr. Centrování se provede úpravou jádrové matice (dvojité centrování) ještě před vlastním rozkladem." },
   ],
-})
+});
+
+// multi-step calculation & table tasks (exam-style numeric chains)
+window.MMQ_EXAM.kmeansk.push({ okruh: 5, type: "vypocet",
+  q: "Body na přímce: 1, 2, 9, 10. Inicializační centroidy jsou 1 a 10. Jaké jsou centroidy po prvním kroku k-means?",
+  options: ["1,5 a 9,5", "2,0 a 9,0", "1,0 a 10,0", "5,5 a 5,5"], correct: 0,
+  why: "Body 1 a 2 jsou blíž centroidu 1 (nový průměr 1,5), body 9 a 10 blíž centroidu 10 (nový průměr 9,5)." });
+window.MMQ_EXAM.korelacka.push({ okruh: 4, type: "vypocet",
+  q: "Čtyři hodnoty 1, 3, 5, 7 mají průměr 4 a směrodatnou odchylku 2,45. Jaká jsou z-skóre hodnot 1 a 7?",
+  options: ["−1,22 a +1,22", "−1,00 a +1,00", "−1,56 a +1,56", "−3,00 a +3,00"], correct: 0,
+  why: "z = (x − 4)/2,45: (1 − 4)/2,45 ≈ −1,22; (7 − 4)/2,45 ≈ +1,22. Hodnoty leží symetricky kolem průměru." });
+window.MMQ_EXAM.shlukosaur.push({ okruh: 5, type: "tabulka",
+  q: "Tabulka souřadnic tří bodů. Která dvojice má nejmenší euklidovskou vzdálenost?",
+  table: { head: ["Bod", "x", "y"], rows: [["A", "0", "0"], ["B", "2", "1"], ["C", "5", "5"]] },
+  options: ["A–B (≈ 2,24)", "B–C (5,00)", "A–C (≈ 7,07)", "Všechny stejně"], correct: 0,
+  why: "d(A,B) = √(2² + 1²) = √5 ≈ 2,24; d(B,C) = √(3² + 4²) = 5; d(A,C) = √(5² + 5²) ≈ 7,07. Nejblíž jsou A a B." });
+window.MMQ_EXAM.eigenvalor.push({ okruh: 8, type: "vypocet",
+  q: "Centrovaná matice X má n = 10 objektů a největší dvě singulární čísla σ1 = 6 a σ2 = 3. Jaká jsou první dvě vlastní čísla kovarianční matice S = XᵀX/(n − 1)?",
+  options: ["4 a 1", "6 a 3", "3,6 a 1,8", "36 a 9"], correct: 0,
+  why: "λi = σi²/(n − 1): λ1 = 36/9 = 4, λ2 = 9/9 = 1." });
+window.MMQ_EXAM.manovalek.push({ okruh: 2, type: "vypocet",
+  q: "Hotellingovu statistiku T² = 12 (p = 3 příznaky, celkem n = 34 objektů) převedeme na F = (n − p − 1)/(p(n − 2)) · T². Jaká je hodnota F?",
+  options: ["3,75", "0,31", "1,50", "12,0"], correct: 0,
+  why: "F = (34 − 3 − 1)/(3 · 32) · 12 = 30/96 · 12 = 3,75." });

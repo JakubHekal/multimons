@@ -88,3 +88,14 @@ materials/            zdrojové PDF/cvika/fotky (nepatří do deploye)
 ## Licence
 
 Kód a generované assety CC0. Monstra z CC0 balíčku „50+ Monsters Pack 2D“ od isaiah658 (OpenGameArt). Font Pixelify Sans pod SIL OFL 1.1. Fotky vyučujících: pixelizované portréty z `materials/images/`, před veřejným sdílením je potřeba jejich souhlas. Viz `assets/credits.md`.
+
+## Co je nového (v9)
+
+- **Boss gate**: Petrov (Filipenská) se odemkne až po 3 odznacích **a** sesbírání všech 9 pohlednic z Brna; důvod zamčení se zobrazí v panelu gymu.
+- **Spaced repetition**: vyčištěná otázka se po 5 dalších soubojích znovu připomene (váha ×2,5), správná odpověď časovač resetuje, chyba ji vrací mezi slabá místa.
+- **Multidex rozšířen**: tlačítko „Slabá místa (N)“ otevře jeden průchod všemi slabými otázkami napříč tvory (se správnou odpovědí a vysvětlením) a tlačítko „Statistiky“ zobrazí úspěšnost po okruzích 1–11, trenérech a typech úloh (pruhy správně / chybně / zbývá).
+- **Export / Import postupu**: ve Statistikách kódem (base64 JSON) pro přenos mezi zařízeními.
+- **Přístupnost**: `aria-live` hlášení otázek, správných/špatných odpovědí a výsledku; `:focus-visible` obrysy; `prefers-reduced-motion` vypne animace.
+- **Battle flavour**: vstupní hláška každého tvora (`cry`), štítek „Rychlá odpověď +X“ při rychlé správné odpovědi, počet zbývajících tvorů `N/M` u týmových teček, hlášky trenérů po výhře/prohře na konci souboje.
+- **PWA**: `manifest.webmanifest`, `sw.js` (network-first + offline cache), ikony `app-192/512.png` — hru lze nainstalovat a hrát offline.
+- **Otázky**: 237 celkem; 15 vizuálních otázek (přibyly kumulativní rozptyl, heatmapa zátěží, korelační heatmapa, srovnání perplexity a `n_neighbors`) a 5 vícekrokových výpočtů/tabulek (k-means krok, z-skóre dvojice, vzdálenostní tabulka, σ→λ, Hotelling F). `node tools/audit_questions.js` hlídá schéma, přesné i přibližné duplicity kořenů otázek (Jaccard ≥ 0,6) a pokrytí okruhů/typů; `node tools/audit_lengths.js --strict` délkovou zaujatost.

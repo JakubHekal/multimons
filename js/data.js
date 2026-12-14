@@ -17,22 +17,22 @@ const ACCENTS = {
 
 const CREATURES = {
   // tým Aleksandrenka (cvičení: průzkum, předzpracování, testy)
-  korelacka:  { name: "Korelačka",  topic: "průzkumová analýza a vztahy příznaků", hp: 70, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b" },
-  standardak: { name: "Z-skorec",     topic: "výpočty: standardizace a normalizace",  hp: 70, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9" },
-  manovalek:  { name: "Mantova",      topic: "ANOVA a MANOVA",                       hp: 70, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860" },
+  korelacka:  { name: "Korelačka",  topic: "průzkumová analýza a vztahy příznaků", hp: 70, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b", cry: "Korelace není náhoda!" },
+  standardak: { name: "Z-skorec",     topic: "výpočty: standardizace a normalizace",  hp: 70, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9", cry: "Z-skóre tě dostane na kolena!" },
+  manovalek:  { name: "Mantova",      topic: "ANOVA a MANOVA",                       hp: 70, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860", cry: "Skupiny se liší — to ti potvrdí ANOVA!" },
   // tým Smíška (cvičení: ordinační a shluková analýza)
-  pcardo:     { name: "PéCépÁv",    topic: "PCA a Kernel PCA prakticky",          hp: 70, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b" },
-  kmeansk:    { name: "Kmejval",    topic: "k-means, DBSCAN, hierarchie",         hp: 70, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441" },
-  umapetak:   { name: "UMAPuma",    topic: "t-SNE a UMAP prakticky",               hp: 70, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1" },
+  pcardo:     { name: "PéCépÁv",    topic: "PCA a Kernel PCA prakticky",          hp: 70, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b", cry: "Hlavní komponenta míří na tebe!" },
+  kmeansk:    { name: "Kmejval",    topic: "k-means, DBSCAN, hierarchie",         hp: 70, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441", cry: "Kolik shluků? Uhodni k!" },
+  umapetak:   { name: "UMAPuma",    topic: "t-SNE a UMAP prakticky",               hp: 70, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1", cry: "Sousedství se nezapomíná!" },
   // tým Plešingera (teorie předzpracování a shlukování)
-  transformon:{ name: "Boxcox",     topic: "transformace a převody dat",          hp: 80, sprite: "assets/sprites/transformon.png", accent: "#c98a4b" },
-  nulohlav:   { name: "NaNdu",      topic: "chybějící data a odlehlé hodnoty",     hp: 80, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a" },
-  shlukosaur: { name: "Shlukosaur", topic: "shluková analýza: metriky a validace", hp: 80, sprite: "assets/sprites/shlukosaur.png", accent: "#7aa860" },
+  transformon:{ name: "Boxcox",     topic: "transformace a převody dat",          hp: 80, sprite: "assets/sprites/transformon.png", accent: "#c98a4b", cry: "Tvoje data čeká transformace!" },
+  nulohlav:   { name: "NaNdu",      topic: "chybějící data a odlehlé hodnoty",     hp: 80, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a", cry: "Chybí ti něco? Chybí ti hodnota!" },
+  shlukosaur: { name: "Shlukosaur", topic: "shluková analýza: metriky a validace", hp: 80, sprite: "assets/sprites/shlukosaur.png", accent: "#7aa860", cry: "Dendrogram tě rozdělí!" },
   // BOSS tým Filipenské (nejtěžší)
-  eigenvalor: { name: "Eigenbýk",   topic: "PCA, rozklady matic, vlastní čísla",   hp: 90, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1" },
-  faktorak:   { name: "Faktorožec", topic: "faktorová analýza",                    hp: 90, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441" },
-  tsnezka:    { name: "t-SNEžka",   topic: "t-SNE a manifold learning",            hp: 90, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9" },
-  multivarion:{ name: "Multivaran", topic: "mix celého kurzu — zkouškový styl",    hp: 95, sprite: "assets/sprites/multivarion.png",accent: "#b8860b" },
+  eigenvalor: { name: "Eigenbýk",   topic: "PCA, rozklady matic, vlastní čísla",   hp: 90, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1", cry: "Vlastní vektor, vlastní směr, vlastní výhra!" },
+  faktorak:   { name: "Faktorožec", topic: "faktorová analýza",                    hp: 90, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441", cry: "Rotací faktorů tě odzbrojím!" },
+  tsnezka:    { name: "t-SNEžka",   topic: "t-SNE a manifold learning",            hp: 90, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9", cry: "Perplexita ti zamotá hlavu!" },
+  multivarion:{ name: "Multivaran", topic: "mix celého kurzu — zkouškový styl",    hp: 95, sprite: "assets/sprites/multivarion.png",accent: "#b8860b", cry: "Zkouškový mix. Všechno najednou!" },
 };
 
 const TRAINERS = [
@@ -45,6 +45,8 @@ const TRAINERS = [
     accent: ACCENTS.aleksandrenko,
     power: 12,
     intro: "Tak ty chceš zkoumat data? Nejdřív si promluvme o průzkumu!",
+    winLine: "Průzkum zvládnutý. Jdi dál, než tě přejede ANOVA.",
+    loseLine: "Základy jsou základ. Vrať se k histogramům a zkus to znovu!",
     team: ["korelacka", "standardak", "manovalek"],
   },
   {
@@ -56,6 +58,8 @@ const TRAINERS = [
     accent: ACCENTS.smisek,
     power: 15,
     intro: "Počítačová cvičení jsou můj svět. Ukaž, co si pamatuješ!",
+    winLine: "Cvičení zvládnuté — matice se ti nerozsypou.",
+    loseLine: "Vrať se k cvičením a zkus to znovu!",
     team: ["pcardo", "kmeansk", "umapetak"],
   },
   {
@@ -67,6 +71,8 @@ const TRAINERS = [
     accent: ACCENTS.plesinger,
     power: 18,
     intro: "Data musíš nejdřív pořádně předzpracovat. Jinak nemáš šanci!",
+    winLine: "Předzpracování i shluky dobré. Jsi připravený dál.",
+    loseLine: "Bez předzpracování to nepůjde. Zkus to znovu!",
     team: ["transformon", "nulohlav", "shlukosaur"],
   },
   {
@@ -78,6 +84,8 @@ const TRAINERS = [
     accent: ACCENTS.filipenska,
     power: 24,
     intro: "Gratuluji, došel jsi až ke mně. Tady už žádné slitování nenajdeš.",
+    winLine: "Gratuluji, zvládl jsi celý kurz. U ústní zkoušky se uvidíme.",
+    loseLine: "Ještě ne. Vrať se k rozkladům a faktorům a přijď znovu.",
     team: ["eigenvalor", "faktorak", "tsnezka", "multivarion"],
     boss: true,
   },

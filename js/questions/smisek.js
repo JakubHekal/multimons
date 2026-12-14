@@ -47,15 +47,15 @@ Object.assign(window.MMQ, {
       ],
       correct: 3,
       why: "Kaiserovo kritérium na korelační matici ponechává komponenty s vlastním číslem větším než 1, tedy zde první tři (3,97 | 1,64 | 1,14)." },
-    { q: "Objekt má souřadnice x = [0,6 | 1,4] a první transformační vektor je v1 = [0,7071 | 0,7071]. Jaká je hodnota první hlavní komponenty tohoto objektu?",
+    { q: "Jak se vypočte matice skóre Z všech objektů v PCA z centrované matice dat X_c a matice transformačních vektorů V (sloupce tvoří v1, v2, …)?",
       options: [
-        "1,4",
-        "0,6",
-        "2,0",
-        "-1,4"
+        "Z = X_c · V",
+        "Z = V · X_cᵀ",
+        "Z = X_c + V",
+        "Z = X_c⁻¹ · Vᵀ"
       ],
       correct: 0,
-      why: "Skóre první komponenty je skalární součin 0,6·0,7071 + 1,4·0,7071 = 2·0,7071 ≈ 1,4." },
+      why: "Skóre objektů jsou projekce centrovaných dat na transformační vektory: Z = X_c V, takže každý sloupec Z vznikne skalárním součinem X_c s příslušným vektorem vk." },
     { q: "Při ověření ortonormality vlastních vektorů v PCA: jaký je vzájemný skalární součin dvou různých vlastních vektorů a jakou mají velikost?",
       options: [
         "Skalární součin 1 a velikost 0",
@@ -224,15 +224,15 @@ Object.assign(window.MMQ, {
       ],
       correct: 1,
       why: "t-SNE nastaví hyperparametry, náhodně inicializuje Y, spočítá podobnosti p v původním a q v novém prostoru a poté iterativně upravuje Y podle gradientu ztrátové funkce." },
-    { q: "Jak interpretovat velikosti shluků a vzdálenosti mezi shluky ve výsledné mapě t-SNE?",
+    { q: "Ve výstupu UMAP vidíš několik shluků. Jak interpretovat vzdálenosti mezi nimi?",
       options: [
-        "Obě mají přímý význam: větší shluk je více početný a vzdálenější shluky jsou opravdu vzdálenější",
-        "Nemají spolehlivý význam: t-SNE přednostně zachovává blízká sousedství, ne globální vzdálenosti",
-        "Velikost shluku je relevantní, ale vzdálenost mezi shluky spolehlivý význam nemá",
-        "Vzdálenost mezi shluky je relevantní, ale velikost shluku spolehlivý význam nemá"
+        "Přesně odpovídají vzdálenostem mezi objekty v původních datech",
+        "Orientačně: blízké shluky bývají podobné, přesná míra to není",
+        "Větší vzdálenost vždy znamená více objektů ve shluku",
+        "Vzdálenosti mezi shluky UMAP vůbec nezobrazuje, jen barvy"
       ],
       correct: 1,
-      why: "t-SNE roztahuje hustší shluky a stlačuje rozsáhlejší, takže velikosti shluků i vzdálenosti mezi nimi ve výsledné mapě nemusí být relevantní." },
+      why: "UMAP se snaží zachovat i část globální struktury, ale vzdálenosti v mapě jsou jen orientační: blízké shluky mohou být podobné, přesné měřítko to není." },
     { q: "Jaké rozdělení používá t-SNE pro měření podobností ve výsledné (nízko dimenzionální) mapě a jaký problém tím řeší?",
       options: [
         "Gaussovo rozdělení: problém pomalé konvergence gradientního sestupu",

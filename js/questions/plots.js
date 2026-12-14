@@ -152,3 +152,51 @@ window.MMQ_PLOT_QUESTIONS = {
     }
   ]
 }
+
+// second wave of visual questions (higher circuits: PCA, matrices, relation heatmap, t-SNE, UMAP)
+window.MMQ_PLOT_QUESTIONS.pcardo.push({
+  okruh: 6, type: "graf",
+  q: "Graf ukazuje vysvětlený rozptyl jednotlivých komponent a jeho kumulativní součet. Kolik komponent stačí k vysvětlení alespoň 80 % rozptylu?",
+  img: "assets/plots/pcardo_cumvar.png",
+  imgAlt: "Sloupcový graf vysvětleného rozptylu s kumulativní čárou a linií 80 %",
+  options: ["3 komponenty", "2 komponenty", "4 komponenty", "5 komponent"],
+  correct: 0,
+  why: "Kumulativní čára dosáhne 80 % přesně u třetí komponenty (40 + 24 + 16 = 80 %)."
+});
+window.MMQ_PLOT_QUESTIONS.eigenvalor.push({
+  okruh: 8, type: "graf",
+  q: "Heatmapa zátěží pěti příznaků na PC1 a PC2. Který příznak má nejvyšší zátěž na PC1?",
+  img: "assets/plots/eigenvalor_loadings.png",
+  imgAlt: "Heatmapa zátěží příznaků Věk, HR, QRSd, AreaQRS, EDYS na PC1 a PC2",
+  options: ["QRSd", "AreaQRS", "Věk", "EDYS"],
+  correct: 0,
+  why: "Na PC1 mají nejvyšší zátěže QRSd (0,85) a AreaQRS (0,80); nejvyšší jednotlivě je QRSd. Věk a HR sytí hlavně PC2."
+});
+window.MMQ_PLOT_QUESTIONS.korelacka.push({
+  okruh: 4, type: "graf",
+  q: "Korelační matice čtyř příznaků. Která dvojice má nejsilnější zápornou korelaci?",
+  img: "assets/plots/korelacka_heatmap.png",
+  imgAlt: "Heatmapa korelační matice příznaků A, B, C a D",
+  options: ["C a D", "A a B", "A a C", "B a D"],
+  correct: 0,
+  why: "Hodnota −0,74 mezi C a D je jediná výrazně záporná; A a B mají naopak silnou kladnou korelaci 0,82."
+});
+window.MMQ_PLOT_QUESTIONS.tsnezka.push({
+  okruh: 10, type: "graf",
+  q: "Dvě mapy t-SNE téhož souboru s různou perplexitou. Co platí o levé mapě (perplexita = 3)?",
+  img: "assets/plots/tsnezka_perplexity.png",
+  imgAlt: "Dvě mapy t-SNE vedle sebe: levá s perplexitou 3, pravá s perplexitou 40",
+  options: ["Roztříštěné ostrůvky — příliš lokální", "Hladké velké shluky — globální pohled", "Lineární projekce původních dat", "Perplexita výsledek neovlivní"],
+  correct: 0,
+  why: "Malá perplexita (3) se dívá jen na velmi blízké sousedy, proto se mapa rozpadá na mnoho malých ostrůvků. Pravá mapa s perplexitou 40 je plynulejší."
+});
+window.MMQ_PLOT_QUESTIONS.umapetak = window.MMQ_PLOT_QUESTIONS.umapetak || [];
+window.MMQ_PLOT_QUESTIONS.umapetak.push({
+  okruh: 11, type: "graf",
+  q: "Dvě mapy UMAP téhož souboru. Levá vznikla s n_neighbors = 5, pravá s n_neighbors = 50. Které tvrzení platí?",
+  img: "assets/plots/umapetak_neighbors.png",
+  imgAlt: "Dvě mapy UMAP vedle sebe: levá s n_neighbors 5, pravá s n_neighbors 50",
+  options: ["Levá zdůrazňuje lokální strukturu a ostrůvky", "Levá je plynulejší a globálnější než pravá", "Obě mapy jsou lineární projekce vstupu", "n_neighbors je počet shluků, které UMAP najde"],
+  correct: 0,
+  why: "Malé n_neighbors (5) se dívá na úzké okolí: vzniká víc drobných ostrůvků a lokálních vztahů. Velké n_neighbors (50) vede k plynulejšímu, globálnějšímu obrazu."
+});
