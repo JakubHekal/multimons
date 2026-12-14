@@ -541,6 +541,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 
 /* ---------- question card: GBA dialog box + 2x2 move buttons ---------- */
 .question-card {
+  position: relative;
   background: var(--paper);
   padding: 10px 11px 8px;
   outline: 3px solid #fff;
@@ -645,7 +646,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .btn.continue:active { transform: translate(3px, 3px); box-shadow: none; }
 /* explanation pops over the card bottom so it never shifts the layout */
 #screen-battle .why-toast {
-  position: absolute; left: 10px; right: 10px; bottom: 8px; margin: 0; z-index: 30;
+  position: absolute; left: 6px; right: 6px; bottom: 6px; margin: 0; z-index: 30;
   box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px var(--ink);
 }
 #training-card .why-toast {
@@ -1089,3 +1090,139 @@ body.readable .move-key { font-size: 12px; }
   .map-hero b { font-size: 12px; }
   .map-hero span { font-size: 9.5px; }
 }
+
+/* ---------- audit fixes ---------- */
+
+/* 2+5: plot/table media mode — flat slim HP bar (no theme star dots peeking above plates), larger readable tables */
+#screen-battle.media .battle-scene { background-image: none; }
+#screen-battle.media .question-card { padding: 10px 11px 9px; }
+#screen-battle.media .question-text { font-size: 19px; margin-bottom: 5px; }
+#screen-battle.media .q-table { font-size: 16px; }
+#screen-battle.media .q-table th, #screen-battle.media .q-table td { padding: 3px 8px; }
+#screen-battle.media.tight .q-table { font-size: 14.5px; }
+#screen-battle.media.tight .q-table th, #screen-battle.media.tight .q-table td { padding: 2px 6px; }
+#screen-battle.media .answer-btn { min-height: 48px; font-size: 16px; padding: 5px 7px 5px 6px; }
+#screen-battle.media .answer-btn.long { font-size: 14.5px; }
+#screen-battle.media .answer-btn.xlong { font-size: 13px; }
+@media (min-width: 700px) {
+  #screen-battle.media .battle-scene { height: 62px; }
+  #screen-battle.media .question-text { font-size: 21px; }
+  #screen-battle.media .q-table { font-size: 18px; }
+  #screen-battle.media .q-table th, #screen-battle.media .q-table td { padding: 4px 11px; }
+  #screen-battle.media.tight .q-table { font-size: 15.5px; }
+  #screen-battle.media .answer-btn { min-height: 54px; font-size: 17.5px; padding: 7px 9px 7px 8px; }
+}
+
+/* 3: tall phones — use the vertical room instead of leaving a dead band under the card */
+@media (min-width: 481px) and (max-width: 699px) and (min-height: 760px) {
+  #screen-battle { padding: 8px 12px 10px; }
+  #screen-battle .battle-scene { height: clamp(240px, 31dvh, 290px); margin-bottom: 10px; }
+  #screen-battle .question-card { padding: 12px 13px 10px; }
+  #screen-battle .timer-wrap { height: 14px; margin-bottom: 8px; }
+  #screen-battle .q-meta { margin-bottom: 6px; }
+  #screen-battle .question-text { font-size: 20px; line-height: 1.28; margin-bottom: 7px; }
+  #screen-battle .answer-grid { gap: 9px; }
+  #screen-battle .answer-btn { font-size: 17px; min-height: 56px; padding: 7px 9px 7px 7px; }
+  #screen-battle .answer-btn.long { font-size: 15.5px; }
+  #screen-battle .answer-btn.xlong { font-size: 14px; }
+  #screen-battle .move-key { width: 22px; height: 22px; line-height: 17px; font-size: 14px; }
+  #screen-battle .battle-foot { margin-top: 9px; }
+  #screen-battle .btn.flee { min-height: 42px; padding: 5px 14px; font-size: 16px; }
+  #screen-battle.media .battle-scene { height: 64px; }
+  #screen-battle.media .question-img { max-height: none; }
+}
+
+/* 1: landscape phones (short viewport) — slim HP bar + compact card; internal scroll only as last resort */
+@media (max-height: 520px) {
+  #screen-battle.active { overflow-y: auto; padding: 4px 10px 6px; }
+  #screen-battle .vs-banner { gap: 5px; padding: 6px 10px; }
+  #screen-battle .vs-enemy img { width: 32px; height: 51px; }
+  #screen-battle .vs-player img { width: 40px; height: 40px; }
+  #screen-battle .vs-top { gap: 8px; }
+  #screen-battle .vs-side { font-size: 12px; }
+  #screen-battle .vs-text { font-size: 34px; }
+  #screen-battle .vs-themes { padding: 3px 6px 4px; }
+  #screen-battle .vs-themes-title { font-size: 11.5px; margin-bottom: 2px; }
+  #screen-battle .vs-chip { font-size: 10.5px; padding: 0 4px; }
+  #screen-battle .vs-line { font-size: 12px; }
+  #screen-battle .vs-skip { font-size: 10px; }
+  #screen-battle .battle-scene { height: 46px; margin-bottom: 4px; background-image: none; }
+  #screen-battle .enemy-stage, #screen-battle .player-stage, #screen-battle .platform,
+  #screen-battle .plate-topic, #screen-battle .lv-tag, #screen-battle .hp-label,
+  #screen-battle .team-dots, #screen-battle .trainer-sprite { display: none; }
+  #screen-battle .enemy-side { top: 4px; left: 5px; right: auto; width: calc(55% - 8px); display: block; }
+  #screen-battle .player-side { top: 4px; left: auto; right: 5px; bottom: auto; width: calc(45% - 5px); display: block; }
+  #screen-battle .plate {
+    width: 100%; max-width: none; margin: 0; padding: 2px 5px 2px;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; overflow: hidden;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  #screen-battle .plate-head { flex: 0 0 auto; }
+  #screen-battle .creature-name { font-size: 14px; white-space: nowrap; }
+  #screen-battle .hp-row { flex: 1 1 auto; margin: 0; min-width: 30px; }
+  #screen-battle .hp-wrap { height: 9px; }
+  #screen-battle .plate-foot { flex: 0 0 auto; margin: 0; min-height: 0; }
+  #screen-battle .hp-text { font-size: 12px; white-space: nowrap; }
+  #screen-battle .question-card { padding: 5px 8px 5px; }
+  #screen-battle .q-meta { display: none; }
+  #screen-battle .timer-wrap { height: 6px; margin-bottom: 3px; }
+  #screen-battle .question-text { font-size: 15px; line-height: 1.15; margin-bottom: 3px; }
+  #screen-battle .question-img { max-height: 120px; width: auto; margin: 0 auto 3px; }
+  #screen-battle .q-table { font-size: 12.5px; }
+  #screen-battle .q-table th, #screen-battle .q-table td { padding: 0 5px; }
+  #screen-battle .q-table-wrap { margin-bottom: 3px; }
+  #screen-battle .answer-grid { gap: 4px; }
+  #screen-battle .answer-btn { font-size: 12.5px; min-height: 32px; padding: 1px 5px; line-height: 1.1; }
+  #screen-battle .answer-btn.long { font-size: 11.5px; }
+  #screen-battle .answer-btn.xlong { font-size: 11px; }
+  #screen-battle .move-key { width: 15px; height: 15px; line-height: 10px; font-size: 10px; }
+  #screen-battle .battle-foot { margin-top: 2px; }
+  #screen-battle .btn.flee { min-height: 28px; padding: 1px 9px; font-size: 13.5px; }
+  #screen-battle .key-hint { display: none; }
+  #screen-battle .why-toast { padding: 5px 8px; font-size: 13px; gap: 4px; }
+  #screen-battle .toast-icon { width: 24px; height: 24px; }
+  #screen-battle .btn.continue { min-height: 28px; padding: 1px 12px; font-size: 14px; }
+  /* media (plot/table) questions in landscape: keep the visual small enough to fit too */
+  #screen-battle.media .battle-scene, #screen-battle.media.tight .battle-scene { height: 42px; margin-bottom: 3px; }
+  #screen-battle.media .question-card, #screen-battle.media.tight .question-card { padding: 4px 7px 4px; }
+  #screen-battle.media .q-meta, #screen-battle.media.tight .q-meta { display: none; }
+  #screen-battle.media .question-text, #screen-battle.media.tight .question-text { font-size: 14px; line-height: 1.12; margin-bottom: 2px; }
+  #screen-battle.media .question-img, #screen-battle.media.tight .question-img { max-height: 92px; width: auto; margin: 0 auto 2px; }
+  #screen-battle.media .q-table, #screen-battle.media.tight .q-table { font-size: 12.5px; }
+  #screen-battle.media .q-table th, #screen-battle.media .q-table td,
+  #screen-battle.media.tight .q-table th, #screen-battle.media.tight .q-table td { padding: 0 5px; }
+  #screen-battle.media .q-table-wrap, #screen-battle.media.tight .q-table-wrap { margin-bottom: 3px; }
+  #screen-battle.media .answer-btn, #screen-battle.media.tight .answer-btn { font-size: 12.5px; min-height: 32px; padding: 1px 5px; }
+  #screen-battle.media .answer-btn.long, #screen-battle.media.tight .answer-btn.long { font-size: 11.5px; }
+  #screen-battle.media .answer-btn.xlong, #screen-battle.media.tight .answer-btn.xlong { font-size: 11px; }
+}
+
+/* 4: Multidex overview — bigger type and a 3-column grid on desktop */
+#screen-dex .dex-counts { font-size: 11px; }
+@media (min-width: 700px) {
+  #screen-dex .dex-sub { font-size: 14px; margin-bottom: 8px; }
+  #screen-dex .dex-list { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #screen-dex .dex-row { padding: 6px 8px 6px 6px; gap: 7px; }
+  #screen-dex .dex-name-row .dex-name { font-size: 17px; }
+  #screen-dex .dex-topic { font-size: 12.5px; }
+  #screen-dex .dex-count { font-size: 13px; }
+  #screen-dex .dex-bar { height: 12px; margin-top: 5px; }
+  #screen-dex .dex-counts { font-size: 12.5px; }
+  #screen-dex .screen-title { font-size: 28px; }
+}
+@media (max-width: 480px) {
+  #screen-dex .dex-name-row .dex-name { font-size: 15px; }
+  #screen-dex .dex-topic { font-size: 11px; }
+}
+
+/* 6: numbers in stat pills use clean sans so digits (9 vs 0) are unambiguous */
+.stat-pill b { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; }
+.win-stats .stat-pill b { font-size: 22px; }
+@media (min-width: 700px) { .win-stats .stat-pill b { font-size: 25px; } }
+
+/* 7: gym panel themes: full short list (never clamped) */
+.gym-themes { -webkit-line-clamp: unset !important; display: block !important; overflow: visible !important; }
+
+/* 8: win screen — content centred, no blank band above the buttons */
+.win-card { justify-content: center; justify-content: safe center; }
+.win-actions { margin-top: 6px; }

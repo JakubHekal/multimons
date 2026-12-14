@@ -57,6 +57,11 @@ function applyFont() { document.body.classList.toggle("readable", !!save.readabl
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // "Ing. Radovan Smíšek, Ph.D." -> "Smíšek" (strip academic titles, take the actual family name)
 const surname = (t) => t.name.replace(/,?\s*(Ph\.D\.|Ing\.|MSc\.|Bc\.)/g, "").trim().split(/\s+/).pop();
+// short circuit names for the compact gym panel on the map (full labels stay in the VS card chips)
+const OKRUH_SHORT = {
+  1: "Úvod a data", 2: "Rozdělení a testy", 3: "Předzpracování", 4: "Vztahy", 5: "Shlukování", 6: "PCA",
+  7: "Kernel PCA", 8: "Maticové rozklady", 9: "Faktorová analýza", 10: "t-SNE", 11: "UMAP",
+};
 // exam circuits (okruhy) covered by the trainer's team — shown before the battle starts
 function trainerOkruhy(t) {
   const set = new Set();
@@ -260,7 +265,7 @@ function renderMapPanel() {
       `<div class="gym-info">` +
         `<div class="gym-name">${t.name}</div>` +
         `<div class="gym-title">${t.title}</div>` +
-        `<div class="gym-themes"><b>Témata:</b> ${trainerOkruhy(t).map((k) => esc(OKRUH_LABELS[k] || "")).join(" · ")}</div>` +
+        `<div class="gym-themes"><b>Témata:</b> ${trainerOkruhy(t).map((k) => esc(OKRUH_SHORT[k] || OKRUH_LABELS[k] || "")).join(" · ")}</div>` +
         `<p class="gym-quip">${p.label}: ${p.quip}</p>` +
         `<div class="gym-team">${t.team.map((cid) => `<span class="team-mon"><img src="${CREATURES[cid].sprite}" alt="${CREATURES[cid].name}" title="${CREATURES[cid].name} — ${CREATURES[cid].topic}"><i>${CREATURES[cid].name}</i></span>`).join("")}</div>` +
         (weak ? `<span class="weak-chip"><img src="assets/icons/weak.png" alt="">${weak} slabá místa — vrací se v soubojích</span>` : "") +
