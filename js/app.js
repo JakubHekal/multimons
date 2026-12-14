@@ -357,6 +357,7 @@ function startBattle(trainerId) {
   // DOM setup
   const scene = $("battle-scene");
   scene.className = "battle-scene theme-" + trainer.theme;
+  $("screen-battle").classList.remove("media");
   $("enemy-trainer").src = trainer.sprite;
   $("enemy-trainer").alt = trainer.name;
   $("player-creature").src = evo.back;
@@ -497,6 +498,8 @@ function renderQuestion(cid, idx) {
   const q = QUESTIONS[cid][idx];
   battle.locked = false;
   $("question-card").classList.remove("wait-start");
+  // plot / table questions get the collapsed battlefield + full-width visual on phones
+  $("screen-battle").classList.toggle("media", !!(q.img || q.table));
   const weakNow = isWeak(cid, idx);
   $("q-weak").classList.toggle("hidden", !weakNow);
   $("question-card").classList.toggle("is-weak", weakNow);

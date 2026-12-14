@@ -569,7 +569,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 
 .question-text { font-size: 19px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
 .question-img {
-  display: block; max-width: 100%; max-height: 168px; margin: 0 auto 12px;
+  display: block; width: 100%; max-width: 420px; height: auto; max-height: none; margin: 2px auto 8px;
   background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   image-rendering: auto;
 }
@@ -988,4 +988,61 @@ body.readable .move-key { font-size: 12px; }
   .win-badge { width: 24px; height: 24px; right: 8px; top: 0; }
   .win-stats .stat-pill { font-size: 14px; }
   .win-stats .stat-pill b { font-size: 22px; }
+}
+
+/* ---------- visual questions (plot / table): on phones collapse the battlefield to a slim HP bar
+   so the plot or table gets the whole card and stays readable ---------- */
+#screen-battle.media .question-img { width: 100%; max-width: 440px; max-height: none; }
+@media (min-width: 0px) {
+  #screen-battle.media .battle-scene { height: 56px; margin-bottom: 5px; }
+  #screen-battle.media .enemy-stage, #screen-battle.media .player-stage, #screen-battle.media .platform,
+  #screen-battle.media .plate-topic, #screen-battle.media .lv-tag, #screen-battle.media .hp-label,
+  #screen-battle.media .team-dots, #screen-battle.media .dmg-layer, #screen-battle.media .combo-pop { display: none; }
+  #screen-battle.media .enemy-side { top: 5px; left: 5px; right: auto; width: calc(55% - 8px); display: block; }
+  #screen-battle.media .player-side { top: 5px; left: auto; right: 5px; bottom: auto; width: calc(45% - 5px); display: block; }
+  #screen-battle.media .plate {
+    width: 100%; max-width: none; margin: 0; padding: 3px 5px 3px;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; overflow: hidden;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  #screen-battle.media .plate-head { flex: 0 0 auto; }
+  #screen-battle.media .creature-name { font-size: 14.5px; white-space: nowrap; }
+  #screen-battle.media .hp-row { flex: 1 1 auto; margin: 0; min-width: 34px; }
+  #screen-battle.media .hp-wrap { height: 10px; }
+  #screen-battle.media .plate-foot { flex: 0 0 auto; margin: 0; min-height: 0; }
+  #screen-battle.media .hp-text { font-size: 12.5px; white-space: nowrap; }
+  #screen-battle.media .question-card { padding: 8px 10px 7px; }
+  #screen-battle.media .q-okruh { display: none; }
+  #screen-battle.media .q-meta { margin-bottom: 3px; }
+  #screen-battle.media .question-text { font-size: 18px; line-height: 1.2; margin-bottom: 4px; }
+  #screen-battle.media .q-table-wrap { margin-bottom: 6px; }
+  #screen-battle.media .q-table { font-size: 14.5px; }
+  #screen-battle.media .q-table th, #screen-battle.media .q-table td { padding: 2px 6px; }
+  #screen-battle.media .answer-btn { font-size: 15px; min-height: 42px; padding: 4px 6px 4px 5px; }
+  #screen-battle.media .answer-btn.long { font-size: 13.5px; }
+  #screen-battle.media .answer-btn.xlong { font-size: 12px; }
+  #screen-battle.media .battle-foot { margin-top: 4px; }
+  /* second tier only if a media question still overflows: keep plot/table large, trim chrome instead */
+  #screen-battle.media.tight .q-meta { display: none; }
+  #screen-battle.media.tight .question-card { padding: 6px 8px 5px; }
+  #screen-battle.media.tight .question-text { font-size: 16px; margin-bottom: 2px; }
+  #screen-battle.media.tight .q-table { font-size: 13px; }
+  #screen-battle.media.tight .q-table th, #screen-battle.media.tight .q-table td { padding: 1px 5px; }
+  #screen-battle.media.tight .question-img { max-height: 195px; width: 100%; }
+  #screen-battle.media.tight .answer-btn { font-size: 13.5px; min-height: 38px; padding: 2px 4px; }
+  #screen-battle.media.tight .battle-foot { margin-top: 2px; }
+  #screen-battle.media.tight .btn.flee { min-height: 28px; padding: 1px 8px; font-size: 13.5px; }
+}
+@media (min-width: 700px) {
+  #screen-battle.media .enemy-side { width: 270px; }
+  #screen-battle.media .player-side { width: 220px; }
+  #screen-battle.media .creature-name { font-size: 16px; }
+  #screen-battle.media .hp-text { font-size: 14px; }
+  #screen-battle.media .question-card { padding: 10px 12px 9px; }
+  #screen-battle.media .question-text { font-size: 20px; }
+  #screen-battle.media .q-table { font-size: 15.5px; }
+  #screen-battle.media .q-table th, #screen-battle.media .q-table td { padding: 3px 9px; }
+  #screen-battle.media .answer-btn { font-size: 17px; min-height: 46px; }
+  #screen-battle.media.tight .question-img { max-height: 180px; width: auto; }
+  #screen-battle.media.tight .q-table { font-size: 13.5px; }
 }
