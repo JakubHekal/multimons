@@ -188,15 +188,15 @@ Object.assign(window.MMQ, {
     // celkem přesně 10 položek
   ],
   umapetak: [
-    { q: "Jaký je hlavní cíl metody t-SNE?",
+    { q: "Co je hlavním cílem metody UMAP?",
       options: [
-        "Zachovat lokální strukturu dat, tedy aby blízké a podobné objekty zůstaly blízké i v méněrozměrném prostoru",
-        "Zachovat globální vzdálenosti mezi všemi objekty",
-        "Najít optimální počet shluků v datech",
-        "Minimalizovat vnitroshlukový součet čtverců vzdáleností k centroidům"
+        "Zachovat jen globální vzdálenosti mezi všemi objekty jako lineární projekce",
+        "Najít nízkodimenzionální reprezentaci, která zachovává lokální sousedství a lépe než t-SNE i část globální struktury",
+        "Určit optimální počet shluků k",
+        "Vypočítat vlastní čísla kovarianční matice"
       ],
-      correct: 0,
-      why: "t-SNE zachovává blízké okolí objektů, takže blízké a podobné objekty zůstanou blízko i ve výsledné mapě s méně dimenzemi." },
+      correct: 1,
+      why: "UMAP aproximuje fuzzy topologický graf (manifold) a hledá nízkodimenzionální projekci, která zachová lokální sousedství i užitečnou část globální struktury." },
     { q: "Podobnostní rozdělení jednoho objektu je rovnoměrné přes 12 dalších objektů. Jaká je perplexita tohoto rozdělení?",
       options: [
         "6",

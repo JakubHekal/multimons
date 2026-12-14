@@ -450,6 +450,16 @@ function askNext() {
 function qMedia(q) {
   return q.img ? `<img class="question-img" src="${q.img}" alt="${q.imgAlt || "graf k otázce"}" loading="eager">` : "";
 }
+// designed HTML table for table-type questions (readable columns, header row, right-aligned numbers)
+function qTable(q) {
+  if (!q.table) return "";
+  const t = q.table;
+  const head = t.head && t.head.length
+    ? `<thead><tr>${t.head.map((c, i) => `<th scope="col"${t.rowHead && i === 0 ? ' class="corner"' : ""}>${esc(c)}</th>`).join("")}</tr></thead>` : "";
+  const body = (t.rows || []).map((r) => `<tr>${r.map((c, i) =>
+    (t.rowHead && i === 0) ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  return `<div class="q-table-wrap"><table class="q-table">${head}<tbody>${body}</tbody></table></div>`;
+}
 function renderQuestion(cid, idx) {
   const q = QUESTIONS[cid][idx];
   battle.locked = false;
@@ -463,6 +473,9 @@ function renderQuestion(cid, idx) {
   $("question-text").textContent = q.q;
   const oldImg = document.querySelector("#question-card .question-img");
   if (oldImg) oldImg.remove();
+  const oldTable = document.querySelector("#question-card .q-table-wrap");
+  if (oldTable) oldTable.remove();
+  if (q.table) $("question-text").insertAdjacentHTML("afterend", qTable(q));
   if (q.img) {
     const im = document.createElement("img");
     im.className = "question-img";
@@ -491,6 +504,8 @@ function renderQuestion(cid, idx) {
   stopToast(why0);
   delete why0.dataset.owner;
   why0.classList.add("hidden");
+  why0.innerHTML = "";
+  battle.awaiting = false;
   syncHintBtn();
   fitBattle();
   battle.timeLeft = battle.timerSeconds;
@@ -626,11 +641,9 @@ function handleWrong(cid, idx, q) {
     playerSprite.classList.remove("hit-flash");
     $("battle-scene").classList.remove("shake");
   }, 600);
-  // why toast
-  const why = $("why-toast");
-  delete why.dataset.owner;
-  why.classList.remove("hidden");
-  typeText(toast(why, "bulb"), q.why, 12);
+  // wrong answer: keep the correct option highlighted and wait for the player (no auto-advance)
+  showWhyToast(q);
+  battle.awaiting = true;
   // revenge re-ask once per question per battle
   const teamIdx = battle.teamIdx;
   if (!battle.revengeDone.has(qId(cid, idx))) {
@@ -639,11 +652,30 @@ function handleWrong(cid, idx, q) {
     const pos = Math.min(qArr.length, 2 + Math.floor(Math.random() * 2));
     qArr.splice(pos, 0, idx);
   }
-  setTimeout(afterAnswer, 1900);
+}
+
+function showWhyToast(q) {
+  const why = $("why-toast");
+  stopToast(why);
+  delete why.dataset.owner;
+  why.innerHTML =
+    `<div class="toast-body"><img class="toast-icon" src="assets/icons/bulb.png" alt=""><span class="toast-text"></span></div>` +
+    `<button type="button" id="btn-continue" class="btn continue">Pokračovat</button>`;
+  why.classList.remove("hidden");
+  typeText(why.querySelector(".toast-text"), q.why || "", 12);
+  $("btn-continue").addEventListener("click", continueBattle);
+}
+
+function continueBattle() {
+  if (!battle || !battle.awaiting || battle.result) return;
+  battle.awaiting = false;
+  Sfx.click();
+  afterAnswer();
 }
 
 function afterAnswer() {
   if (!battle || battle.result) return;
+  battle.awaiting = false;
   $("why-toast").classList.add("hidden");
   if (battle.playerHp <= 0) return endBattle("loss");
   if (battle.creatureHp[battle.teamIdx] <= 0) return koCreature();
@@ -718,7 +750,9 @@ function spawnImpact(anchor, color) {
 }
 /* keyboard 1-4 answers */
 document.addEventListener("keydown", (e) => {
-  if (currentScreen !== "battle" || !battle || battle.locked || battle.result) return;
+  if (currentScreen !== "battle" || !battle || battle.result) return;
+  if (battle.awaiting && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) { e.preventDefault(); continueBattle(); return; }
+  if (battle.locked) return;
   const k = "1234".indexOf(e.key);
   if (k < 0) return;
   const btns = [...document.querySelectorAll("#answer-grid .answer-btn")];
@@ -787,6 +821,7 @@ function renderEnd(result, firstWin) {
     battle.missed.forEach((m) => {
       const q = QUESTIONS[m.cid][m.idx];
       html += `<div class="review-item"><div class="rev-q">${esc(q.q)}</div>` +
+        (q.table ? qTable(q) : "") +
         (q.img ? `<img class="review-img" src="${q.img}" alt="">` : "") +
         `<div class="rev-a"><img class="inline-icon" src="assets/icons/check.png" alt="">${esc(q.options[q.correct])}</div>` +
         (q.why ? `<div class="rev-why">${esc(q.why)}</div>` : "") + `</div>`;

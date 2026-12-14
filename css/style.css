@@ -320,7 +320,7 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 }
 
 /* ---------- battle screen (fits one viewport, no page scroll) ---------- */
-#screen-battle { position: relative; padding: 8px 12px 10px; }
+#screen-battle { position: relative; padding: 6px 12px 8px; }
 #screen-battle.active { display: flex; flex-direction: column; overflow: hidden; }
 
 /* ---------- battle scene ---------- */
@@ -331,8 +331,8 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   border-radius: 0;
   box-shadow: var(--shadow);
   overflow: hidden;
-  height: clamp(200px, 32dvh, 250px);
-  margin-bottom: 10px;
+  height: clamp(176px, 27dvh, 250px);
+  margin-bottom: 8px;
   isolation: isolate;
 }
 .battle-scene::after {
@@ -376,9 +376,11 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 }
 
 /* GBA-style battlefield: enemy top-right, player bottom-left, beveled HP plates */
+/* GBA layout: enemy plate top-left, enemy sprite right; player sprite bottom-left, player plate bottom-right.
+   The two plates sit in opposite corners so the player's HP box never covers the opponent. */
 .enemy-side {
   position: absolute; top: 8px; right: 8px; left: 8px;
-  display: flex; flex-direction: column; align-items: flex-end;
+  display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 6px;
   z-index: 2;
 }
 .plate {
@@ -388,7 +390,7 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   padding: 4px 7px 5px;
   width: 178px; max-width: 74%;
 }
-.enemy-plate { margin-right: 2px; }
+.enemy-plate { margin-right: 0; }
 .plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .creature-name { font-weight: 700; font-size: 15px; line-height: 1.1; color: var(--ink); }
 .lv-tag { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); padding: 0 4px; white-space: nowrap; }
@@ -402,7 +404,7 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .plate-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; min-height: 15px; }
 .hp-text { font-size: 13px; font-weight: 700; color: var(--ink); }
 
-.enemy-stage { position: relative; margin-top: 6px; margin-right: 8px; display: flex; align-items: flex-end; gap: 2px; padding-bottom: 4px; }
+.enemy-stage { position: relative; margin-top: 4px; margin-right: 4px; display: flex; align-items: flex-end; gap: 2px; padding-bottom: 4px; flex: 0 0 auto; }
 .platform {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
   width: 104%; height: 22px;
@@ -514,18 +516,18 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 /* ---------- question card: GBA dialog box + 2x2 move buttons ---------- */
 .question-card {
   background: var(--paper);
-  padding: 12px 12px 10px;
+  padding: 10px 11px 8px;
   outline: 3px solid #fff;
   outline-offset: -8px;
 }
 .question-card.wait-start { opacity: 0; pointer-events: none; }
 .timer-wrap {
-  height: 14px;
+  height: 12px;
   background: var(--cream);
   border: 3px solid var(--ink);
   border-radius: 0;
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .timer-fill {
   height: 100%;
@@ -545,6 +547,22 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
   image-rendering: auto;
 }
+
+/* designed data tables for table-type questions */
+.q-table-wrap { margin: 0 0 8px; display: flex; justify-content: center; }
+.q-table {
+  border-collapse: collapse; background: #fff; border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink); font-size: 13px; line-height: 1.25;
+  font-variant-numeric: tabular-nums; max-width: 100%;
+}
+.q-table th, .q-table td { border: 2px solid var(--ink); padding: 2px 7px; text-align: right; white-space: nowrap; }
+.q-table thead th { background: var(--ink); color: var(--paper); text-align: center; font-weight: 700; padding: 1px 7px; }
+.q-table thead th.corner { background: var(--gold); color: var(--ink); }
+.q-table tbody th { background: var(--gold); color: var(--ink); text-align: center; font-weight: 700; }
+.q-table tbody tr:nth-child(even) td { background: #f6ecd4; }
+.review-item .q-table-wrap { justify-content: flex-start; margin: 4px 0 2px; }
+.review-item .q-table { font-size: 12px; box-shadow: 2px 2px 0 var(--ink); }
+.review-item .q-table th, .review-item .q-table td { padding: 1px 5px; }
 
 .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .answer-btn {
@@ -591,8 +609,14 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
   font-size: 15px;
   line-height: 1.35;
   animation: screen-in .25s steps(3);
-  display: flex; gap: 8px; align-items: flex-start;
+  display: flex; flex-direction: column; gap: 6px; align-items: stretch;
 }
+.toast-body { display: flex; gap: 8px; align-items: flex-start; width: 100%; }
+.btn.continue {
+  align-self: flex-end; background: var(--teal); font-size: 17px;
+  padding: 4px 16px; min-height: 38px; margin: 0; box-shadow: 3px 3px 0 var(--ink);
+}
+.btn.continue:active { transform: translate(3px, 3px); box-shadow: none; }
 /* explanation pops over the card bottom so it never shifts the layout */
 #screen-battle .why-toast {
   position: absolute; left: 10px; right: 10px; bottom: 8px; margin: 0; z-index: 30;
@@ -604,11 +628,12 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 }
 .toast-icon { width: 32px; height: 32px; flex-shrink: 0; image-rendering: pixelated; }
 .toast-text { flex: 1; min-width: 0; }
-#screen-battle .toast-text { max-height: 6.2em; overflow: hidden; }
-.battle-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+#screen-battle .toast-text { max-height: 6em; overflow-y: auto; }
+.review-item .q-table-wrap { margin-top: 5px; }
+.battle-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
 .key-hint { font-size: 12px; color: var(--ink-soft); }
-.why-toast.hidden, .hidden { display: none; }
-.q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+.why-toast.hidden, .hidden { display: none !important; }
+.q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
 .q-type {
   display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; line-height: 1.2;
   color: #fff; background: var(--ink); border: 2px solid var(--ink);
@@ -639,24 +664,34 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 }
 
 /* compact fallback when a long question + long options would not fit (toggled by fitBattle) */
-#screen-battle.tight .battle-scene { height: 148px; margin-bottom: 5px; }
-#screen-battle.tight .plate { padding: 2px 6px 3px; width: 164px; }
+#screen-battle.tight .battle-scene { height: 166px; margin-bottom: 5px; }
+#screen-battle.tight .plate { padding: 1px 5px 2px; width: 160px; }
+#screen-battle.tight .player-plate { width: 134px; padding: 1px 5px 2px; margin-bottom: 6px; }
+#screen-battle.tight .lv-tag { font-size: 12px; }
+#screen-battle.tight .hp-row { margin-top: 2px; }
+#screen-battle.tight .plate-foot { margin-top: 1px; min-height: 13px; }
+#screen-battle.tight .hp-text { font-size: 12px; }
+#screen-battle.tight .platform { height: 16px; }
 #screen-battle.tight .plate-topic, #screen-battle.tight .trainer-sprite { display: none; }
-#screen-battle.tight .q-meta { gap: 4px; margin-bottom: 3px; }
+#screen-battle.tight .q-meta { gap: 4px; margin-bottom: 2px; }
 #screen-battle.tight .q-okruh { display: none; }
 #screen-battle.tight .q-type, #screen-battle.tight .q-weak { font-size: 11px; padding: 0 5px; line-height: 1.25; }
 #screen-battle.tight .enemy-stage { margin-top: 2px; margin-right: 2px; }
-#screen-battle.tight .question-card { padding: 7px 9px 7px; }
-#screen-battle.tight .timer-wrap { margin-bottom: 3px; height: 8px; }
-#screen-battle.tight .question-text { font-size: 13.5px; line-height: 1.2; margin-bottom: 3px; }
+#screen-battle.tight .question-card { padding: 6px 9px 6px; }
+#screen-battle.tight .timer-wrap { margin-bottom: 2px; height: 7px; }
+#screen-battle.tight .question-text { font-size: 13px; line-height: 1.18; margin-bottom: 2px; }
 #screen-battle.tight .question-img { max-height: 72px; margin-bottom: 3px; }
+#screen-battle.tight .q-table-wrap { margin-bottom: 3px; }
+#screen-battle.tight .q-table { font-size: 11px; }
+#screen-battle.tight .q-table th, #screen-battle.tight .q-table td { padding: 0 4px; border-width: 2px; }
+#screen-battle.tight .btn.continue { min-height: 32px; padding: 2px 12px; font-size: 15px; }
 #screen-battle.tight .answer-grid { gap: 4px; }
-#screen-battle.tight .answer-btn { padding: 2px 4px 2px 3px; min-height: 36px; gap: 4px; font-size: 12px; line-height: 1.12; }
-#screen-battle.tight .answer-btn.long { font-size: 11.5px; }
-#screen-battle.tight .answer-btn.xlong { font-size: 11px; }
-#screen-battle.tight .move-key { width: 16px; height: 16px; line-height: 11px; font-size: 11px; }
-#screen-battle.tight .battle-foot { margin-top: 3px; }
-#screen-battle.tight .btn.flee, #screen-battle.tight .btn.hint { min-height: 32px; padding: 2px 9px; font-size: 14px; }
+#screen-battle.tight .answer-btn { padding: 1px 4px 1px 3px; min-height: 34px; gap: 4px; font-size: 11.5px; line-height: 1.1; }
+#screen-battle.tight .answer-btn.long { font-size: 11px; }
+#screen-battle.tight .answer-btn.xlong { font-size: 10.5px; }
+#screen-battle.tight .move-key { width: 14px; height: 14px; line-height: 9px; font-size: 10px; }
+#screen-battle.tight .battle-foot { margin-top: 2px; }
+#screen-battle.tight .btn.flee, #screen-battle.tight .btn.hint { min-height: 30px; padding: 1px 8px; font-size: 13.5px; }
 #screen-battle.tight .btn.hint .btn-icon { width: 16px; height: 16px; margin: -3px 3px -3px -2px; }
 
 /* ---------- battle sprite animations (stepped, pixel feel) ---------- */

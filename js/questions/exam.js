@@ -51,7 +51,10 @@ window.MMQ_EXAM = {
         "Shluková analýza",
       ], correct: 3,
       why: "Interní metody (PCA, faktorová analýza, shluková analýza, korespondenční analýza) hledají vztahy mezi proměnnými bez jejich dělení na závislé a nezávislé." },
-    { okruh: 1, type: "tabulka", q: "Tabulka 5 pacientů:\n\nVěk  HR   Teplota  Sepse\n28   86   36,8     NE\n51   125  36,7     NE\n81   69   NaN      NE\n32   58   36,6     ANO\n50   71   37,6     NE\n\nKolik je objektů, numerických příznaků a chybějících hodnot?",
+    { okruh: 1, type: "tabulka", q: "Tabulka 5 pacientů. Kolik je objektů, numerických příznaků a chybějících hodnot?",
+      table: { head: ["Věk", "HR", "Teplota (°C)", "Sepse"], rows: [
+        ["28", "86", "36,8", "NE"], ["51", "125", "36,7", "NE"], ["81", "69", "NaN", "NE"], ["32", "58", "36,6", "ANO"], ["50", "71", "37,6", "NE"],
+      ] },
       options: [
         "5 objektů, 3 numerické příznaky, 1 chybějící hodnota",
         "4 objekty, 3 numerické příznaky, 1 chybějící hodnota",
@@ -248,7 +251,10 @@ Object.assign(window.MMQ_EXAM, {
     { okruh: 4, type: "vypocet", q: "VIF lze spočítat jako 1/(1 − R²), kde R² je koeficient determinace regrese daného příznaku na ostatních. Jaké VIF vyjde pro R² = 0,8?",
       options: ["0,8", "1,25", "4", "5"], correct: 3,
       why: "1/(1 − 0,8) = 1/0,2 = 5. VIF = 5 znamená hraniční hodnotu vyžadující pozornost." },
-    { okruh: 4, type: "tabulka", q: "Korelační matice:\n\n     A      B      C\nA  1,00   0,85   0,10\nB  0,85   1,00   0,20\nC  0,10   0,20   1,00\n\nKteré tvrzení je správné?",
+    { okruh: 4, type: "tabulka", q: "Korelační matice tří příznaků. Které tvrzení je správné?",
+      table: { rowHead: true, head: ["", "A", "B", "C"], rows: [
+        ["A", "1,00", "0,85", "0,10"], ["B", "0,85", "1,00", "0,20"], ["C", "0,10", "0,20", "1,00"],
+      ] },
       options: [
         "A a B jsou silně lineárně závislé (r = 0,85), C s nimi téměř nesouvisí.",
         "Všechny tři příznaky jsou silně korelované.",
@@ -289,7 +295,10 @@ Object.assign(window.MMQ_EXAM, {
   ],
   transformon: [
     ...window.MMQ_EXAM.transformon,
-    { okruh: 3, type: "tabulka", q: "Původní hodnoty: −10; −5; 0. Soubor: min = −10, max = 0, průměr = −5, σ = 3,2.\n\nKterá trojice (z-skóre; normalizace 0–1) je správná?",
+    { okruh: 3, type: "tabulka", q: "Soubor: min = −10, max = 0, průměr μ = −5, σ = 3,2. Která trojice (z-skóre; normalizace 0–1) doplní otazníky?",
+      table: { head: ["Původní hodnota", "Standardizace z", "Normalizace 0–1"], rows: [
+        ["−10", "?", "?"], ["−5", "?", "?"], ["0", "?", "?"],
+      ] },
       options: [
         "(−1,56; 0; 1,56) a (0; 0,5; 1)",
         "(−1,56; 0; 1,56) a (0; 0,25; 1)",
@@ -446,7 +455,8 @@ Object.assign(window.MMQ_EXAM, {
     { okruh: 7, type: "vypocet", q: "Polynomiální jádro κ(a, b) = (aᵀb + c)^d. Pro a = (1, 2), b = (3, 1), c = 0 a d = 2 je hodnota κ(a, b):",
       options: ["25", "5", "10", "49"], correct: 0,
       why: "aᵀb = 1·3 + 2·1 = 5; κ = (5 + 0)² = 25. Jádro počítá skalární součin v prostoru druhých mocnin bez explicitního mapování." },
-    { okruh: 8, type: "tabulka", q: "Matice A =\n\n     sl.1  sl.2\nř.1   2     1\nř.2   1     2\n\nKterá jsou její vlastní čísla?",
+    { okruh: 8, type: "tabulka", q: "Která jsou vlastní čísla matice A?",
+      table: { rowHead: true, head: ["A", "sl. 1", "sl. 2"], rows: [["ř. 1", "2", "1"], ["ř. 2", "1", "2"]] },
       options: ["2 a 2", "1 a 3", "−1 a 3", "0 a 4"], correct: 1,
       why: "Charakteristický polynom (2 − λ)² − 1 = 0 → λ = 1 a λ = 3. Kontrola: součet vlastních čísel = stopa = 4, součin = determinant = 3." },
     { okruh: 7, type: "teorie", q: "Proč stačí na kernelovou matici K použít spektrální rozklad (ED) a ne SVD?",
@@ -479,7 +489,10 @@ Object.assign(window.MMQ_EXAM, {
         "Rotace zničí model a nelze ji použít.",
       ], correct: 0,
       why: "Rotace otáčí osami faktorů; komunalita se nemění, cílem je srozumitelnější struktura zátěží (blíž 0 nebo ±1)." },
-    { okruh: 9, type: "tabulka", q: "Zátěžová matice po rotaci:\n\nPříznak   F1     F2\nx1       0,80   0,10\nx2       0,75   0,15\nx3       0,10   0,85\nx4       0,20   0,80\n\nKteré příznaky sytí faktor F1?",
+    { okruh: 9, type: "tabulka", q: "Zátěžová matice po rotaci. Které příznaky sytí faktor F1?",
+      table: { head: ["Příznak", "F1", "F2"], rows: [
+        ["x1", "0,80", "0,10"], ["x2", "0,75", "0,15"], ["x3", "0,10", "0,85"], ["x4", "0,20", "0,80"],
+      ] },
       options: ["x3 a x4", "x1 a x2", "x2 a x3", "všechny čtyři"], correct: 1,
       why: "F1 má vysoké zátěže u x1 (0,80) a x2 (0,75); x3 a x4 sytí faktor F2." },
     { okruh: 9, type: "scenar", q: "Předpokládáme, že faktory (např. verbální a numerická inteligence) spolu mohou korelovat. Kterou rotaci zvolit?",

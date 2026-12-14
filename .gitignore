@@ -1,0 +1,5 @@
+# Course source materials (lecture PDFs, lab notebooks, teacher photos) are not part of the public deploy.
+materials/
+*.tmp
+Thumbs.db
+.DS_Store
