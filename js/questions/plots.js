@@ -37,10 +37,10 @@ window.MMQ_PLOT_QUESTIONS = {
       img: "assets/plots/manovalek_box.png",
       imgAlt: "Tři krabicové grafy A, B, C výrazně oddělené",
       options: [
-        "Všechny tři skupiny mají stejný medián, rozdíl je jen náhodný",
-        "Skupiny A a B se neliší, liší se jen C",
-        "Skupiny se výrazně liší, ANOVA by pravděpodobně zamítla H0 o shodě středních hodnot",
-        "ANOVU nelze použít, protože skupiny jsou příliš odlišné"
+        "Všechny tři skupiny mají prakticky stejný medián i rozptyl, rozdíl je jen náhodný",
+        "Skupiny A a B se neliší, odlišná je pouze skupina C, proto stačí porovnat A s B",
+        "Skupiny se liší, ANOVA by pravděpodobně zamítla H0 o shodě středních hodnot",
+        "ANOVU nelze použít, protože skupiny jsou příliš odlišné a rozptyly se překrývají"
       ],
       correct: 2,
       why: "Krabice se nepřekrývají a mediány jsou daleko od sebe — meziskupinová variabilita výrazně převyšuje vnitřní, test shody středních hodnot H0 zamítne."
@@ -128,9 +128,9 @@ window.MMQ_PLOT_QUESTIONS = {
       imgAlt: "t-SNE bodový graf se třemi oddělenými ostrůvky bodů",
       options: [
         "Vzdálenosti mezi shluky přesně odpovídají vzdálenostem v původních datech",
-        "t-SNE zachovává globální strukturu lépe než PCA",
-        "Blízké body v mapě mají podobné vlastnosti (lokální struktura), vzdálenosti mezi shluky nelze přímo interpretovat",
-        "t-SNE je lineární projekce, tedy totéž co PCA"
+        "t-SNE zachovává globální strukturu dat výrazně lépe než lineární metoda PCA",
+        "Blízké body jsou podobné, vzdálenosti mezi shluky se neinterpretují",
+        "t-SNE je lineární projekce dat, tedy obdoba metody PCA s jinou metrikou"
       ],
       correct: 2,
       why: "t-SNE zachovává lokální sousedství (podobné objekty daleko od sebe být nemohou), ale vzdálenosti mezi jednotlivými ostrůvky nemají přímý význam. Je nelineární."

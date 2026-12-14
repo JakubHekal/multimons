@@ -1,18 +1,19 @@
 /* ============ MULTIMONS — cozy PIXEL-ART UI ============ */
+/* Pixel font: Jersey 15 (SIL OFL 1.1) — bold, crisp and much more readable than Pixelify Sans, has full Czech diacritics */
 @font-face {
-  font-family: "Pixelify Sans";
+  font-family: "Jersey 15";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/pixelify-latin-ext.woff2") format("woff2");
+  src: url("../assets/fonts/jersey15-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Pixelify Sans";
+  font-family: "Jersey 15";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/pixelify-latin.woff2") format("woff2");
+  src: url("../assets/fonts/jersey15-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -40,8 +41,8 @@
 html, body { height: 100%; }
 
 body {
-  font-family: "Pixelify Sans", "Courier New", monospace;
-  font-size: 17px;
+  font-family: "Jersey 15", "Courier New", monospace;
+  font-size: 18px;
   background-color: var(--cream);
   background-image: conic-gradient(var(--cream-2) 25%, transparent 0 50%, var(--cream-2) 0 75%, transparent 0);
   background-size: 24px 24px;
@@ -77,7 +78,7 @@ img { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 #topbar { padding: 4px 6px; gap: 4px; }
 #badge-row { display: flex; gap: 3px; min-height: 22px; align-items: center; }
-.badge-label { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; margin-right: 1px; }
+.badge-label { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; margin-right: 1px; }
 .badge-label b { color: #fff; background: var(--coral-dark); border: 2px solid var(--ink); padding: 0 4px; font-size: 12px; }
 .badge-slot {
   width: 21px; height: 21px; flex: 0 0 auto;
@@ -184,11 +185,11 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 
 /* ---------- intro ---------- */
 #screen-intro.active { display: flex; align-items: center; justify-content: center; }
-.intro-card { text-align: center; background: var(--paper); padding: 14px 14px 16px; width: 100%; }
-.intro-card h2 { font-size: 26px; }
-.intro-sprite { width: 128px; height: 128px; margin: 6px auto 4px; display: block; animation: idle-bob 1.6s steps(2) infinite; }
-.intro-rules { text-align: left; margin: 10px auto 12px; max-width: 380px; list-style: none; }
-.intro-rules li { padding: 6px 0 6px 26px; position: relative; font-size: 16px; line-height: 1.3; }
+.intro-card { text-align: center; background: var(--paper); padding: 10px 12px 12px; width: 100%; }
+.intro-card h2 { font-size: 24px; }
+.intro-sprite { width: 64px; height: 64px; margin: 4px auto 2px; display: block; animation: idle-bob 1.6s steps(2) infinite; }
+.intro-rules { text-align: left; margin: 8px auto 10px; max-width: 380px; list-style: none; }
+.intro-rules li { padding: 4px 0 4px 24px; position: relative; font-size: 16px; line-height: 1.22; }
 .intro-rules li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 16px; height: 16px; background: url("../assets/icons/star.png") center / contain no-repeat; image-rendering: pixelated; }
 
 /* ---------- map: pixel-art Brno overworld ---------- */
@@ -223,7 +224,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .node-icon { position: relative; display: block; width: 32px; height: 32px; }
 .node-icon > img:first-child { width: 32px; height: 32px; display: block; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(58,47,40,.35)); }
 .node-label {
-  margin-top: 1px; font-size: 11px; font-weight: 700; line-height: 1.15;
+  margin-top: 1px; font-size: 12.5px; font-weight: 700; line-height: 1.15;
   background: var(--paper); border: 2px solid var(--ink); padding: 0 4px; white-space: nowrap;
   pointer-events: none;
 }
@@ -267,7 +268,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .map-panel:empty { display: none; }
 .place-head { display: flex; align-items: center; gap: 8px; }
 .place-icon { width: 64px; height: 64px; image-rendering: pixelated; flex: 0 0 auto; object-fit: contain; }
-.place-name { font-size: 20px; font-weight: 700; line-height: 1.1; }
+.place-name { font-size: 22px; font-weight: 700; line-height: 1.1; }
 .place-sub { font-size: 12px; color: var(--ink-soft); }
 .place-quip {
   margin-top: 5px; font-size: 14px; line-height: 1.3;
@@ -286,7 +287,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .pc-stamp { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--teal-dark); border: 2px dashed var(--teal-dark); padding: 0 5px; white-space: nowrap; }
 .pc-stamp img { width: 16px; height: 16px; image-rendering: pixelated; }
 .pc-fact { font-size: 13.5px; line-height: 1.32; }
-.gym-themes { font-size: 12px; line-height: 1.3; margin-top: 3px; color: var(--ink); }
+.gym-themes { font-size: 13.5px; line-height: 1.3; margin-top: 3px; color: var(--ink); }
 .gym-themes b { color: var(--coral-dark); }
 .perk-done { display: flex; align-items: center; margin-top: 7px; font-size: 14px; font-weight: 700; color: var(--teal-dark); }
 .panel-gym { display: flex; gap: 10px; align-items: flex-start; }
@@ -295,8 +296,8 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(58,47,40,.28));
 }
 .gym-info { flex: 1; min-width: 0; }
-.gym-name { font-size: 18px; font-weight: 700; line-height: 1.15; }
-.gym-title { font-size: 12px; color: var(--ink-soft); margin-top: 1px; }
+.gym-name { font-size: 20px; font-weight: 700; line-height: 1.15; }
+.gym-title { font-size: 13px; color: var(--ink-soft); margin-top: 1px; }
 .gym-quip {
   font-size: 13px; line-height: 1.3; margin-top: 4px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -304,7 +305,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .gym-team { display: flex; gap: 4px; margin-top: 6px; flex-wrap: nowrap; overflow: hidden; }
 .team-mon { display: flex; flex-direction: column; align-items: center; width: 60px; flex: 0 0 auto; }
 .team-mon img { width: 32px; height: 32px; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(58,47,40,.3)); }
-.team-mon i { font-style: normal; font-size: 10px; font-weight: 700; text-align: center; line-height: 1.15; background: var(--cream); border: 2px solid var(--ink); padding: 0 2px; margin-top: 1px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-mon i { font-style: normal; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.15; background: var(--cream); border: 2px solid var(--ink); padding: 0 2px; margin-top: 1px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .weak-chip {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 12px; font-weight: 700; color: #fff;
@@ -404,9 +405,9 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 }
 .enemy-plate { margin-right: 0; }
 .plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
-.creature-name { font-weight: 700; font-size: 15px; line-height: 1.1; color: var(--ink); }
+.creature-name { font-weight: 700; font-size: 17px; line-height: 1.1; color: var(--ink); }
 .lv-tag { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--gold); border: 2px solid var(--ink); padding: 0 4px; white-space: nowrap; }
-.plate-topic { font-size: 11px; line-height: 1.15; color: var(--ink-soft); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plate-topic { font-size: 12.5px; line-height: 1.15; color: var(--ink-soft); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hp-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
 .hp-label { font-size: 11px; font-weight: 700; color: var(--paper); background: var(--ink); padding: 0 3px; line-height: 1.3; }
 .hp-wrap { flex: 1; height: 12px; background: #d9c9ae; border: 2px solid var(--ink); overflow: hidden; position: relative; }
@@ -414,7 +415,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .hp-fill.mid { background: var(--gold); }
 .hp-fill.low { background: var(--coral); }
 .plate-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; min-height: 15px; }
-.hp-text { font-size: 13px; font-weight: 700; color: var(--ink); }
+.hp-text { font-size: 14.5px; font-weight: 700; color: var(--ink); }
 
 .enemy-stage { position: relative; margin-top: 4px; margin-right: 4px; display: flex; align-items: flex-end; gap: 2px; padding-bottom: 4px; flex: 0 0 auto; }
 .platform {
@@ -566,7 +567,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 }
 @keyframes pulse { to { filter: brightness(1.3); } }
 
-.question-text { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.question-text { font-size: 19px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
 .question-img {
   display: block; max-width: 100%; max-height: 168px; margin: 0 auto 12px;
   background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
@@ -592,7 +593,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .answer-btn {
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.15;
   text-align: left;
@@ -656,11 +657,11 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 #screen-battle .toast-text { max-height: 6em; overflow-y: auto; }
 .review-item .q-table-wrap { margin-top: 5px; }
 .battle-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-.key-hint { font-size: 12px; color: var(--ink-soft); }
+.key-hint { font-size: 13.5px; color: var(--ink-soft); }
 .why-toast.hidden, .hidden { display: none !important; }
 .q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
 .q-type {
-  display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; line-height: 1.2;
+  display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 700; line-height: 1.15;
   color: #fff; background: var(--ink); border: 2px solid var(--ink);
   padding: 1px 7px; text-shadow: 1px 1px 0 rgba(58,47,40,.4); white-space: nowrap;
 }
@@ -673,10 +674,10 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .q-type.t-chyba { background: #a8433a; }
 .q-type.t-porovnani { background: #7a5ea8; }
 .q-type.t-graf { background: var(--teal-dark); }
-.q-okruh { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.q-okruh { font-size: 13px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .q-weak {
   display: inline-flex; align-items: center; gap: 3px;
-  font-size: 12px; font-weight: 700; line-height: 1.2;
+  font-size: 13.5px; font-weight: 700; line-height: 1.15;
   color: #fff; background: var(--coral-dark); border: 2px solid var(--ink);
   padding: 1px 6px 1px 2px; text-shadow: 1px 1px 0 rgba(58,47,40,.4); white-space: nowrap;
 }
@@ -839,9 +840,9 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .dex-row.locked { cursor: default; opacity: .65; filter: grayscale(.6); box-shadow: 2px 2px 0 var(--ink); }
 .dex-row img { width: 32px; height: 32px; flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; }
 .dex-row > div { min-width: 0; flex: 1; }
-.dex-row .dex-name { font-weight: 700; font-size: 14px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dex-row .dex-topic { font-size: 10px; line-height: 1.15; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dex-count { font-size: 10.5px; font-weight: 700; color: var(--teal-dark); white-space: nowrap; flex: 0 0 auto; }
+.dex-row .dex-name { font-weight: 700; font-size: 15.5px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dex-row .dex-topic { font-size: 11px; line-height: 1.15; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dex-count { font-size: 11.5px; font-weight: 700; color: var(--teal-dark); white-space: nowrap; flex: 0 0 auto; }
 .dex-count.dex-tr { color: var(--ink-soft); font-weight: 400; }
 #dex-main > .btn.wide { flex: 0 0 auto; margin: 0; max-width: none; min-height: 44px; padding: 6px 18px; font-size: 19px; }
 .rev-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
@@ -853,16 +854,16 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .rev-head img { width: 32px; height: 32px; image-rendering: pixelated; flex: 0 0 auto; }
 .rev-head b { display: block; font-size: 15px; line-height: 1.1; }
 .rev-head span { display: block; font-size: 11px; color: var(--ink-soft); line-height: 1.15; }
-.rev-q { font-size: 16px; font-weight: 700; line-height: 1.28; margin: 5px 0 5px; white-space: pre-line; }
+.rev-q { font-size: 18.5px; font-weight: 700; line-height: 1.28; margin: 5px 0 5px; white-space: pre-line; }
 .rev-opts { margin-top: 6px; }
 .rev-opt {
   display: flex; align-items: flex-start; gap: 5px; margin-top: 4px; padding: 3px 6px;
-  border: 2px solid var(--ink); background: #fff; font-size: 13.5px; line-height: 1.25;
+  border: 2px solid var(--ink); background: #fff; font-size: 15px; line-height: 1.25;
 }
 .rev-opt.correct { background: #bfe8a4; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); }
 .rev-opt .mark { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; image-rendering: pixelated; }
 .rev-opt .orig { font-weight: 700; flex: 0 0 auto; }
-.rev-why-box { display: flex; gap: 6px; margin-top: 8px; padding: 6px 8px; background: #fdf0c8; border: 2px solid var(--ink); font-size: 13px; line-height: 1.32; }
+.rev-why-box { display: flex; gap: 6px; margin-top: 8px; padding: 6px 8px; background: #fdf0c8; border: 2px solid var(--ink); font-size: 14.5px; line-height: 1.32; }
 .rev-why-box img { width: 32px; height: 32px; flex: 0 0 auto; image-rendering: pixelated; }
 .rev-empty { text-align: center; font-size: 15px; color: var(--ink-soft); padding: 22px 8px; line-height: 1.35; }
 .rev-nav { flex: 0 0 auto; display: flex; gap: 8px; margin-top: 8px; }
@@ -886,7 +887,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   #app { border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); }
   .battle-scene { height: clamp(250px, 38dvh, 310px); }
   .plate { width: 212px; padding: 5px 8px 6px; }
-  .creature-name { font-size: 18px; }
+  .creature-name { font-size: 19px; }
   .plate-topic { font-size: 12px; }
   .creature-sprite, .player-sprite { width: 128px; height: 128px; }
   .trainer-sprite { width: 96px; height: 152px; }
@@ -894,10 +895,10 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   .vs-enemy img { width: 96px; height: 152px; }
   .vs-line { font-size: 16px; }
   .player-plate { width: 180px; }
-  .answer-btn { font-size: 16px; padding: 7px 9px 7px 7px; }
+  .answer-btn { font-size: 18px; padding: 7px 9px 7px 7px; }
   .answer-btn.long { font-size: 14.5px; }
   .answer-btn.xlong { font-size: 13px; }
-  .question-text { font-size: 19px; }
+  .question-text { font-size: 21px; }
   .question-img { max-height: 200px; }
   #screen-battle.tight .battle-scene { height: 176px; }
   #screen-battle.tight .trainer-sprite { width: 48px; height: 76px; }
@@ -912,6 +913,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   .team-mon { width: 64px; }
   #training-card .question-img { max-height: 180px; }
   .map-top .screen-title { font-size: 24px; }
+  .intro-sprite { width: 128px; height: 128px; }
   .end-card { padding: 12px 14px; }
   .end-icon { width: 64px; height: 64px; margin-bottom: 4px; }
   .end-title { font-size: 30px; }
@@ -942,7 +944,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   .node-label { font-size: 10px; padding: 0 3px; }
   .map-node.gym .node-label { font-size: 11px; }
   .node-weak { font-size: 10px; left: -9px; top: -8px; }
-  .gym-name { font-size: 17px; }
+  .gym-name { font-size: 18px; }
   .logo { letter-spacing: 1px; }
 }
 
@@ -953,3 +955,37 @@ body.readable .logo { letter-spacing: 0; line-height: 1.05; }
 body.readable .screen-title { letter-spacing: 0; }
 body.readable .question-text { line-height: 1.35; }
 body.readable .move-key { font-size: 12px; }
+
+/* ---------- final champion screen (after all 4 badges) ---------- */
+#screen-win.active { display: flex; flex-direction: column; overflow: hidden; padding: 8px 12px 10px; }
+.win-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--paper); padding: 8px 10px 10px; }
+.win-icon { width: 64px; height: 64px; image-rendering: pixelated; animation: idle-bob 1.4s steps(2) infinite; filter: drop-shadow(3px 3px 0 rgba(58,47,40,.3)); }
+.win-title { font-size: 34px; line-height: 1.05; margin: 2px 0 2px; color: var(--coral); text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 var(--gold); }
+.win-sub { font-size: 15px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+.win-hero { display: flex; align-items: center; gap: 8px; background: var(--cream); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 3px 10px 3px 6px; margin-bottom: 8px; }
+.win-hero img { width: 64px; height: 64px; image-rendering: pixelated; animation: idle-bob 1.2s steps(2) infinite; }
+.win-hero b { display: block; font-size: 19px; line-height: 1.05; text-align: left; }
+.win-hero span { display: block; font-size: 13px; color: var(--ink-soft); text-align: left; }
+.win-teachers { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; width: 100%; }
+.win-teacher { position: relative; display: flex; flex-direction: column; align-items: center; width: 74px; }
+.win-teacher > img { width: 48px; height: 76px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(58,47,40,.25)); }
+.win-teacher i { font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.1; margin-top: 1px; }
+.win-badge { position: absolute; top: -2px; right: 4px; width: 20px; height: 20px; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; box-shadow: 1px 1px 0 var(--ink); }
+.win-badge img { width: 16px; height: 16px; object-fit: contain; }
+.win-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; max-width: 420px; margin-bottom: 7px; }
+.win-stats .stat-pill { padding: 3px 4px; font-size: 12.5px; box-shadow: 2px 2px 0 var(--ink); }
+.win-stats .stat-pill b { font-size: 19px; }
+.win-note { font-size: 13.5px; line-height: 1.25; color: var(--ink-soft); margin-bottom: 8px; display: flex; align-items: center; gap: 4px; text-align: left; }
+.win-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: auto; }
+.win-actions .btn { padding: 6px 12px; min-height: 42px; font-size: 18px; box-shadow: 3px 3px 0 var(--ink); }
+.win-actions .btn:active { transform: translate(3px, 3px); box-shadow: none; }
+@media (min-width: 700px) {
+  .win-icon { width: 64px; height: 64px; }
+  .win-title { font-size: 40px; }
+  .win-sub { font-size: 17px; }
+  .win-teacher { width: 90px; }
+  .win-teacher i { font-size: 14px; }
+  .win-badge { width: 24px; height: 24px; right: 8px; top: 0; }
+  .win-stats .stat-pill { font-size: 14px; }
+  .win-stats .stat-pill b { font-size: 22px; }
+}

@@ -5,7 +5,8 @@ Učení Vícerozměrné analýzy dat (MPC-VMM) formou Pokémon-style bitev. Stud
 **Opakování chyb je součástí hry, ne samostatný mód:** každá špatná odpověď zapíše otázku do „slabých míst“ (uloženo v prohlížeči). Slabé otázky se vracejí častěji (váha ×3), v každém souboji jsou až 2 slabé otázky garantované v úvodní čtveřici a chybná otázka se v témže souboji ještě jednou zopakuje. V bitvě jsou označené štítkem „Slabé místo“; dvě správné odpovědi za sebou otázku vyčistí (po první se ukáže „Ještě 1 správně“, po druhé „Slabé místo vyčištěno!“). Na konci souboje je seznam chyb s vysvětlením a tlačítko „Odveta na chyby“ pro okamžitý rematch. Pořadí otázek i pořadí odpovědí se míchá; naposledy viděné otázky dostávají nižší váhu, takže se často neopakují.
 
 - 100 % statické (žádný build, žádný backend), PC + mobil; každá obrazovka se vejde do jednoho viewportu bez scrollování (na nízkých mobilech se mapa dá posunout tažením, stránka se nescrolluje)
-- celé UI je pixel-art (font Pixelify Sans, kreslené ikony, vlastní mapa Brna) — žádné emoji
+- celé UI je pixel-art (čitelný pixelový font **Jersey 15** s plnou českou diakritikou, kreslené ikony, vlastní mapa Brna) — žádné emoji; tlačítko „Aa“ přepne na běžný bezpatkový font
+- bytosti mají vtipná jména podle zvířat a míst: Koreláček, Zetysel, Manulátor, Páv Hlaváč, Kmeňous, Umapuma, Chameleont, Děrokrt, Shlukosaur, Eigenbýk, Faktorožec, t-SNEžka a boss Multivadrak
 - startér Datmínek se vyvíjí po vítězstvích (4 stádia)
 - **mapa Brna**: 4 gymy (trenéři) + 9 zastávek s **pohlednicí z Brna** (Orloj, Radnice, Jošt, Divadlo, Zelný trh, Lužánky, Nádraží, Anthropos, Přehrada). Prozkoumání zastávky nic nebuffuje — přidá do sbírky pixelovou pohlednici se zajímavostí o daném místě (hero ukazuje `X/9 pohlednic`)
 - **před každým soubojem** se zobrazí karta „VS“ s tématy (okruhy 1–11), kterými trenérův tým studenta provede, a s trenérovou hláškou; kliknutím se karta přeskočí. Přehled témat je i v panelu gymu na mapě
@@ -64,7 +65,7 @@ Object.assign(window.MMQ, {
 });
 ```
 
-Po změně spusťte hru s `?debug=1` — ověří schéma, počty, cestu k obrázkům a rozdělení správných indexů.
+Po změně spusťte hru s `?debug=1` — ověří schéma, počty, cestu k obrázkům, pokrytí okruhů/typů a rozdělení správných indexů. Dále `node tools/audit_lengths.js --strict` hlídá, že správná odpověď není systematicky nejdelší (per soubor: correct-longest ≤ 30 %, maxRatio ≤ 1,35, avgRatio ≤ 1,08).
 
 ## Struktura
 

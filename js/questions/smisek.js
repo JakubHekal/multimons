@@ -13,8 +13,8 @@ Object.assign(window.MMQ, {
       why: "Vlastní čísla a vektory počítáme spektrálním rozkladem korelační nebo kovarianční matice, která zachycuje rozptyl a vzájemné vztahy příznaků." },
     { q: "Co určují vlastní vektory a co vlastní čísla kovarianční matice v kontextu PCA?",
       options: [
-        "Vlastní vektory určují směry (transformační vektory) hlavních komponent a vlastní čísla rozptyly v těchto směrech",
-        "Vlastní vektory určují rozptyly komponent a vlastní čísla směry nových os",
+        "Vlastní vektory určují směry hlavních komponent, vlastní čísla jejich rozptyly",
+        "Vlastní vektory určují rozptyly komponent a vlastní čísla směry nových os v PCA",
         "Vlastní vektory určují počet objektů a vlastní čísla počet příznaků",
         "Vlastní vektory určují třídy objektů a vlastní čísla jejich štítky"
       ],
@@ -67,19 +67,19 @@ Object.assign(window.MMQ, {
       why: "Vlastní vektory jsou navzájem kolmé, takže jejich skalární součin je 0, a jsou normalizované, takže mají velikost 1." },
     { q: "Kdy v PCA pracujeme s korelační maticí místo kovarianční?",
       options: [
-        "Vždy, protože PCA jinak nejde spočítat",
-        "Jen když jsou všechny příznaky kategoriální",
-        "Když je objektů méně než příznaků",
-        "Když mají příznaky nesrovnatelné měřítko nebo rozptyl, tedy po standardizaci dat"
+        "Vždy, protože bez korelační matice nelze PCA vůbec spočítat",
+        "Jen když jsou všechny příznaky kategoriální a nemají číselné hodnoty",
+        "Když je objektů méně než příznaků, matice je pak čtvercová",
+        "Při nesrovnatelném měřítku nebo rozptylu příznaků po standardizaci dat"
       ],
       correct: 3,
       why: "Při nesrovnatelném měřítku nebo rozptylu příznaků pracujeme se standardizovanými daty; kovarianční matice standardizovaných dat je korelační maticí původních dat." },
     { q: "Co rozkládáme v Kernel PCA místo kovarianční matice?",
       options: [
-        "Původní matici dat X",
-        "Centrovanou kernelovou matici podobností mezi objekty",
-        "Korelační matici standardizovaných příznaků",
-        "Matici vzdáleností pouze testovacích objektů"
+        "Původní necentrovanou matici dat X s původními příznaky",
+        "Centrovanou kernelovou matici podobností objektů",
+        "Korelační matici standardizovaných příznaků bez jádra",
+        "Matici euklidovských vzdáleností pouze testovacích objektů"
       ],
       correct: 1,
       why: "V Kernel PCA se místo kovarianční matice rozkládá centrovaná kernelová matice, která zachycuje podobnosti mezi body v transformovaném prostoru." },
@@ -97,10 +97,10 @@ Object.assign(window.MMQ, {
   kmeansk: [
     { q: "Jaké je správné pořadí kroků algoritmu k-means?",
       options: [
-        "Definovat počáteční těžiště shluků → přiřadit každý bod k nejbližšímu těžišti → přepočítat těžiště → opakovat, dokud se poloha těžišť mění",
-        "Přiřadit body k nejbližším těžištím → definovat počáteční těžiště → přepočítat těžiště → skončit",
-        "Přepočítat těžiště → přiřadit body k těžištím → definovat počáteční těžiště → skončit",
-        "Definovat počáteční těžiště → přepočítat těžiště → přiřadit body k nejbližším těžištím → skončit"
+        "Inicializovat těžiště → přiřadit body k nejbližším těžištím → přepočítat těžiště → opakovat do ustálení",
+        "Přiřadit body k nejbližším těžištím → zvolit počáteční těžiště → přepočítat těžiště → skončit po první iteraci",
+        "Přepočítat těžiště → přiřadit body k nejbližším těžištím → zvolit počáteční těžiště → skončit po první iteraci",
+        "Zvolit počáteční těžiště → přepočítat těžiště → přiřadit body k nejbližším těžištím → skončit po první iteraci"
       ],
       correct: 0,
       why: "K-means začíná volbou počátečních těžišť, přiřazuje body k nejbližšímu těžišti, přepočítává těžiště a iteruje, dokud se jejich poloha významně nemění." },
@@ -115,45 +115,45 @@ Object.assign(window.MMQ, {
       why: "Single linkage měří vzdálenost shluků podle nejbližší dvojice bodů, takže se i vzdálené skupiny spojí přes jedinou blízkou dvojici a vzniká řetězení." },
     { q: "Proč se před shlukováním spojitých příznaků doporučuje data standardizovat?",
       options: [
-        "Standardizace automaticky odstraní odlehlé hodnoty",
-        "Změna měřítka jediného příznaku změní geometrické vzdálenosti a tím i výsledek shlukování",
-        "Standardizace sníží počet dimenzí dat",
-        "Bez standardizace nelze sestavit dendrogram"
+        "Standardizace automaticky odstraní odlehlé hodnoty i šum v datech",
+        "Změna měřítka jednoho příznaku mění vzdálenosti a výsledek shlukování",
+        "Standardizace sníží počet dimenzí dat na počet hlavních komponent",
+        "Bez standardizace nelze pro žádná data sestavit dendrogram"
       ],
       correct: 1,
       why: "Vynásobení jediného příznaku číslem 100 změní geometrické vzdálenosti, ačkoli jde o stejná pozorování; standardizace vrátí příznakům srovnatelné měřítko." },
     { q: "Co sleduje elbow metoda při volbě počtu shluků k-means?",
       options: [
-        "Jak roste silhouette skóre s rostoucím k",
-        "Shodu výsledků s diagnózami pacientů",
-        "Jak rychle klesá vnitroshlukový součet čtverců (inertia) s rostoucím k, abychom našli bod zlomu",
-        "Vzdálenost dvou posledních spojení v dendrogramu"
+        "Jak roste silhouette skóre s rostoucím počtem shluků k a kdy se zastaví",
+        "Shodu nalezených shluků se skutečnými diagnózami pacientů v datech",
+        "Jak klesá vnitroshlukový součet čtverců s rostoucím k, hledáme ohyb",
+        "Vzdálenost dvou posledních spojení shluků v dendrogramu i její výšku"
       ],
       correct: 2,
       why: "Elbow metoda sleduje, jak rychle klesá inertia s rostoucím k, a optimální k hledáme v ohybu (loktu) křivky, která klesá i po přidání zbytečných centroidů." },
     { q: "Co porovnává silhouette skóre a v jakém rozsahu hodnot se pohybuje?",
       options: [
-        "Shodu nalezených shluků se skutečnými štítky; rozsah 0 až 100",
-        "Výšku dendrogramu vůči původním vzdálenostem; rozsah -1 až 1",
-        "Soudržnost vlastního shluku s oddělením od nejbližšího cizího shluku; rozsah -1 až 1",
-        "Podíl šumových bodů v datech; rozsah 0 až 1"
+        "Shodu nalezených shluků se skutečnými štítky pacientů; rozsah 0 až 100",
+        "Výšku dendrogramu vůči původním vzdálenostem bodů; rozsah -1 až 1",
+        "Soudržnost vlastního shluku a oddělení od nejbližšího cizího; rozsah -1 až 1",
+        "Podíl šumových bodů v datech a počet iterací; rozsah 0 až 1"
       ],
       correct: 2,
       why: "Silhouette skóre z intervalu -1 až 1 porovnává soudržnost bodu ve vlastním shluku s jeho oddělením od nejbližšího cizího shluku." },
     { q: "Proč k-means typicky špatně rozděluje dva jasně odlišné půlměsíce?",
       options: [
-        "Protože k-means vytváří oblasti kolem centroidů a neumí respektovat nelineární (srpkovitý) tvar skupin",
-        "Protože půlměsíce obsahují příliš mnoho odlehlých hodnot",
-        "Protože k-means funguje jen na kategoriálních datech",
-        "Protože u půlměsíců nelze spočítat euklidovskou vzdálenost"
+        "Protože k-means dělí data kolem centroidů a neumí sledovat nelineární tvary",
+        "Protože půlměsíce obsahují příliš mnoho odlehlých hodnot a šumových bodů",
+        "Protože k-means funguje spolehlivě pouze na kategoriálních datech bez měřítka",
+        "Protože u půlměsíců nelze spočítat euklidovskou vzdálenost mezi jejich body"
       ],
       correct: 0,
       why: "K-means dělí data podle blízkosti centroidů, takže nelineárně tvarované skupiny, jako jsou půlměsíce, typicky přeřízne." },
     { q: "Co představuje jedno pozorování při kvantování barev obrázku shlukováním?",
       options: [
-        "Celý obrázek jako jeden objekt",
-        "Jeden řádek pixelů",
-        "Jeden barevný kanál obrázku",
+        "Celý obrázek jako jediný objekt s průměrnou barvou",
+        "Jeden řádek pixelů reprezentující jednu barvu",
+        "Jeden barevný kanál obrázku (R, G nebo B)",
         "Jeden pixel popsaný třemi příznaky R, G, B"
       ],
       correct: 3,
@@ -170,18 +170,18 @@ Object.assign(window.MMQ, {
     { q: "Obrázek má 200 × 200 pixelů. Přibližně kolik párových vzdáleností vznikne, když bychom chtěli sestavit hierarchii ze všech pixelů?",
       options: [
         "Téměř 800 milionů",
-        "40 000",
-        "80 000",
-        "6,4 milionu"
+        "Přibližně 40 000",
+        "Přibližně 80 000",
+        "Přibližně 6,4 milionu"
       ],
       correct: 0,
       why: "Pro N pixelů vzniká N(N−1)/2 párových vzdáleností, pro 40 000 pixelů tedy téměř 800 milionů, proto se hierarchie počítá jen z náhodného vzorku barev." },
     { q: "Co určují parametry eps a min_samples u DBSCAN?",
       options: [
-        "eps je minimální počet sousedů a min_samples poloměr okolí bodu",
-        "eps je poloměr okolí bodu a min_samples minimální počet pozorování v tomto okolí včetně bodu samotného",
-        "eps je požadovaný počet shluků a min_samples počet iterací",
-        "eps je práh pro šum a min_samples maximální počet shluků"
+        "eps je minimální počet sousedů v okolí bodu a min_samples poloměr tohoto okolí",
+        "eps je poloměr okolí bodu a min_samples minimální počet bodů v okolí včetně bodu",
+        "eps je požadovaný počet shluků v datech a min_samples maximální počet iterací",
+        "eps je práh pro šumové body a min_samples maximální počet shluků v datech"
       ],
       correct: 1,
       why: "Parametr eps určuje poloměr okolí bodu a min_samples minimální počet pozorování v tomto okolí, přičemž se počítá i samotný středový bod." },
@@ -190,19 +190,19 @@ Object.assign(window.MMQ, {
   umapetak: [
     { q: "Co je hlavním cílem metody UMAP?",
       options: [
-        "Zachovat jen globální vzdálenosti mezi všemi objekty jako lineární projekce",
-        "Najít nízkodimenzionální reprezentaci, která zachovává lokální sousedství a lépe než t-SNE i část globální struktury",
-        "Určit optimální počet shluků k",
-        "Vypočítat vlastní čísla kovarianční matice"
+        "Zachovat pouze globální vzdálenosti všech objektů jako lineární projekci",
+        "Zachovat lokální sousedství a část globální struktury v nízké dimenzi",
+        "Určit optimální počet shluků k a jejich počáteční centroidy",
+        "Vypočítat vlastní čísla a vektory kovarianční matice příznaků"
       ],
       correct: 1,
       why: "UMAP aproximuje fuzzy topologický graf (manifold) a hledá nízkodimenzionální projekci, která zachová lokální sousedství i užitečnou část globální struktury." },
     { q: "Podobnostní rozdělení jednoho objektu je rovnoměrné přes 12 dalších objektů. Jaká je perplexita tohoto rozdělení?",
       options: [
-        "6",
+        "4",
         "24",
         "12",
-        "1"
+        "36"
       ],
       correct: 2,
       why: "Při rovnoměrném rozdělení přes k objektů je perplexita rovna k, tedy zde 12; perplexita je odhad počtu vlivných sousedů." },
@@ -217,28 +217,28 @@ Object.assign(window.MMQ, {
       why: "Doporučovaná perplexita je zhruba 5 až 50 a různé hodnoty mohou odhalovat strukturu dat v různých měřítkách." },
     { q: "Jaké je správné pořadí kroků výpočtu t-SNE?",
       options: [
-        "Náhodná inicializace Y → nastavení hyperparametrů → výpočet podobností → jediná úprava Y gradientem",
-        "Nastavení hyperparametrů → náhodná inicializace Y → výpočet podobností p a q → iterativní úprava Y podle gradientu ztrátové funkce",
-        "Výpočet podobností p → nastavení hyperparametrů → náhodná inicializace Y → opakování bez gradientu",
-        "Nastavení hyperparametrů → výpočet podobností q → náhodná inicializace Y → konec po první iteraci"
+        "Náhodná inicializace Y → nastavení hyperparametrů → výpočet podobností → jediná úprava Y gradientem ztráty",
+        "Nastavení hyperparametrů → náhodná inicializace Y → výpočet podobností p a q → iterativní úprava Y gradientem",
+        "Výpočet podobností p → nastavení hyperparametrů → náhodná inicializace Y → opakování bez výpočtu gradientu",
+        "Nastavení hyperparametrů → výpočet podobností q → náhodná inicializace Y → konec po první iteraci bez gradientu"
       ],
       correct: 1,
       why: "t-SNE nastaví hyperparametry, náhodně inicializuje Y, spočítá podobnosti p v původním a q v novém prostoru a poté iterativně upravuje Y podle gradientu ztrátové funkce." },
     { q: "Jak interpretovat velikosti shluků a vzdálenosti mezi shluky ve výsledné mapě t-SNE?",
       options: [
         "Obě mají přímý význam: větší shluk je více početný a vzdálenější shluky jsou opravdu vzdálenější",
-        "Nemají spolehlivý význam; t-SNE upřednostňuje zachování blízkých sousedství před globálními vzdálenostmi",
-        "Velikost shluku je relevantní, ale vzdálenost mezi shluky nikoli",
-        "Vzdálenost mezi shluky je relevantní, ale velikost shluku nikoli"
+        "Nemají spolehlivý význam; t-SNE přednostně zachovává blízká sousedství, ne globální vzdálenosti",
+        "Velikost shluku je relevantní, ale vzdálenost mezi shluky spolehlivý význam nemá",
+        "Vzdálenost mezi shluky je relevantní, ale velikost shluku spolehlivý význam nemá"
       ],
       correct: 1,
       why: "t-SNE roztahuje hustší shluky a stlačuje rozsáhlejší, takže velikosti shluků i vzdálenosti mezi nimi ve výsledné mapě nemusí být relevantní." },
     { q: "Jaké rozdělení používá t-SNE pro měření podobností ve výsledné (nízko dimenzionální) mapě a jaký problém tím řeší?",
       options: [
-        "Gaussovo rozdělení; problém konvergence",
-        "Gaussovo rozdělení; problém odlehlých hodnot",
-        "Studentovo t rozdělení s jedním stupněm volnosti; problém natlačení bodů do mála dimenzí (crowding)",
-        "Rovnoměrné rozdělení; problém lokálních minim"
+        "Gaussovo rozdělení; problém pomalé konvergence gradientního sestupu",
+        "Gaussovo rozdělení; problém přílišné citlivosti na odlehlé hodnoty",
+        "Studentovo t rozdělení s 1 stupněm volnosti; řeší natlačení bodů (crowding)",
+        "Rovnoměrné rozdělení; problém uvíznutí v lokálních minimech ve mapě"
       ],
       correct: 2,
       why: "t-SNE měří podobnost ve výsledné mapě Studentovým t rozdělením s jedním stupněm volnosti, které nabízí sousedům více místa a řeší tak problém natlačení bodů do mála dimenzí." },
@@ -253,28 +253,28 @@ Object.assign(window.MMQ, {
       why: "Fuzzy algebraický součet vah je w = 0,8 + 0,5 − 0,8·0,5 = 0,9." },
     { q: "Co se stane, když v UMAP zvýšíme počet nejbližších sousedů (n_neighbors, k)?",
       options: [
-        "Lepší zachycení globální topologie celé nadplochy, ale zanedbání lokálních detailů",
-        "Detailnější lokální struktura na úkor globální",
-        "Výsledná mapa bude vždy přesnější",
-        "Mapa se automaticky zmenší na méně dimenzí"
+        "Lepší globální struktura, ale zanedbané lokální detaily",
+        "Detailnější lokální struktura na úkor globální topologie dat",
+        "Výsledná mapa bude vždy přesnější bez ohledu na data",
+        "Mapa se automaticky zmenší na méně dimenzí než dříve"
       ],
       correct: 0,
       why: "Větší počet sousedů k propojí více sousedních objektů, takže se lépe zachová globální struktura, ale zanedbají se lokální detaily." },
     { q: "Co určuje parametr min_dist u UMAP?",
       options: [
-        "Počet sousedů v původním vícerozměrném prostoru",
-        "Minimální počet bodů v jednom shluku",
-        "Minimální vzdálenost mezi objekty ve výsledném méněrozměrném prostoru",
-        "Krok učení gradientního sestupu"
+        "Počet nejbližších sousedů v původním vícerozměrném prostoru",
+        "Minimální počet bodů potřebný k vytvoření jednoho shluku",
+        "Minimální vzdálenost mezi objekty ve výsledné mapě",
+        "Krok učení (learning rate) gradientního sestupu"
       ],
       correct: 2,
       why: "MinDist je minimální vzdálenost mezi objekty ve výsledném prostoru a jeho větší hodnota vede k dilatovaným, méně hustým shlukům." },
     { q: "Jak UMAP pracuje s novým, dříve neviděným objektem?",
       options: [
-        "Nový objekt se vloží na náhodné místo mapy bez další úpravy",
-        "Musí se vždy vytvořit zcela nová mapa zvětšeného datasetu",
-        "UMAP nové objekty zpracovat neumí, stejně jako t-SNE",
-        "Najde sousedy nového bodu v původním prostoru, převezme jejich polohy ze stávající mapy a polohu nového bodu optimalizuje stejnou ztrátovou funkcí"
+        "Nový objekt se vloží na zcela náhodné místo hotové mapy bez další optimalizace polohy",
+        "Musí se vždy znovu natrénovat zcela nová mapa na celém zvětšeném souboru dat",
+        "UMAP nové objekty zpracovat neumí, stejně jako metoda t-SNE bez úprav",
+        "Najde sousedy nového bodu, převezme jejich polohy z mapy a optimalizuje jeho polohu"
       ],
       correct: 3,
       why: "UMAP najde sousedy nového bodu v původním prostoru, převezme jejich polohy z již vytvořené mapy a polohu nového bodu optimalizuje stejnou ztrátovou funkcí." },

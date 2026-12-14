@@ -9,7 +9,7 @@ Všechny herní assety jsou buď **vygenerované skripty v `tools/`** (CC0), **C
 | `map/brno_map.png`, `map/*.png` (13 ikon zastávek) | generováno `tools/make_map.py` (Pillow, vlastní kresba, bez externích předloh) | CC0 |
 | `icons/*.png` (16×16 UI ikony) | generováno `tools/make_icons.py` (Pillow) | CC0 |
 | `plots/*.png` (10 grafů k otázkám) | generováno `tools/make_plots.py` (Matplotlib, syntetická data, žádná reálná data studentů) | CC0 |
-| `fonts/pixelify-*.woff2` | font **Pixelify Sans** (Stefie Justprince) přes Google Fonts | SIL Open Font License 1.1 |
+| `fonts/jersey15-*.woff2` | font **Jersey 15** (Sarah Cadigan-Fried) přes Google Fonts — zvolen pro čitelnost a plnou českou diakritiku | SIL Open Font License 1.1 |
 | `audio/*.wav` (title / battle / victory) | generováno `tools/make_audio.py` (syntéza, NumPy) | CC0 |
 | UI, CSS, JavaScript, texty otázek | napsáno pro projekt; otázky odvozeny z přednášek a cvičení předmětu MPC-VMM (materiály poskytnuté uživatelem) | projektové |
 

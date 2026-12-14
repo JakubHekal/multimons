@@ -17,22 +17,22 @@ const ACCENTS = {
 
 const CREATURES = {
   // tým Aleksandrenka (cvičení: průzkum, předzpracování, testy)
-  korelacka:  { name: "Korelačka",  topic: "průzkumová analýza a vztahy příznaků", hp: 70, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b" },
-  standardak: { name: "Standarďák", topic: "výpočty: standardizace a normalizace",  hp: 70, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9" },
-  manovalek:  { name: "Manoválek",  topic: "ANOVA a MANOVA",                       hp: 70, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860" },
+  korelacka:  { name: "Koreláček",  topic: "průzkumová analýza a vztahy příznaků", hp: 70, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b" },
+  standardak: { name: "Zetysel",    topic: "výpočty: standardizace a normalizace",  hp: 70, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9" },
+  manovalek:  { name: "Manulátor",  topic: "ANOVA a MANOVA",                       hp: 70, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860" },
   // tým Smíška (cvičení: ordinační a shluková analýza)
-  pcardo:     { name: "PCÁrdo",     topic: "PCA a Kernel PCA prakticky",          hp: 70, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b" },
-  kmeansk:    { name: "K-Meansk",   topic: "k-means, DBSCAN, hierarchie",         hp: 70, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441" },
-  umapetak:   { name: "UMApeťák",   topic: "t-SNE a UMAP prakticky",               hp: 70, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1" },
+  pcardo:     { name: "Páv Hlaváč", topic: "PCA a Kernel PCA prakticky",          hp: 70, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b" },
+  kmeansk:    { name: "Kmeňous",    topic: "k-means, DBSCAN, hierarchie",         hp: 70, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441" },
+  umapetak:   { name: "Umapuma",    topic: "t-SNE a UMAP prakticky",               hp: 70, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1" },
   // tým Plešingera (teorie předzpracování a shlukování)
-  transformon:{ name: "Transformon",topic: "transformace a převody dat",          hp: 80, sprite: "assets/sprites/transformon.png", accent: "#c98a4b" },
-  nulohlav:   { name: "Nulohlav",  topic: "chybějící data a odlehlé hodnoty",     hp: 80, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a" },
+  transformon:{ name: "Chameleont", topic: "transformace a převody dat",          hp: 80, sprite: "assets/sprites/transformon.png", accent: "#c98a4b" },
+  nulohlav:   { name: "Děrokrt",   topic: "chybějící data a odlehlé hodnoty",     hp: 80, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a" },
   shlukosaur: { name: "Shlukosaur", topic: "shluková analýza: metriky a validace", hp: 80, sprite: "assets/sprites/shlukosaur.png", accent: "#7aa860" },
   // BOSS tým Filipenské (nejtěžší)
-  eigenvalor: { name: "Eigenvalor", topic: "PCA, rozklady matic, vlastní čísla",   hp: 90, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1" },
-  faktorak:   { name: "Faktorak",   topic: "faktorová analýza",                    hp: 90, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441" },
-  tsnezka:    { name: "t-Snežka",   topic: "t-SNE a manifold learning",            hp: 90, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9" },
-  multivarion:{ name: "Multivarion",topic: "mix celého kurzu — zkouškový styl",    hp: 95, sprite: "assets/sprites/multivarion.png",accent: "#b8860b" },
+  eigenvalor: { name: "Eigenbýk",   topic: "PCA, rozklady matic, vlastní čísla",   hp: 90, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1" },
+  faktorak:   { name: "Faktorožec", topic: "faktorová analýza",                    hp: 90, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441" },
+  tsnezka:    { name: "t-SNEžka",   topic: "t-SNE a manifold learning",            hp: 90, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9" },
+  multivarion:{ name: "Multivadrak",topic: "mix celého kurzu — zkouškový styl",    hp: 95, sprite: "assets/sprites/multivarion.png",accent: "#b8860b" },
 };
 
 const TRAINERS = [

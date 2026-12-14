@@ -15,8 +15,8 @@ Object.assign(window.MMQ, {
       options: [
         "Výběrový průměr a hustotu pravděpodobnosti.",
         "Korelační koeficient mezi dvěma příznaky.",
-        "Medián, dolní a horní kvartil a odlehlá pozorování.",
-        "Parametry regresní přímky."
+        "Medián, kvartily a odlehlá pozorování.",
+        "Parametry regresní přímky a korelační koeficient."
       ],
       correct: 2,
       why: "Boxplot zobrazuje základní popisnou statistiku: medián, kvartily, minimum/maximum a odlehlá či extrémní pozorování." },
@@ -33,7 +33,7 @@ Object.assign(window.MMQ, {
       options: [
         "Kovariance dvojic proměnných.",
         "Rozptyly jednotlivých proměnných.",
-        "Korelační koeficienty.",
+        "Korelační koeficienty dvojic proměnných.",
         "Aritmetické průměry proměnných."
       ],
       correct: 1,
@@ -99,10 +99,10 @@ Object.assign(window.MMQ, {
       why: "Binární kategoriální příznak se pro numerickou analýzu překóduje na 1/0, například F/M → 1/0." },
     { q: "Podle čeho ověříme, že standardizace dat proběhla správně?",
       options: [
-        "Výsledné minimum je 0 a maximum 1.",
-        "Výsledný průměr je 0 a směrodatná odchylka 1.",
-        "Výsledný průměr je 1 a rozptyl 0.",
-        "Všechny hodnoty jsou kladné."
+        "Výsledné minimum je 0 a maximum je 1.",
+        "Průměr je 0 a směrodatná odchylka 1.",
+        "Výsledný průměr je 1 a rozptyl je roven 0.",
+        "Všechny hodnoty jsou kladné a jejich rozptyl je 1."
       ],
       correct: 1,
       why: "Standardizovaná data mají průměr 0 a směrodatnou odchylku 1." },
@@ -111,7 +111,7 @@ Object.assign(window.MMQ, {
       correct: 2,
       why: "Pro maximum je xn = (max − min)/(max − min) = 1." },
     { q: "Min = -10, průměr = -5, max = 0. Jaká je normalizovaná hodnota prvku x = -5?",
-      options: ["0,5", "0", "1", "-0,5"],
+      options: ["0,5", "0,0", "1,0", "-0,5"],
       correct: 0,
       why: "xn = (−5 − (−10))/(0 − (−10)) = 5/10 = 0,5." },
     { q: "Průměr souboru je -5, σ = 3,2. Jaká je standardizovaná hodnota prvku, který se rovná aritmetickému průměru?",
@@ -119,7 +119,7 @@ Object.assign(window.MMQ, {
       correct: 1,
       why: "z = (x − μ)/σ = (−5 − (−5))/3,2 = 0; standardizovaný průměr je vždy 0." },
     { q: "Min = -10, průměr = -5, max = 0, σ = 3,2. Jaká je standardizovaná hodnota prvku x = 0?",
-      options: ["-1,6", "0", "3,2", "+1,6"],
+      options: ["-1,6", "0,0", "3,20", "+1,6"],
       correct: 3,
       why: "z = (0 − (−5))/3,2 = 5/3,2 ≈ +1,6." },
     { q: "Data mají normální rozdělení s průměrem 100 a σ = 5. Ve kterém intervalu leží 99,7 % hodnot?",
@@ -128,10 +128,10 @@ Object.assign(window.MMQ, {
       why: "μ ± 3σ = 100 ± 3 · 5 = 100 ± 15, tedy ⟨85; 115⟩." },
     { q: "Jak se liší standardizace a normalizace příznaků?",
       options: [
-        "Jsou zaměnitelné, liší se jen názvem.",
-        "Normalizace převádí příznak do rozsahu ⟨0,1⟩, standardizace dává průměr 0 a směrodatnou odchylku 1.",
+        "Jsou zaměnitelné, liší se jen názvem a použitou stupnicí hodnot.",
+        "Normalizace převádí na ⟨0,1⟩, standardizace dává průměr 0 a směrodatnou odchylku 1.",
         "Normalizace dává průměr 0 a směrodatnou odchylku 1, standardizace rozsah ⟨0,1⟩.",
-        "Normalizace se používá jen pro kategoriální data, standardizace pro spojitá."
+        "Normalizace se používá pouze pro kategoriální data, standardizace pro spojitá data."
       ],
       correct: 1,
       why: "Normalizace upraví rozsah příznaku na 0–1, standardizace zajistí průměr 0 a směrodatnou odchylku 1 (99,7 % hodnot v ±3σ)." },
@@ -143,10 +143,10 @@ Object.assign(window.MMQ, {
   manovalek: [
     { q: "Chceme porovnat dvě nezávislé skupiny, ale data nemají normální rozdělení. Jaký test zvolíme?",
       options: [
-        "Parametrický t-test.",
-        "Shapirův-Wilkův test.",
-        "ANOVA bez ověření předpokladů.",
-        "Neparametrický test, například Mann-Whitneyův."
+        "Parametrický dvouvýběrový t-test pro dvě skupiny.",
+        "Shapirův-Wilkův test normality dat.",
+        "ANOVA bez ověření předpokladů normality.",
+        "Neparametrický test, např. Mann-Whitneyův."
       ],
       correct: 3,
       why: "Při nenormálním rozložení používáme neparametrické testy, jako jsou Wilcoxonův a Mann-Whitneyův test." },
@@ -162,9 +162,9 @@ Object.assign(window.MMQ, {
     { q: "Co znamená zkratka MANOVA?",
       options: [
         "Vícerozměrnou analýzu rozptylu a kovariance.",
-        "Analýzu hlavních komponent.",
-        "Kanonickou korelační analýzu.",
-        "Diskriminační analýzu."
+        "Analýzu hlavních komponent (PCA) příznaků.",
+        "Kanonickou korelační analýzu dvou sad příznaků.",
+        "Diskriminační analýzu pro oddělení skupin."
       ],
       correct: 0,
       why: "MANOVA je vícerozměrná analýza rozptylu a kovariance, patří mezi externí vícerozměrné metody." },
@@ -178,11 +178,11 @@ Object.assign(window.MMQ, {
       correct: 2,
       why: "Pro srovnání vektorů středních hodnot dvou skupin (p > 1) používáme Hotellingův T² test." },
     { q: "Společný výběrový rozptyl počítáme jako s² = [(n1 − 1)s1² + (n2 − 1)s2²]/(n1 + n2 − 1). První skupina má n1 = 3 a s1² = 4, druhá n2 = 2 a s2² = 6. Jaký je společný rozptyl?",
-      options: ["3,5", "5", "4", "10"],
+      options: ["3,5", "5,0", "4,0", "10,0"],
       correct: 0,
       why: "s² = (2 · 4 + 1 · 6)/(3 + 2 − 1) = 14/4 = 3,5." },
     { q: "Jednorozměrná testová statistika je t = (x̄1 − x̄2)/√(s²(1/n1 + 1/n2)). Skupinové průměry jsou x̄1 = 10, x̄2 = 8, s² = 4, n1 = n2 = 4. Jaká je hodnota t?",
-      options: ["2", "0,71", "4", "1,41"],
+      options: ["2,00", "0,71", "4,00", "1,41"],
       correct: 3,
       why: "t = 2/√(4 · (1/4 + 1/4)) = 2/√2 ≈ 1,41." },
     { q: "Vícerozměrné testování zamítlo H0. Simultánní testy jednotlivých proměnných daly F(Heart rate) = 3,1488, F(DBP) = 0,0934, F(Age) = 0,5924 při kritické hodnotě 2,922. Která proměnná se mezi skupinami liší?",
@@ -200,18 +200,18 @@ Object.assign(window.MMQ, {
       why: "n − p − 1 = 34 − 3 − 1 = 30, takže F má rozdělení F(3, 30)." },
     { q: "Párový t-test (n = 145) mezi stavy Relax a Mental task (entropie EEG) dal p = 0,0000237, ale rozdělení obou stavů se výrazně překrývají. Jaký závěr je korektní?",
       options: [
-        "Rozdíl je automaticky klinicky významný, protože p je malé.",
-        "Rozdíl je statisticky významný, ale jeho reálná (klinická) významnost je nejistá.",
-        "Test je neplatný, protože se rozdělení překrývají.",
+        "Rozdíl je automaticky klinicky významný, protože p-hodnota je malá.",
+        "Rozdíl je statisticky významný, ale klinická významnost je nejistá.",
+        "Test je neplatný, protože se rozdělení obou stavů výrazně překrývají.",
         "Rozdíl není statisticky významný, protože chybí prahové kritérium."
       ],
       correct: 1,
       why: "Statistická významnost (malá p-hodnota) neznamená automaticky reálnou (klinickou) významnost rozdílu." },
     { q: "Na co si musíme dát pozor při výběru testu pro porovnání skupin pacientů?",
       options: [
-        "Na abecední pořadí příznaků.",
-        "Výhradně na počet skupin.",
-        "Na barevné schéma grafů.",
+        "Na abecední pořadí názvů příznaků.",
+        "Výhradně na celkový počet porovnávaných skupin.",
+        "Na barevné schéma použitých grafů.",
         "Na to, zda jde o párová či nepárová měření."
       ],
       correct: 3,

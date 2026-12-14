@@ -7,6 +7,7 @@ const defaultSave = () => ({
   badges: [], evolution: 0,
   stats: { battles: 0, correct: 0, total: 0, bestStreak: 0 },
   wrong: {}, dex: {}, asked: {}, visited: [], seen: [], muted: false, readable: false, introSeen: false,
+  champion: false,
 });
 function loadSave() {
   try { return Object.assign(defaultSave(), JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")); }
@@ -16,7 +17,7 @@ function store() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
 let save = loadSave();
 
 const $ = (id) => document.getElementById(id);
-const screens = ["title", "intro", "map", "battle", "end", "dex"];
+const screens = ["title", "intro", "map", "battle", "end", "win", "dex"];
 let currentScreen = "title";
 
 function go(name) {
@@ -69,6 +70,7 @@ const Music = {
   forScreen(name) {
     if (name === "battle") this.play("battle", true);
     else if (name === "end" && battle && battle.result === "win") this.play("victory", false);
+    else if (name === "win") this.play("victory", false);
     else this.play("title", true);
   },
   stop() {
@@ -218,6 +220,7 @@ function renderMap() {
     mapSel = MAP_PLACES.find((p) => p.trainer === next.id).id;
   }
   renderMapPanel();
+  $("btn-finale").classList.toggle("hidden", !save.champion);
   fitMap();
   centerMapOn(MAP_PLACES.find((p) => p.id === mapSel));
 }
@@ -789,9 +792,51 @@ function endBattle(result) {
     save.badges.push(battle.trainer.id);
     if (save.evolution < EVO.length - 1) save.evolution++;
   }
+  const mastered = result === "win" && TRAINERS.every((tr) => save.badges.includes(tr.id));
+  if (mastered) save.champion = true;
   store();
   renderEnd(result, firstWin);
-  go("end");
+  if (mastered) {
+    renderWin();
+    go("win");
+    confetti(90);
+  } else {
+    go("end");
+  }
+}
+
+/* ================= final win screen: all 4 badges collected ================= */
+function renderWin() {
+  const evo = EVO[save.evolution];
+  const acc = save.stats.total ? Math.round((save.stats.correct / save.stats.total) * 100) : 0;
+  const cards = MAP_PLACES.filter((p) => !p.trainer && isVisited(p.id)).length;
+  const stops = MAP_PLACES.filter((p) => !p.trainer).length;
+  const askedN = Object.keys(save.asked || {}).length;
+  const card = $("win-card");
+  card.innerHTML =
+    `<img class="win-icon" src="assets/icons/trophy.png" alt="">` +
+    `<h2 class="win-title">Šampion VMM!</h2>` +
+    `<p class="win-sub">Zvládl jsi celý kurz Vícerozměrné analýzy dat.<br>Porazil jsi všechny čtyři vyučující a získal 4 z 4 odznaků.</p>` +
+    `<div class="win-hero"><img src="${evo.sprite}" alt="${evo.name}"><div><b>${evo.name}</b><span>tvůj parťák · Mistr dat</span></div></div>` +
+    `<div class="win-teachers">` + TRAINERS.map((t) => `<div class="win-teacher"><img src="${t.sprite}" alt="${esc(t.name)}"><span class="win-badge" style="background:${t.accent}"><img src="assets/icons/badge.png" alt=""></span><i>${esc(surname(t))}</i></div>`).join("") + `</div>` +
+    `<div class="win-stats">` +
+      `<div class="stat-pill">Odznaky<b>4 / 4</b></div>` +
+      `<div class="stat-pill">Souboje<b>${save.stats.battles}</b></div>` +
+      `<div class="stat-pill">Úspěšnost<b>${acc} %</b></div>` +
+      `<div class="stat-pill">Série<b>${save.stats.bestStreak}</b></div>` +
+      `<div class="stat-pill">Otázky<b>${askedN}</b></div>` +
+      `<div class="stat-pill">Pohlednice<b>${cards} / ${stops}</b></div>` +
+    `</div>` +
+    `<p class="win-note"><img class="inline-icon" src="assets/icons/bulb.png" alt="">Teď už jen zbývá zkouška. Hodně štěstí u ústní části!</p>` +
+    `<div class="win-actions">` +
+      (battle && battle.missed && battle.missed.size ? `<button class="btn" id="btn-win-review" style="background:var(--blue)">Chyby z finále</button>` : "") +
+      `<button class="btn" id="btn-win-dex" style="background:var(--plum)">Multidex</button>` +
+      `<button class="btn" id="btn-win-map" style="background:var(--teal)">Na mapu</button>` +
+    `</div>`;
+  $("btn-win-map").addEventListener("click", () => { Sfx.click(); go("map"); });
+  $("btn-win-dex").addEventListener("click", () => { Sfx.click(); renderDex(); });
+  if ($("btn-win-review")) $("btn-win-review").addEventListener("click", () => { Sfx.click(); go("end"); });
+  Sfx.evolve();
 }
 
 /* ================= end screen ================= */
@@ -1095,6 +1140,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   window.addEventListener("pointerup", endMapDrag);
   window.addEventListener("pointercancel", endMapDrag);
+  $("btn-finale").addEventListener("click", () => { Sfx.click(); renderWin(); go("win"); confetti(60); });
   $("btn-dex").addEventListener("click", () => { Sfx.click(); renderDex(); });
   $("btn-dex-exit").addEventListener("click", () => { Sfx.click(); go("map"); });
   $("btn-rev-back").addEventListener("click", () => { Sfx.click(); renderDex(); });
