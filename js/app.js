@@ -86,7 +86,7 @@ const Music = {
     // keep the same track running across menus (map -> dex -> stats -> intro) instead of restarting it
     if (this.track === track && this.current && !this.current.paused && this.current.ended !== true) return;
     this.stop();
-    if (save.muted || !this.started) return;
+    if (save.muted || !this.started || document.hidden) return;
     const a = new Audio("assets/audio/" + track + ".wav");
     a.loop = loop;
     a.volume = 0.35;
@@ -101,6 +101,15 @@ const Music = {
     if (!save.muted) this.forScreen(currentScreen);
   },
 };
+// pause music while the browser window/tab is in the background; resume when it comes back
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (Music.current) Music.current.pause();
+  } else if (!save.muted) {
+    if (Music.current && Music.current.paused) Music.current.play().catch(() => {});
+    else if (!Music.current) Music.forScreen(currentScreen);
+  }
+});
 const Sfx = {
   ctx: null,
   init() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} } },

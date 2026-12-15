@@ -1220,7 +1220,7 @@ body.readable .move-key { font-size: 12px; }
 }
 
 /* 6: numbers in stat pills use clean sans so digits (9 vs 0) are unambiguous */
-.stat-pill b { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; }
+.stat-pill b { font-family: inherit; letter-spacing: 0; }
 .win-stats .stat-pill b { font-size: 22px; }
 @media (min-width: 700px) { .win-stats .stat-pill b { font-size: 25px; } }
 

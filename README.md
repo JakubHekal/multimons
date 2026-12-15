@@ -115,3 +115,9 @@ Kód a generované assety CC0. Monstra z CC0 balíčku „50+ Monsters Pack 2D�
 - **Multidex je viditelně na mapě**: tlačítko s ikonou, nápisem „Multidex“ a podtitulkem „otázky ze soubojů“; viditelný nadpis „Trenérská mapa Brna“ odstraněn (zůstává skrytý pro čtečky).
 - **Delší hudba (35,8 s title i battle, 9 s victory)** s vrstvami (lead, druhý hlas, basa, arpeggio, bicí) a vývojem v částech; **stejná skladba běží dál při přechodu mezi mapou, Multidexem, Statistikami a dalšími menu** — nespouští se znovu od začátku.
 - **Testovací režimy lze kombinovat**: `?debug=1` (diagnostika otázek) a `?unlocked=1` (vše odemčené: 4 odznaky, champion, max evoluce, všechny pohlednice, všichni tvorové viděni, všech 237 otázek v Multidexu, vyčištěná slabá místa) — fungují současně: `index.html?debug=1&unlocked=1`.
+
+## Co je nového (v12)
+
+- **Nová sada soupeřů podle slovních hříček**: Korelačka = korál, Z-skorec = špaček, Mantova = manta, PéCépÁv = páv, Kmejval = shluk očí, UMAPuma = puma, Boxcox = box-golem, NaNdu = duch chybějících dat, Shlukosaur = dinosaurus, Eigenbýk = býk, Faktorožec = paroháč, t-SNEžka = sněžka, Multivaran = varan. Startér Datmínek a jeho čtyři evoluce zůstávají beze změny.
+- **Hudba se pozastaví, když je prohlížeč na pozadí** (a po návratu se zase rozezní ze stejného místa).
+- **KPI čísla na konci souboje a na šampion screenu používají pixelový font** Jersey 15 (dřív byla kvůli čitelnosti nahrazena bezpatkovým).

@@ -18,22 +18,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "sprites")
 os.makedirs(OUT, exist_ok=True)
 
-# creature id -> monster number in the pack (chosen by hue/shape/size to fit the concept)
+# creature id -> monster number in the pack. Opponents are picked to fit the animal/thing in the
+# Czech pun (korelačka ~ coral, z-skorec ~ starling, mantova ~ manta, pé-cé-páv ~ peacock, umapuma ~ puma,
+# boxcox ~ boxy golem, NaNdu ~ ghost of missing data, shlukosaur ~ dino, eigenbýk ~ bull, faktorožec ~ antlers,
+# t-SNEžka ~ snowflake, multivaran ~ monitor lizard). The Datmínek starter line stays untouched.
 MAP = {
-    "korelacka": 5,     # teal wide blob — correlation scatter
-    "standardak": 20,   # blue symmetric round — standard scores
-    "manovalek": 11,    # big red beast — MANOVA
-    "pcardo": 1,        # golden symmetric figure — PCA
-    "kmeansk": 13,      # plum — clusters
-    "umapetak": 28,     # wide green-teal pet — UMAP
-    "transformon": 39,  # violet — transformations
-    "nulohlav": 33,     # gray — missing values
-    "shlukosaur": 26,   # tall green dino — clustering
-    "eigenvalor": 9,    # wide gold — eigenvalues
-    "faktorak": 15,     # orange-red — factor analysis
-    "tsnezka": 19,      # pale ice blue — t-SNE
-    "multivarion": 24,  # huge wide boss — multivariate final
-    "datminek1": 17,    # starter line: green family, growing size
+    "korelacka": 4,     # pink coral sprout — korálka (coral bead)
+    "standardak": 51,   # brown bird — skorec (starling)
+    "manovalek": 49,    # white manta ray — manta
+    "pcardo": 39,       # crested violet bird — páv (peacock)
+    "kmeansk": 8,       # many-eyed green cluster — shluk / k-means
+    "umapetak": 48,     # orange striped feline — puma
+    "transformon": 41,  # boxy stone golem — Box-Cox
+    "nulohlav": 22,     # white ghost — NaN / missing values
+    "shlukosaur": 44,   # teal dinosaur — shlukosaur
+    "eigenvalor": 43,   # brown bull — eigenbýk
+    "faktorak": 18,     # orange horned quadruped — faktorožec (antlers)
+    "tsnezka": 25,      # dark snowflake — sněžka
+    "multivarion": 30,  # blue monitor lizard — varan
+    "datminek1": 17,    # starter line: green family, growing size (keep as is)
     "datminek2": 7,
     "datminek3": 50,
     "datminek4": 55,
