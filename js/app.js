@@ -72,23 +72,26 @@ function trainerOkruhy(t) {
 
 /* ================= audio ================= */
 const Music = {
-  current: null, started: false,
+  current: null, started: false, track: null,
   forScreen(name) {
     if (name === "battle") this.play("battle", true);
-    else if (name === "end" && battle && battle.result === "win") this.play("victory", false);
-    else if (name === "win") this.play("victory", false);
+    else if ((name === "end" && battle && battle.result === "win") || name === "win") this.play("victory", false);
     else this.play("title", true);
   },
   stop() {
     if (this.current) { this.current.pause(); this.current = null; }
+    this.track = null;
   },
   play(track, loop) {
+    // keep the same track running across menus (map -> dex -> stats -> intro) instead of restarting it
+    if (this.track === track && this.current && !this.current.paused && this.current.ended !== true) return;
     this.stop();
     if (save.muted || !this.started) return;
     const a = new Audio("assets/audio/" + track + ".wav");
     a.loop = loop;
     a.volume = 0.35;
     this.current = a;
+    this.track = track;
     a.play().then(() => { if (this.current !== a) a.pause(); }).catch(() => {});
   },
   start() {
@@ -373,7 +376,7 @@ function startBattle(trainerId) {
     teamIdx: 0,
     creatureHp: trainer.team.map((cid) => CREATURES[cid].hp),
     used: trainer.team.map(() => new Set()),
-    queues: [], revengeDone: new Set(),
+    queues: [],
     playerHp: evo.maxHp, maxHp: evo.maxHp,
     timerSeconds: RULES.timerSeconds,
     streak: 0, bestStreak: 0, correct: 0, total: 0,
@@ -710,16 +713,9 @@ function handleWrong(cid, idx, q) {
     $("battle-scene").classList.remove("shake");
   }, 600);
   // wrong answer: keep the correct option highlighted and wait for the player (no auto-advance)
+  // no repeat of the same question inside a battle: weak revision happens in later battles
   showWhyToast(q);
   battle.awaiting = true;
-  // revenge re-ask once per question per battle
-  const teamIdx = battle.teamIdx;
-  if (!battle.revengeDone.has(qId(cid, idx))) {
-    battle.revengeDone.add(qId(cid, idx));
-    const qArr = battle.queues[teamIdx];
-    const pos = Math.min(qArr.length, 2 + Math.floor(Math.random() * 2));
-    qArr.splice(pos, 0, idx);
-  }
 }
 
 function showWhyToast(q) {
@@ -1270,8 +1266,29 @@ function simulateBattle() {
   return { ok: false, turns, result: "timeout", note: "boj neskončil do 300 tahů" };
 }
 
+/* ================= test modes ================= */
+// ?unlocked=1 — everything unlocked for testing (all badges, champion, max evolution, postcards,
+// all creatures seen and all questions marked as met). Can be combined with ?debug=1.
+function applyUnlockedMode() {
+  const p = new URLSearchParams(location.search);
+  if (p.get("unlocked") !== "1") return;
+  save.badges = TRAINERS.map((t) => t.id);
+  save.champion = true;
+  save.evolution = EVO.length - 1;
+  save.visited = MAP_PLACES.filter((x) => !x.trainer).map((x) => x.id);
+  save.introSeen = true;
+  Object.keys(QUESTIONS).forEach((cid) => {
+    save.dex[cid] = true;
+    (QUESTIONS[cid] || []).forEach((_, i) => { save.asked[cid + "#" + i] = true; });
+  });
+  save.wrong = {};
+  save.stats = { battles: 10, correct: 80, total: 100, bestStreak: 8 };
+  store();
+}
+
 /* ================= wire-up ================= */
 document.addEventListener("DOMContentLoaded", () => {
+  applyUnlockedMode();
   applyFont();
   renderTopbar(); // reflect saved mute icon / badges before the topbar first becomes visible
   $("btn-font").addEventListener("click", () => {
@@ -1354,9 +1371,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // title music can only start after first gesture anywhere
   document.addEventListener("pointerdown", () => Music.start(), { once: true });
 
-  if (location.search.includes("debug=1")) {
-    // wait for question scripts to load
-    setTimeout(runDebug, 200);
+  {
+    const params = new URLSearchParams(location.search);
+    if (params.get("debug") === "1") {
+      // wait for question scripts to load; ?debug=1&unlocked=1 works together
+      setTimeout(runDebug, 200);
+    }
   }
   // PWA: installable + offline fallback (network-first, cache fallback)
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {

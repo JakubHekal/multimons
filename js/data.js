@@ -17,22 +17,22 @@ const ACCENTS = {
 
 const CREATURES = {
   // tým Aleksandrenka (cvičení: průzkum, předzpracování, testy)
-  korelacka:  { name: "Korelačka",  topic: "průzkumová analýza a vztahy příznaků", hp: 70, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b", cry: "Korelace není náhoda!" },
-  standardak: { name: "Z-skorec",     topic: "výpočty: standardizace a normalizace",  hp: 70, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9", cry: "Z-skóre tě dostane na kolena!" },
-  manovalek:  { name: "Mantova",      topic: "ANOVA a MANOVA",                       hp: 70, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860", cry: "Skupiny se liší — to ti potvrdí ANOVA!" },
+  korelacka:  { name: "Korelačka",  topic: "průzkumová analýza a vztahy příznaků", hp: 150, sprite: "assets/sprites/korelacka.png",  accent: "#4fa79b", cry: "Korelace není náhoda!" },
+  standardak: { name: "Z-skorec",     topic: "výpočty: standardizace a normalizace",  hp: 150, sprite: "assets/sprites/standardak.png", accent: "#6d9ec9", cry: "Z-skóre tě dostane na kolena!" },
+  manovalek:  { name: "Mantova",      topic: "ANOVA a MANOVA",                       hp: 150, sprite: "assets/sprites/manovalek.png",  accent: "#7aa860", cry: "Skupiny se liší — to ti potvrdí ANOVA!" },
   // tým Smíška (cvičení: ordinační a shluková analýza)
-  pcardo:     { name: "PéCépÁv",    topic: "PCA a Kernel PCA prakticky",          hp: 70, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b", cry: "Hlavní komponenta míří na tebe!" },
-  kmeansk:    { name: "Kmejval",    topic: "k-means, DBSCAN, hierarchie",         hp: 70, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441", cry: "Kolik shluků? Uhodni k!" },
-  umapetak:   { name: "UMAPuma",    topic: "t-SNE a UMAP prakticky",               hp: 70, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1", cry: "Sousedství se nezapomíná!" },
+  pcardo:     { name: "PéCépÁv",    topic: "PCA a Kernel PCA prakticky",          hp: 165, sprite: "assets/sprites/pcardo.png",     accent: "#4fa79b", cry: "Hlavní komponenta míří na tebe!" },
+  kmeansk:    { name: "Kmejval",    topic: "k-means, DBSCAN, hierarchie",         hp: 165, sprite: "assets/sprites/kmeansk.png",    accent: "#d9a441", cry: "Kolik shluků? Uhodni k!" },
+  umapetak:   { name: "UMAPuma",    topic: "t-SNE a UMAP prakticky",               hp: 165, sprite: "assets/sprites/umapetak.png",   accent: "#8b6bb1", cry: "Sousedství se nezapomíná!" },
   // tým Plešingera (teorie předzpracování a shlukování)
-  transformon:{ name: "Boxcox",     topic: "transformace a převody dat",          hp: 80, sprite: "assets/sprites/transformon.png", accent: "#c98a4b", cry: "Tvoje data čeká transformace!" },
-  nulohlav:   { name: "NaNdu",      topic: "chybějící data a odlehlé hodnoty",     hp: 80, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a", cry: "Chybí ti něco? Chybí ti hodnota!" },
-  shlukosaur: { name: "Shlukosaur", topic: "shluková analýza: metriky a validace", hp: 80, sprite: "assets/sprites/shlukosaur.png", accent: "#7aa860", cry: "Dendrogram tě rozdělí!" },
+  transformon:{ name: "Boxcox",     topic: "transformace a převody dat",          hp: 180, sprite: "assets/sprites/transformon.png", accent: "#c98a4b", cry: "Tvoje data čeká transformace!" },
+  nulohlav:   { name: "NaNdu",      topic: "chybějící data a odlehlé hodnoty",     hp: 180, sprite: "assets/sprites/nulohlav.png",   accent: "#8a7a6a", cry: "Chybí ti něco? Chybí ti hodnota!" },
+  shlukosaur: { name: "Shlukosaur", topic: "shluková analýza: metriky a validace", hp: 180, sprite: "assets/sprites/shlukosaur.png", accent: "#7aa860", cry: "Dendrogram tě rozdělí!" },
   // BOSS tým Filipenské (nejtěžší)
-  eigenvalor: { name: "Eigenbýk",   topic: "PCA, rozklady matic, vlastní čísla",   hp: 90, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1", cry: "Vlastní vektor, vlastní směr, vlastní výhra!" },
-  faktorak:   { name: "Faktorožec", topic: "faktorová analýza",                    hp: 90, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441", cry: "Rotací faktorů tě odzbrojím!" },
-  tsnezka:    { name: "t-SNEžka",   topic: "t-SNE a manifold learning",            hp: 90, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9", cry: "Perplexita ti zamotá hlavu!" },
-  multivarion:{ name: "Multivaran", topic: "mix celého kurzu — zkouškový styl",    hp: 95, sprite: "assets/sprites/multivarion.png",accent: "#b8860b", cry: "Zkouškový mix. Všechno najednou!" },
+  eigenvalor: { name: "Eigenbýk",   topic: "PCA, rozklady matic, vlastní čísla",   hp: 185, sprite: "assets/sprites/eigenvalor.png", accent: "#8b6bb1", cry: "Vlastní vektor, vlastní směr, vlastní výhra!" },
+  faktorak:   { name: "Faktorožec", topic: "faktorová analýza",                    hp: 185, sprite: "assets/sprites/faktorak.png",   accent: "#d9a441", cry: "Rotací faktorů tě odzbrojím!" },
+  tsnezka:    { name: "t-SNEžka",   topic: "t-SNE a manifold learning",            hp: 185, sprite: "assets/sprites/tsnezka.png",    accent: "#9cc9d9", cry: "Perplexita ti zamotá hlavu!" },
+  multivarion:{ name: "Multivaran", topic: "mix celého kurzu — zkouškový styl",    hp: 190, sprite: "assets/sprites/multivarion.png",accent: "#b8860b", cry: "Zkouškový mix. Všechno najednou!" },
 };
 
 const TRAINERS = [
@@ -43,7 +43,7 @@ const TRAINERS = [
     sprite: "assets/trainers/aleksandrenko.png",
     theme: "lab",
     accent: ACCENTS.aleksandrenko,
-    power: 12,
+    power: 14,
     intro: "Tak ty chceš zkoumat data? Nejdřív si promluvme o průzkumu!",
     winLine: "Průzkum zvládnutý. Jdi dál, než tě přejede ANOVA.",
     loseLine: "Základy jsou základ. Vrať se k histogramům a zkus to znovu!",
@@ -56,7 +56,7 @@ const TRAINERS = [
     sprite: "assets/trainers/smisek.png",
     theme: "observatory",
     accent: ACCENTS.smisek,
-    power: 15,
+    power: 17,
     intro: "Počítačová cvičení jsou můj svět. Ukaž, co si pamatuješ!",
     winLine: "Cvičení zvládnuté — matice se ti nerozsypou.",
     loseLine: "Vrať se k cvičením a zkus to znovu!",
@@ -69,7 +69,7 @@ const TRAINERS = [
     sprite: "assets/trainers/plesinger.png",
     theme: "cave",
     accent: ACCENTS.plesinger,
-    power: 18,
+    power: 20,
     intro: "Data musíš nejdřív pořádně předzpracovat. Jinak nemáš šanci!",
     winLine: "Předzpracování i shluky dobré. Jsi připravený dál.",
     loseLine: "Bez předzpracování to nepůjde. Zkus to znovu!",
@@ -82,7 +82,7 @@ const TRAINERS = [
     sprite: "assets/trainers/filipenska.png",
     theme: "temple",
     accent: ACCENTS.filipenska,
-    power: 24,
+    power: 26,
     intro: "Gratuluji, došel jsi až ke mně. Tady už žádné slitování nenajdeš.",
     winLine: "Gratuluji, zvládl jsi celý kurz. U ústní zkoušky se uvidíme.",
     loseLine: "Ještě ne. Vrať se k rozkladům a faktorům a přijď znovu.",
@@ -121,10 +121,10 @@ const MAP_PLACES = [
 // damage rules
 const RULES = {
   timerSeconds: 30,
-  baseDamage: 15,
-  timeBonusMax: 12,   // + ceil(timeFrac * 12)
-  streakBonus: 6,     // when streak >= 3
+  baseDamage: 13,
+  timeBonusMax: 10,   // + ceil(timeFrac * 10)
+  streakBonus: 5,     // when streak >= 3
   koHeal: 20,
-  drawPerCreature: 4,
+  drawPerCreature: 6,
   weakWeight: 3,      // draw weight multiplier for weak questions
 };

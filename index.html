@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#f3e2c3">
   <link rel="apple-touch-icon" href="assets/icons/app-192.png">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <div id="app">
@@ -56,11 +56,14 @@
     <!-- MAP -->
     <section id="screen-map" class="screen">
       <div class="map-top" id="map-top">
-        <h2 class="screen-title">Trenérská mapa Brna</h2>
+        <h2 class="screen-title sr-only">Trenérská mapa Brna</h2>
+        <button id="btn-dex" class="map-dex-btn" title="Multidex — otázky ze soubojů" aria-label="Multidex — otázky ze soubojů">
+          <img src="assets/icons/book.png" alt="">
+          <span class="mdb-text"><b>Multidex</b><small>otázky ze soubojů</small></span>
+        </button>
         <div id="map-hero" class="map-hero"></div>
         <div class="map-top-actions">
-          <button id="btn-finale" class="icon-btn hidden" title="Závěrečná scéna — šampion VMM" aria-label="Závěrečná scéna — šampion VMM"><img src="assets/icons/trophy.png" alt=""></button>
-          <button id="btn-dex" class="icon-btn" title="Multidex — otázky ze soubojů" aria-label="Multidex — otázky ze soubojů"><img src="assets/icons/book.png" alt=""></button>
+          <button id="btn-finale" class="icon-btn hidden" title="Závěrečná scéna — Šampion VMM" aria-label="Závěrečná scéna — Šampion VMM"><img src="assets/icons/trophy.png" alt=""></button>
         </div>
       </div>
       <div id="map-stage" class="map-stage">
@@ -190,14 +193,14 @@
   </main>
 </div>
 
-<script src="js/questions/aleksandrenko.js?v=11"></script>
-<script src="js/questions/smisek.js?v=11"></script>
-<script src="js/questions/plesinger.js?v=11"></script>
-<script src="js/questions/filipenska.js?v=11"></script>
-<script src="js/questions/plots.js?v=11"></script>
-<script src="js/questions/exam.js?v=11"></script>
-<script src="js/questions/index.js?v=11"></script>
-<script src="js/data.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/questions/aleksandrenko.js?v=12"></script>
+<script src="js/questions/smisek.js?v=12"></script>
+<script src="js/questions/plesinger.js?v=12"></script>
+<script src="js/questions/filipenska.js?v=12"></script>
+<script src="js/questions/plots.js?v=12"></script>
+<script src="js/questions/exam.js?v=12"></script>
+<script src="js/questions/index.js?v=12"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>

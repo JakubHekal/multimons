@@ -107,3 +107,11 @@ Kód a generované assety CC0. Monstra z CC0 balíčku „50+ Monsters Pack 2D�
 - **PC typografie**: větší písmo (otázka 25 px, odpovědi 21 px, tabulky 20 px, Multidex/Statistiky 16–24 px) a ještě jeden stupeň na monitorech ≥1280 px.
 - **Audit přístupnosti (axe-core 4.10, WCAG 2.0/2.1/2.2 A+AA)**: 0 porušení na 13 stavech aplikace při 1280×720 i 390×844. Opraveno: povolené zoomování (viewport bez `user-scalable=no`), kontrast textu (tmavší `--ink-soft`, `--coral-dark`, chipy a tlačítka), `role="img"` u odznaků v liště, fokusovatelné scrollovací oblasti (`tabindex="0"` + viditelný focus), labely mapových pinů s dostatečným kontrastem (ink/paper, vybraný pin gold/ink).
 - **Ověřeno**: žádné překryvy/scroll na 1280×720, 1920×1080, 900×700, 390×844, 360×640; všech 237 otázek se vejde do bitvy v pixelovém i čitelném fontu; na telefonu se graf/tabulka stále zobrazí přes celou kartu se slim HP pruhem.
+
+## Co je nového (v11)
+
+- **Delší a těžší souboje**: HP tvorů 150 (1. trenér), 165 (2.), 180 (3.), 185 (boss) a 190 (Multivaran); poškození 13 + ceil(čas×10) + 5 za combo. Rychlá správná odpověď = 6 zásahů na tvora, běžné tempo 7, pomalé 9; boss 7–9. Trenéři také více trestají chyby (síla 14/17/20/26).
+- **Žádné opakování otázek v jednom souboji**: odstraněna „revenge“ otázka; opening hand má 6 otázek na tvora a slabá místa se vrací až v dalších soubojích. Minimální poškození zaručuje, že se banka během souboje nevyčerpá, takže se otázka nezopakuje.
+- **Multidex je viditelně na mapě**: tlačítko s ikonou, nápisem „Multidex“ a podtitulkem „otázky ze soubojů“; viditelný nadpis „Trenérská mapa Brna“ odstraněn (zůstává skrytý pro čtečky).
+- **Delší hudba (35,8 s title i battle, 9 s victory)** s vrstvami (lead, druhý hlas, basa, arpeggio, bicí) a vývojem v částech; **stejná skladba běží dál při přechodu mezi mapou, Multidexem, Statistikami a dalšími menu** — nespouští se znovu od začátku.
+- **Testovací režimy lze kombinovat**: `?debug=1` (diagnostika otázek) a `?unlocked=1` (vše odemčené: 4 odznaky, champion, max evoluce, všechny pohlednice, všichni tvorové viděni, všech 237 otázek v Multidexu, vyčištěná slabá místa) — fungují současně: `index.html?debug=1&unlocked=1`.
