@@ -31,11 +31,11 @@ MAP = {
     "umapetak": 48,     # orange striped feline — puma
     "transformon": 41,  # boxy stone golem — Box-Cox
     "nulohlav": 22,     # white ghost — NaN / missing values
-    "shlukosaur": 44,   # teal dinosaur — shlukosaur
+    "shlukosaur": 5,    # long-neck dinosaur — shlukosaur
     "eigenvalor": 43,   # brown bull — eigenbýk
-    "faktorak": 18,     # orange horned quadruped — faktorožec (antlers)
+    "faktorak": 54,     # orange antlered beast — faktorožec (antlers)
     "tsnezka": 25,      # dark snowflake — sněžka
-    "multivarion": 30,  # blue monitor lizard — varan
+    "multivarion": 44,  # teal monitor-lizard dinosaur — varan
     "datminek1": 17,    # starter line: green family, growing size (keep as is)
     "datminek2": 7,
     "datminek3": 50,
