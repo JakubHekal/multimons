@@ -22,9 +22,9 @@
   --cream-2: #ead6b2;
   --paper: #fff6e0;
   --ink: #3a2f28;
-  --ink-soft: #7c6a58;
+  --ink-soft: #5c4d40;
   --coral: #e8836f;
-  --coral-dark: #b85a48;
+  --coral-dark: #9a3f31;
   --teal: #4fa79b;
   --teal-dark: #2f6b63;
   --green: #7aa860;
@@ -140,7 +140,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   font-size: 20px;
   font-weight: 700;
   color: #fff;
-  background: var(--coral);
+  background: #a8483a;
   border: 3px solid var(--ink);
   border-radius: 0;
   padding: 14px 24px;
@@ -242,15 +242,15 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
   box-shadow: 3px 3px 0 var(--ink), 0 0 0 3px var(--accent, var(--gold));
 }
 .map-node.gym .node-icon > img:first-child { width: 32px; height: 32px; filter: none; }
-.map-node.gym .node-label { background: var(--accent, var(--gold)); color: #fff; text-shadow: 1px 1px 0 rgba(58,47,40,.55); font-size: 12px; }
+.map-node.gym .node-label { background: var(--ink); color: var(--paper); border-color: var(--accent, var(--gold)); text-shadow: none; font-size: 12px; }
 .map-node.gym.boss .node-icon { box-shadow: 3px 3px 0 var(--ink), 0 0 0 3px var(--plum); }
-.map-node.gym.boss .node-label { background: var(--plum); }
+.map-node.gym.boss .node-label { background: var(--ink); color: var(--paper); border-color: var(--plum); }
 .map-node.gym.locked { filter: grayscale(.75); }
-.map-node.gym.beaten .node-label { background: var(--teal-dark); }
+.map-node.gym.beaten .node-label { background: var(--teal-dark); color: var(--paper); }
 .map-node.landmark.visited .node-label { background: #dff0d0; }
 .map-node.landmark.visited .node-icon > img:first-child { filter: drop-shadow(2px 2px 0 rgba(58,47,40,.35)); }
 .map-node.selected .node-icon { animation: node-bob .45s steps(2) infinite alternate; }
-.map-node.selected .node-label { background: var(--ink); color: var(--paper); }
+.map-node.selected .node-label { background: var(--gold); color: var(--ink); }
 @keyframes node-bob { to { transform: translateY(-4px); } }
 .map-node:active .node-icon { transform: translate(2px, 2px); }
 .node-mark { position: absolute; width: 16px; height: 16px; image-rendering: pixelated; z-index: 2; }
@@ -259,7 +259,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .mark-done { right: -9px; top: -9px; }
 .node-weak {
   position: absolute; left: -12px; top: -10px; display: flex; align-items: center; gap: 1px;
-  background: var(--coral); color: #fff; border: 2px solid var(--ink); font-size: 11px; font-weight: 700;
+  background: var(--coral-dark); color: #fff; border: 2px solid var(--ink); font-size: 11px; font-weight: 700;
   padding: 0 3px 0 1px; line-height: 1.2; z-index: 2;
 }
 .node-weak img { width: 16px; height: 16px; image-rendering: pixelated; }
@@ -309,7 +309,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .weak-chip {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 12px; font-weight: 700; color: #fff;
-  background: var(--coral); border: 2px solid var(--ink); border-radius: 0;
+  background: var(--coral-dark); border: 2px solid var(--ink); border-radius: 0;
   padding: 1px 6px 1px 3px; margin-top: 6px;
   text-shadow: 1px 1px 0 rgba(58,47,40,.35);
 }
@@ -640,7 +640,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 }
 .toast-body { display: flex; gap: 8px; align-items: flex-start; width: 100%; }
 .btn.continue {
-  align-self: flex-end; background: var(--teal); font-size: 17px;
+  align-self: flex-end; background: var(--teal-dark); font-size: 17px;
   padding: 4px 16px; min-height: 38px; margin: 0; box-shadow: 3px 3px 0 var(--ink);
 }
 .btn.continue:active { transform: translate(3px, 3px); box-shadow: none; }
@@ -668,9 +668,9 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 }
 .q-type.t-teorie { background: var(--teal-dark); }
 .q-type.t-vypocet { background: var(--coral-dark); }
-.q-type.t-tabulka { background: var(--amber); }
-.q-type.t-scenar { background: #3f7fae; }
-.q-type.t-interpretace { background: var(--plum); }
+.q-type.t-tabulka { background: #8a5a14; }
+.q-type.t-scenar { background: #2f5f8a; }
+.q-type.t-interpretace { background: #6b4b96; }
 .q-type.t-postup { background: #4e7a3a; }
 .q-type.t-chyba { background: #a8433a; }
 .q-type.t-porovnani { background: #7a5ea8; }
@@ -880,7 +880,7 @@ body.readable .font-btn span { font-family: "Segoe UI", Arial, sans-serif; }
 .rev-nav .btn { flex: 1; padding: 6px 10px; min-height: 42px; font-size: 18px; box-shadow: 3px 3px 0 var(--ink); }
 .rev-nav .btn:disabled { background: #b9aa96; opacity: .55; cursor: default; }
 .rev-nav .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
-#btn-rev-next:not(:disabled) { background: var(--teal); }
+#btn-rev-next:not(:disabled) { background: var(--teal-dark); }
 
 /* Multidex entry is part of the map UI (not top bar) */
 #screen-map > .map-menu-btn {
@@ -1002,8 +1002,9 @@ body.readable .move-key { font-size: 12px; }
 
 /* ---------- visual questions (plot / table): on phones collapse the battlefield to a slim HP bar
    so the plot or table gets the whole card and stays readable ---------- */
-#screen-battle.media .question-img { width: 100%; max-width: 440px; max-height: none; }
-@media (min-width: 0px) {
+@media (max-width: 899px) {
+  #screen-battle.media .question-img { width: 100%; max-width: 440px; max-height: none; }
+  /* phones/tablets: plot or table collapses the battlefield to a slim HP bar */
   #screen-battle.media .battle-scene { height: 56px; margin-bottom: 5px; }
   #screen-battle.media .enemy-stage, #screen-battle.media .player-stage, #screen-battle.media .platform,
   #screen-battle.media .plate-topic, #screen-battle.media .lv-tag, #screen-battle.media .hp-label,
@@ -1043,7 +1044,7 @@ body.readable .move-key { font-size: 12px; }
   #screen-battle.media.tight .battle-foot { margin-top: 2px; }
   #screen-battle.media.tight .btn.flee { min-height: 28px; padding: 1px 8px; font-size: 13.5px; }
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (max-width: 899px) {
   #screen-battle.media .enemy-side { width: 270px; }
   #screen-battle.media .player-side { width: 220px; }
   #screen-battle.media .creature-name { font-size: 16px; }
@@ -1093,6 +1094,7 @@ body.readable .move-key { font-size: 12px; }
 
 /* ---------- audit fixes ---------- */
 
+@media (max-width: 899px) {
 /* 2+5: plot/table media mode — flat slim HP bar (no theme star dots peeking above plates), larger readable tables */
 #screen-battle.media .battle-scene { background-image: none; }
 #screen-battle.media .question-card { padding: 10px 11px 9px; }
@@ -1112,6 +1114,7 @@ body.readable .move-key { font-size: 12px; }
   #screen-battle.media .q-table th, #screen-battle.media .q-table td { padding: 4px 11px; }
   #screen-battle.media.tight .q-table { font-size: 15.5px; }
   #screen-battle.media .answer-btn { min-height: 54px; font-size: 17.5px; padding: 7px 9px 7px 8px; }
+}
 }
 
 /* 3: tall phones — use the vertical room instead of leaving a dead band under the card */
@@ -1134,7 +1137,7 @@ body.readable .move-key { font-size: 12px; }
 }
 
 /* 1: landscape phones (short viewport) — slim HP bar + compact card; internal scroll only as last resort */
-@media (max-height: 520px) {
+@media (max-height: 520px) and (max-width: 899px) {
   #screen-battle.active { overflow-y: auto; padding: 4px 10px 6px; }
   #screen-battle .vs-banner { gap: 5px; padding: 6px 10px; }
   #screen-battle .vs-enemy img { width: 32px; height: 51px; }
@@ -1253,7 +1256,7 @@ button:focus-visible, .answer-btn:focus-visible, .map-node:focus-visible, .dex-r
 .dex-tools .btn .btn-icon { width: 32px; height: 32px; margin: -6px 0 -6px -4px; }
 .dex-tools .btn:active { transform: translate(3px, 3px); box-shadow: none; }
 .dex-tools .weak-deck { background: var(--coral-dark); }
-.dex-tools .stats-open { background: var(--plum); }
+.dex-tools .stats-open { background: #6b4b96; }
 @media (min-width: 700px) { .dex-tools .btn { font-size: 19px; min-height: 46px; } }
 
 /* Stats screen */
@@ -1284,3 +1287,228 @@ button:focus-visible, .answer-btn:focus-visible, .map-node:focus-visible, .dex-r
 .key-hint { font-size: 14px; }
 .panel-status { font-size: 13.5px; }
 .gym-themes { font-size: 12.5px; }
+
+/* ---------- PC / desktop typography: larger, more comfortable reading sizes ---------- */
+@media (min-width: 700px) {
+  body { font-size: 20px; }
+  .btn { font-size: 22px; }
+  .btn.big { font-size: 26px; }
+  .btn.flee { font-size: 18px; min-height: 44px; padding: 6px 14px; }
+  .screen-title { font-size: 32px; }
+  #screen-title .logo { font-size: clamp(64px, 8vw, 88px); }
+  .subtitle { font-size: 21px; }
+  .tagline { font-size: 20px; }
+  .credit-line { font-size: 15px; }
+  .intro-card h2 { font-size: 29px; }
+  .intro-rules li { font-size: 18.5px; padding: 5px 0 5px 26px; }
+  .muted { font-size: 17px; }
+  .badge-label { font-size: 14.5px; }
+  .badge-label b { font-size: 13.5px; }
+  .font-btn span { font-size: 17px; }
+  /* topbar icon badges a touch larger */
+  .badge-slot { width: 23px; height: 23px; }
+
+  /* map */
+  .map-top .screen-title { font-size: 27px; }
+  .map-hero b { font-size: 16.5px; }
+  .map-hero span { font-size: 13px; }
+  .node-label { font-size: 13.5px; }
+  .map-node.gym .node-label { font-size: 14.5px; }
+  .gym-name { font-size: 23px; }
+  .gym-title { font-size: 14.5px; }
+  .gym-themes { font-size: 14.5px; }
+  .gym-quip, .place-quip { font-size: 15.5px; }
+  .place-name { font-size: 25px; }
+  .place-sub { font-size: 13.5px; }
+  .tip-hint { font-size: 14.5px; }
+  .pc-title { font-size: 15.5px; }
+  .pc-fact { font-size: 15px; }
+  .pc-stamp { font-size: 12.5px; }
+  .team-mon i { font-size: 12px; }
+  .panel-status { font-size: 14.5px; }
+  .weak-chip { font-size: 13px; }
+  .map-panel .btn.wide { font-size: 21px; min-height: 48px; }
+  .btn.back { font-size: 16px; min-height: 40px; }
+
+  /* battle plates + question card */
+  .creature-name { font-size: 20px; }
+  .plate-topic { font-size: 13px; }
+  .lv-tag { font-size: 14.5px; }
+  .hp-label { font-size: 12.5px; }
+  .hp-text { font-size: 16px; }
+  .team-txt { font-size: 12.5px; }
+  .vs-side { font-size: 17px; }
+  .vs-text { font-size: 60px; }
+  .vs-line { font-size: 18px; }
+  .vs-themes-title { font-size: 15px; }
+  .vs-chip { font-size: 14px; padding: 1px 8px; }
+  .vs-skip { font-size: 13px; }
+  .question-text { font-size: 23px; line-height: 1.26; }
+  .answer-btn { font-size: 19.5px; padding: 8px 10px 8px 8px; min-height: 56px; }
+  .answer-btn.long { font-size: 16px; }
+  .answer-btn.xlong { font-size: 14.5px; }
+  .move-key { width: 23px; height: 23px; line-height: 18px; font-size: 15px; }
+  .q-type { font-size: 15px; padding: 1px 9px; }
+  .q-okruh { font-size: 14.5px; }
+  .q-weak { font-size: 14px; }
+  .key-hint { font-size: 15px; }
+  .why-toast { font-size: 17px; }
+  .btn.continue { font-size: 19px; min-height: 42px; padding: 5px 18px; }
+  .q-table { font-size: 18px; }
+  /* desktop compact fallback keeps bigger type than before */
+  #screen-battle.tight .battle-scene { height: 168px; }
+  #screen-battle.tight .question-text { font-size: 19px; line-height: 1.2; }
+  #screen-battle.tight .answer-btn { font-size: 16.5px; padding: 5px 8px 5px 7px; min-height: 42px; }
+  #screen-battle.tight .answer-btn.long { font-size: 15px; }
+  #screen-battle.tight .answer-btn.xlong { font-size: 13.5px; }
+  #screen-battle.tight .move-key { width: 19px; height: 19px; line-height: 14px; font-size: 12.5px; }
+  #screen-battle.tight .q-type, #screen-battle.tight .q-weak { font-size: 13px; }
+  #screen-battle.tight .q-table { font-size: 16px; }
+  #screen-battle.tight .question-img { max-height: 140px; }
+  #screen-battle.tight .btn.continue { font-size: 17px; min-height: 36px; }
+
+  /* end / win screens */
+  .end-title { font-size: 35px; }
+  .end-sub { font-size: 17.5px; }
+  .end-quote { font-size: 15.5px; }
+  .end-card h3 { font-size: 19px; }
+  .review-item { font-size: 16px; }
+  .review-item .rev-why { font-size: 15px; }
+  .end-card .btn { font-size: 20px; min-height: 46px; padding: 9px 16px; }
+  .stat-pill { font-size: 15px; }
+  .stat-pill b { font-size: 23px; }
+  .win-title { font-size: 46px; }
+  .win-sub { font-size: 19px; }
+  .win-hero b { font-size: 23px; }
+  .win-hero span { font-size: 15px; }
+  .win-teacher i { font-size: 15.5px; }
+  .win-stats .stat-pill { font-size: 15.5px; }
+  .win-stats .stat-pill b { font-size: 27px; }
+  .win-note { font-size: 16px; }
+  .win-actions .btn { font-size: 21px; min-height: 46px; padding: 7px 16px; }
+
+  /* Multidex + review + stats */
+  #screen-dex .screen-title { font-size: 30px; }
+  .dex-sub { font-size: 15px; }
+  .dex-row .dex-name { font-size: 18.5px; }
+  .dex-row .dex-topic { font-size: 13.5px; }
+  .dex-count { font-size: 14.5px; }
+  .dex-counts { font-size: 13.5px; }
+  .dex-tools .btn { font-size: 20px; min-height: 48px; }
+  #dex-main > .btn.wide { font-size: 21px; }
+  .rev-counter { font-size: 16px; }
+  .rev-head b { font-size: 18.5px; }
+  .rev-head span { font-size: 13px; }
+  .rev-q { font-size: 22px; }
+  .rev-opt { font-size: 17px; }
+  .rev-why-box { font-size: 16.5px; }
+  .rev-empty { font-size: 17.5px; }
+  .rev-nav .btn { font-size: 21px; min-height: 46px; }
+  .stats-top .screen-title { font-size: 29px; }
+  .stats-body .dex-bar { height: 11px; }
+  .st-h { font-size: 19.5px; }
+  .st-label { font-size: 16.5px; }
+  .st-label b { font-size: 15px; }
+  .st-note { font-size: 14.5px; }
+  .stats-tools .btn { font-size: 18.5px; min-height: 44px; }
+}
+
+/* large PC monitors: one more step for the main reading surfaces */
+@media (min-width: 1200px) {
+  body { font-size: 21px; }
+  .question-text { font-size: 25px; }
+  .answer-btn { font-size: 21px; }
+  .answer-btn.long { font-size: 17px; }
+  .answer-btn.xlong { font-size: 15.5px; }
+  #screen-battle.tight .question-text { font-size: 20.5px; }
+  #screen-battle.tight .answer-btn { font-size: 17.5px; }
+  .rev-q { font-size: 24px; }
+  .rev-opt { font-size: 18px; }
+  .rev-why-box { font-size: 17.5px; }
+  .st-label { font-size: 17.5px; }
+  .st-label b { font-size: 16px; }
+  .review-item { font-size: 17px; }
+  .end-sub { font-size: 18.5px; }
+  .win-sub { font-size: 20px; }
+  .dex-row .dex-name { font-size: 19.5px; }
+  .dex-row .dex-topic { font-size: 14px; }
+  .dex-counts { font-size: 14.5px; }
+  .gym-name { font-size: 24px; }
+  .gym-themes { font-size: 15px; }
+  .gym-quip, .place-quip { font-size: 16.5px; }
+  .pc-fact { font-size: 16px; }
+  .node-label { font-size: 14px; }
+  .map-node.gym .node-label { font-size: 15px; }
+}
+
+/* ---------- WIDE DESKTOP (>= 900px): use the horizontal space; battlefield stays visible for plot/table too ---------- */
+@media (min-width: 900px) {
+  #app { max-width: 1020px; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); }
+  #topbar { padding: 6px 14px; }
+
+  /* battle: battlefield left, question card right. The scene is NEVER collapsed to a slim HP bar on desktop. */
+  #screen-battle.active { display: flex; flex-direction: row; align-items: flex-start; gap: 16px; padding: 14px 18px; overflow: hidden; }
+  #screen-battle .battle-scene { flex: 0 0 47%; height: clamp(330px, 62dvh, 560px); margin: 0; }
+  #screen-battle.media .battle-scene { height: clamp(330px, 62dvh, 560px); margin: 0; }
+  #screen-battle .creature-sprite, #screen-battle .player-sprite { width: 64px; height: 64px; }
+  #screen-battle .trainer-sprite { width: 48px; height: 76px; }
+  #screen-battle .plate { width: 182px; }
+  #screen-battle .question-card { flex: 1 1 auto; min-width: 0; max-height: 100%; overflow-y: auto; padding: 16px 18px 14px; }
+  #screen-battle .timer-wrap { height: 14px; margin-bottom: 8px; }
+  #screen-battle .q-meta { margin-bottom: 6px; }
+  #screen-battle .question-text { font-size: 25px; line-height: 1.28; margin-bottom: 8px; }
+  #screen-battle .answer-grid { gap: 10px; }
+  #screen-battle .answer-btn { font-size: 21px; padding: 10px 12px 10px 10px; min-height: 62px; }
+  #screen-battle .answer-btn.long { font-size: 17px; }
+  #screen-battle .answer-btn.xlong { font-size: 15.5px; }
+  #screen-battle .move-key { width: 25px; height: 25px; line-height: 20px; font-size: 16px; }
+  #screen-battle .battle-foot { margin-top: 10px; }
+  #screen-battle .question-img { width: auto; max-width: 100%; max-height: 300px; margin: 0 auto 8px; }
+  #screen-battle .q-table { font-size: 20px; }
+  #screen-battle .q-table th, #screen-battle .q-table td { padding: 4px 12px; }
+  #screen-battle .q-table-wrap { margin-bottom: 8px; }
+  /* compact fallback when a long question / big visual still overflows: shrink type, keep both panes */
+  #screen-battle.tight .battle-scene { height: clamp(330px, 62dvh, 560px); margin: 0; }
+  #screen-battle.tight .battle-scene .trainer-sprite, #screen-battle.tight .plate-topic { display: block; }
+  #screen-battle.tight .question-card { padding: 12px 14px 12px; }
+  #screen-battle.tight .question-text { font-size: 22px; line-height: 1.24; margin-bottom: 6px; }
+  #screen-battle.tight .question-img { max-height: 230px; }
+  #screen-battle.tight .q-table { font-size: 18px; }
+  #screen-battle.tight .q-table th, #screen-battle.tight .q-table td { padding: 3px 9px; }
+  #screen-battle.tight .answer-btn { font-size: 19px; padding: 8px 10px 8px 9px; min-height: 54px; }
+  #screen-battle.tight .answer-btn.long { font-size: 15px; }
+  #screen-battle.tight .answer-btn.xlong { font-size: 13.5px; }
+  #screen-battle.tight .q-meta { margin-bottom: 3px; }
+  #screen-battle.tight .battle-foot { margin-top: 5px; }
+
+  /* map: map on the left, detail panel on the right */
+  #screen-map.active { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto minmax(0, 1fr); gap: 10px 14px; padding: 10px 18px 14px; overflow: hidden; }
+  #screen-map .map-top { grid-column: 1 / -1; }
+  #screen-map #map-stage { grid-column: 1; grid-row: 2; min-height: 0; }
+  #screen-map #map-panel { grid-column: 2; grid-row: 2; align-self: start; max-height: 100%; overflow-y: auto; margin: 0; }
+
+  /* Multidex / stats / cards use the width */
+  #dex-review { width: 100%; max-width: 900px; margin: 0 auto; }
+  .stats-body { column-count: 2; column-gap: 26px; }
+  .stats-body .st-h { break-after: avoid; }
+  .stats-body .st-row { break-inside: avoid; }
+  #screen-intro .intro-card { max-width: 680px; margin: 0 auto; }
+  #screen-end #end-card { width: 100%; max-width: 760px; margin: 0 auto; }
+  #screen-win .win-card { width: 100%; max-width: 780px; margin: 0 auto; }
+  #screen-title .title-card { max-width: 620px; }
+  #screen-dex .dex-list { grid-template-columns: repeat(4, 1fr); }
+  #screen-training-card, #training-card { max-width: 760px; margin-left: auto; margin-right: auto; }
+}
+
+@media (min-width: 1280px) {
+  #app { max-width: 1160px; }
+  #screen-battle .battle-scene { flex-basis: 48%; }
+  #screen-battle .creature-sprite, #screen-battle .player-sprite { width: 128px; height: 128px; }
+  #screen-battle .trainer-sprite { width: 96px; height: 152px; }
+  #screen-battle .plate { width: 212px; }
+  #screen-map.active { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+
+/* accessibility: visible focus on scrollable regions that can receive keyboard focus */
+.review-list:focus-visible, .stats-body:focus-visible, .rev-card:focus-visible, .win-card:focus-visible,
+.postcard:focus-visible, .dex-list:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

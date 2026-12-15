@@ -1,17 +1,17 @@
 // MULTIMONS service worker: network-first, cache fallback (offline play after first visit).
-const CACHE = "multimons-v1";
+const CACHE = "multimons-v2";
 const CORE = [
   "./index.html",
-  "./css/style.css?v=9",
-  "./js/questions/aleksandrenko.js?v=9",
-  "./js/questions/smisek.js?v=9",
-  "./js/questions/plesinger.js?v=9",
-  "./js/questions/filipenska.js?v=9",
-  "./js/questions/plots.js?v=9",
-  "./js/questions/exam.js?v=9",
-  "./js/questions/index.js?v=9",
-  "./js/data.js?v=9",
-  "./js/app.js?v=9",
+  "./css/style.css?v=10",
+  "./js/questions/aleksandrenko.js?v=10",
+  "./js/questions/smisek.js?v=10",
+  "./js/questions/plesinger.js?v=10",
+  "./js/questions/filipenska.js?v=10",
+  "./js/questions/plots.js?v=10",
+  "./js/questions/exam.js?v=10",
+  "./js/questions/index.js?v=10",
+  "./js/data.js?v=10",
+  "./js/app.js?v=10",
   "./assets/fonts/jersey15-latin.woff2",
   "./assets/fonts/jersey15-latin-ext.woff2",
   "./assets/sprites/datminek1.png",

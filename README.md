@@ -99,3 +99,11 @@ Kód a generované assety CC0. Monstra z CC0 balíčku „50+ Monsters Pack 2D�
 - **Battle flavour**: vstupní hláška každého tvora (`cry`), štítek „Rychlá odpověď +X“ při rychlé správné odpovědi, počet zbývajících tvorů `N/M` u týmových teček, hlášky trenérů po výhře/prohře na konci souboje.
 - **PWA**: `manifest.webmanifest`, `sw.js` (network-first + offline cache), ikony `app-192/512.png` — hru lze nainstalovat a hrát offline.
 - **Otázky**: 237 celkem; 15 vizuálních otázek (přibyly kumulativní rozptyl, heatmapa zátěží, korelační heatmapa, srovnání perplexity a `n_neighbors`) a 5 vícekrokových výpočtů/tabulek (k-means krok, z-skóre dvojice, vzdálenostní tabulka, σ→λ, Hotelling F). `node tools/audit_questions.js` hlídá schéma, přesné i přibližné duplicity kořenů otázek (Jaccard ≥ 0,6) a pokrytí okruhů/typů; `node tools/audit_lengths.js --strict` délkovou zaujatost.
+
+## Co je nového (v10)
+
+- **Desktop využívá šířku obrazovky**: na ≥900 px je aplikace široká 1020 px (na ≥1280 px 1160 px), bitva má bojiště vlevo a otázkovou kartu vpravo, mapa má mapu vlevo a detail zastávky vpravo, Multidex je 4sloupcový a Statistiky dvousloupcové.
+- **Bojiště nezaniká u grafů/tabulek na PC**: slim HP pruh (skryté bojiště) se používá **jen na telefonech/tabletech <900 px**; na desktopu zůstává celé bojiště i u vizuálních otázek a graf/tabulka se zvětší ve vedlejší kartě. Při dlouhém zadání se na desktopu zmenší typ (třída `.tight`), ne bojiště.
+- **PC typografie**: větší písmo (otázka 25 px, odpovědi 21 px, tabulky 20 px, Multidex/Statistiky 16–24 px) a ještě jeden stupeň na monitorech ≥1280 px.
+- **Audit přístupnosti (axe-core 4.10, WCAG 2.0/2.1/2.2 A+AA)**: 0 porušení na 13 stavech aplikace při 1280×720 i 390×844. Opraveno: povolené zoomování (viewport bez `user-scalable=no`), kontrast textu (tmavší `--ink-soft`, `--coral-dark`, chipy a tlačítka), `role="img"` u odznaků v liště, fokusovatelné scrollovací oblasti (`tabindex="0"` + viditelný focus), labely mapových pinů s dostatečným kontrastem (ink/paper, vybraný pin gold/ink).
+- **Ověřeno**: žádné překryvy/scroll na 1280×720, 1920×1080, 900×700, 390×844, 360×640; všech 237 otázek se vejde do bitvy v pixelovém i čitelném fontu; na telefonu se graf/tabulka stále zobrazí přes celou kartu se slim HP pruhem.

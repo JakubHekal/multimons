@@ -39,6 +39,7 @@ function renderTopbar() {
     d.className = "badge-slot" + (earned ? " earned" : "");
     d.style.setProperty("--accent", t.accent);
     d.title = earned ? t.name + " — odznak získán" : t.name + " — zatím neporažen";
+    d.setAttribute("role", "img");
     d.setAttribute("aria-label", d.title);
     d.innerHTML = `<img src="assets/icons/badge.png" alt="">`;
     row.appendChild(d);
@@ -188,8 +189,17 @@ function fitMap() {
   const r = stage.getBoundingClientRect();
   if (r.width < 10 || r.height < 10) return;
   // always fit the whole map inside the stage (no pan / no scrolling needed); stage grows when panel is compact
-  const w = Math.floor(Math.max(140, Math.min(r.width, r.height * 0.9, 440)));
-  mapView.w = w; mapView.h = Math.floor(w / 0.9); mapView.rw = r.width; mapView.rh = r.height;
+  let w;
+  if (window.matchMedia("(min-width: 900px)").matches) {
+    // desktop: snap to integer multiples of the 180x200 native map (2x = 360, 3x = 540) so pixels stay crisp
+    const n = Math.max(1, Math.min(3, Math.floor(Math.min(r.width / 180, r.height / 200))));
+    w = 180 * n;
+    mapView.w = w; mapView.h = 200 * n;
+  } else {
+    w = Math.floor(Math.max(140, Math.min(r.width, r.height * 0.9, 440)));
+    mapView.w = w; mapView.h = Math.floor(w / 0.9);
+  }
+  mapView.rw = r.width; mapView.rh = r.height;
   wrap.style.width = mapView.w + "px";
   wrap.style.height = mapView.h + "px";
   clampPan();
@@ -256,7 +266,7 @@ function renderMapPanel() {
       `<div class="place-head"><img class="place-icon" src="assets/map/${p.id}.png" alt=""><div><div class="place-name">${p.label}</div><div class="place-sub">Brno · zastávka s pohlednicí</div></div></div>` +
       `<p class="place-quip">${p.quip}</p>` +
       (visited
-        ? `<div class="postcard"><div class="pc-head"><span class="pc-title">Pohlednice z Brna: ${esc(p.label)}</span><span class="pc-stamp"><img src="assets/icons/check.png" alt="">ve sbírce</span></div>` +
+        ? `<div class="postcard" tabindex="0"><div class="pc-head"><span class="pc-title">Pohlednice z Brna: ${esc(p.label)}</span><span class="pc-stamp"><img src="assets/icons/check.png" alt="">ve sbírce</span></div>` +
           `<div class="pc-fact">${esc(p.fact)}</div></div>`
         : `<p class="tip-hint"><img class="inline-icon" src="assets/icons/book.png" alt="">Zastávka skrývá pohlednici z Brna. Prozkoumej ji a přidej do sbírky.</p>` +
           `<button id="btn-explore" class="btn wide">Prozkoumat zastávku</button>`);
@@ -602,7 +612,11 @@ function fitBattle() {
   const scr = $("screen-battle");
   if (!scr || currentScreen !== "battle") return;
   scr.classList.remove("tight");
-  if (scr.scrollHeight > scr.clientHeight + 1) scr.classList.add("tight");
+  // wide desktop (>= 900px): battlefield and card sit side by side; only the card can overflow vertically
+  const wide = window.matchMedia("(min-width: 900px)").matches;
+  const card = $("question-card");
+  const over = wide ? (card.scrollHeight > card.clientHeight + 1) : (scr.scrollHeight > scr.clientHeight + 1);
+  if (over) scr.classList.add("tight");
 }
 
 function answer(chosen) {
@@ -876,9 +890,9 @@ function renderWin() {
     `</div>` +
     `<p class="win-note"><img class="inline-icon" src="assets/icons/bulb.png" alt="">Teď už jen zbývá zkouška. Hodně štěstí u ústní části!</p>` +
     `<div class="win-actions">` +
-      (battle && battle.missed && battle.missed.size ? `<button class="btn" id="btn-win-review" style="background:var(--blue)">Chyby z finále</button>` : "") +
-      `<button class="btn" id="btn-win-dex" style="background:var(--plum)">Multidex</button>` +
-      `<button class="btn" id="btn-win-map" style="background:var(--teal)">Na mapu</button>` +
+      (battle && battle.missed && battle.missed.size ? `<button class="btn" id="btn-win-review" style="background:#2f5f8a">Chyby z finále</button>` : "") +
+      `<button class="btn" id="btn-win-dex" style="background:#6b4b96">Multidex</button>` +
+      `<button class="btn" id="btn-win-map" style="background:var(--teal-dark)">Na mapu</button>` +
     `</div>`;
   $("btn-win-map").addEventListener("click", () => { Sfx.click(); go("map"); });
   $("btn-win-dex").addEventListener("click", () => { Sfx.click(); renderDex(); });
@@ -916,7 +930,7 @@ function renderEnd(result, firstWin) {
     <div class="stat-pill">Nejlepší streak<b>${battle.bestStreak}</b></div>
   </div>`;
   if (battle.missed.size) {
-    html += `<h3>Chybné odpovědi — projdi si je:</h3><div class="review-list">`;
+    html += `<h3>Chybné odpovědi — projdi si je:</h3><div class="review-list" tabindex="0">`;
     battle.missed.forEach((m) => {
       const q = QUESTIONS[m.cid][m.idx];
       html += `<div class="review-item"><div class="rev-q">${esc(q.q)}</div>` +
@@ -935,8 +949,8 @@ function renderEnd(result, firstWin) {
   }
   html += `<div class="end-actions">`;
   if (result === "loss") html += `<button class="btn" id="btn-retry">Rematch</button>`;
-  else if (battle.missed.size || weakN) html += `<button class="btn" id="btn-revise" style="background:var(--blue)">Odveta na chyby</button>`;
-  html += `<button class="btn" id="btn-to-map" style="background:var(--teal)">Na mapu</button></div>`;
+  else if (battle.missed.size || weakN) html += `<button class="btn" id="btn-revise" style="background:#2f5f8a">Odveta na chyby</button>`;
+  html += `<button class="btn" id="btn-to-map" style="background:var(--teal-dark)">Na mapu</button></div>`;
   card.innerHTML = html;
   $("btn-to-map").addEventListener("click", () => { Sfx.click(); go("map"); });
   if (result === "loss") $("btn-retry").addEventListener("click", () => { Sfx.click(); startBattle(t.id); });
